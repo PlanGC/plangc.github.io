@@ -1,0 +1,364 @@
+# Lee las webs de fuentes.json y genera eventos.js con los eventos de hoy en adelante.
+# Este archivo se mantiene sin tildes a proposito (Windows PowerShell 5.1).
+# Con -Solo "municipio" se lee solo esa web y se conservan los demas eventos.
+param([int]$PorWeb = 80, [string]$Solo, [switch]$SoloHorarios, [switch]$SoloUbicaciones)
+
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+$hoy = (Get-Date).ToString('yyyy-MM-dd')
+# Evita que el PC se suspenda mientras se actualiza (solo mientras dura este proceso).
+$energia = Add-Type -Name Energia -Namespace PlanGC -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);'
+$energia::SetThreadExecutionState([uint32]'0x80000001') | Out-Null
+. "$PSScriptRoot\horarios.ps1"
+. "$PSScriptRoot\lectores-extra.ps1"
+. "$PSScriptRoot\ubicaciones.ps1"
+. "$PSScriptRoot\lectores-salas.ps1"
+
+function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)') {
+  Start-Sleep -Milliseconds 250   # para no saturar las webs
+  $tmp = [IO.Path]::GetTempFileName()
+  try {
+    & curl.exe -s -f -L --retry 3 --retry-all-errors --retry-delay 3 --max-time 90 -A $agente -o $tmp $url
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo descargar (curl $LASTEXITCODE)" }
+    [IO.File]::ReadAllText($tmp, [Text.Encoding]::UTF8)
+  } finally { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
+}
+
+function ConvertTo-Limpio($s) {
+  $t = [Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode([string]$s))
+  ($t -replace '<[^>]+>', ' ' -replace '\s+', ' ').Trim()
+}
+
+# Devuelve todos los objetos de tipo Event que haya en los bloques JSON-LD.
+function Find-Evento($nodo) {
+  if ($nodo -is [array]) { foreach ($n in $nodo) { Find-Evento $n } }
+  elseif ($nodo -is [pscustomobject]) {
+    if ($nodo.'@type' -match 'Event$') { $nodo }
+    elseif ($nodo.'@graph') { Find-Evento $nodo.'@graph' }
+  }
+}
+
+function Get-EventoJsonLd($html) {
+  foreach ($m in [regex]::Matches($html, '(?s)<script[^>]*application/ld\+json[^>]*>(.*?)</script>')) {
+    $json = $m.Groups[1].Value -replace '[\x00-\x1F]', ' '
+    # La descripcion no se usa y a veces rompe el JSON.
+    $json = $json -replace '"description"\s*:\s*"(\\.|[^"\\])*"', '"description":""'
+    try { $datos = $json | ConvertFrom-Json } catch { continue }
+    Find-Evento $datos
+  }
+}
+
+# Clasificacion por palabras del titulo. Cada evento tiene un solo tipo, segun lo que se hace alli:
+# un concierto de villancicos es musica y un taller navidenio es un taller. Por eso importa el orden.
+$TiposValidos = 'musica','teatro','cultura','fiestas','deporte','talleres','ferias','gastronomia','otros'
+$Correcciones = @()
+if (Test-Path "$PSScriptRoot\tipos.json") {
+  $Correcciones = @(Get-Content "$PSScriptRoot\tipos.json" -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
+}
+
+# Titulos que las palabras no aciertan: se escriben a mano en tipos.json y mandan sobre todo lo demas.
+function Get-Correccion($titulo) {
+  $t = ConvertTo-Plano $titulo
+  foreach ($c in $Correcciones) {
+    $b = ConvertTo-Plano $c.titulo
+    # Una sola palabra tiene que ser el titulo entero; varias bastan como parte del titulo.
+    if ($t -eq $b -or ($b.Contains(' ') -and $t.Contains($b))) { return $c.tipo }
+  }
+}
+
+function Get-Tipo($titulo) {
+  $t = ConvertTo-Plano $titulo
+  if ($t -match '\b(gastro|tapas?\b|vinos?\b|enologi|degustacion|quesos?\b|cocina|catas?\b|food|reposteria|cerveza)') { return 'gastronomia' }
+  if ($t -match '\b(taller(es)?\b|cursos?\b|cursillo|formacion|masterclass|aprende)') { return 'talleres' }
+  if ($t -match '\b(carrera|cross|trail|transgrancanaria|san silvestre|maraton|media maraton|triatlon|challenge|ironman|o-meeting|walking|torneo|deport|senderis|caminata|ruta|futbol|baloncesto|balonmano|voleibol|padel|tenis|lucha|ciclis|ciclotur|natacion|travesia|surf|atletismo|yoga|zumba|rally|campeonato|liga)') { return 'deporte' }
+  if ($t -match '\b(ferias?\b|mercado|mercadillo|rastro|rastrillo|artesania)') { return 'ferias' }
+  if ($t -match '\b(teatro|teatral|musical\b|danza\b|ballet|circo|circense|monologo|humor|comedia|sketch|microfono abierto|cuentacuentos|cuentos?\b|bricomagia|magia\b|mago\b|titeres|marionetas|espectaculo)') { return 'teatro' }
+  if ($t -match '\b(concierto|orquesta|sinfoni|filarmoni|jazz|musica|dj|coral|villancico|coros?\b|banda de|tributo|sunset|beach festival|en vivo)') { return 'musica' }
+  if ($t -match '\brecital' -and $t -notmatch '\b(poesia|poetic|poema)') { return 'musica' }
+  if ($t -match '\b(exposicion|museo|cine|pelicula|documental|libro|lectura|literari|poesia|poetic|poema|conferencia|charla|coloquio|patrimonio|artes?\b|cultural)') { return 'cultura' }
+  if ($t -match '\b(fiestas?\b|romeria|verbena|cabalgata|carnaval|navidad|navide|belen|papa noel|reyes magos|campanadas|fin de ano|finaos|finados|halloween|pride|orgullo|procesion)') { return 'fiestas' }
+  if ($t -match '\bfestival') { return 'musica' }
+  'otros'
+}
+
+# Lector propio de la agenda de Las Palmas de Gran Canaria.
+# El listado va de la fecha mas reciente a la mas antigua.
+function Get-EventosLpgc($fuente) {
+  $origen = ([uri]$fuente.web).GetLeftPart('Authority')
+  $vistos = @{}
+  foreach ($pagina in 1..4) {
+    $html = Get-Texto "$($fuente.web)?searchaction=search&numfield=3&searchPage=$pagina&submit=Buscar"
+    foreach ($li in [regex]::Matches($html, '(?s)<li class="list-element.*?</li>')) {
+      $fechas = @([regex]::Matches($li.Value, 'datetime="(\d{4}-\d\d-\d\d)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
+      $ruta = [regex]::Match($li.Value, 'href="([^"]*detalle-de-evento-actividad[^"]*)"').Groups[1].Value
+      if (-not $fechas -or -not $ruta -or $vistos[$ruta] -or $fechas[-1] -lt $hoy) { continue }
+      $vistos[$ruta] = $true
+      $enlace = "$origen$ruta"
+      $ficha = Get-Texto $enlace
+      $titulo = [regex]::Match($ficha, '(?s)<h1 class="title"[^>]*>(.*?)</h1>').Groups[1].Value
+      $lugar = [regex]::Match($ficha, '(?s)<dl class="place">.*?<dd>(.*?)</dd>').Groups[1].Value
+      $precio = ConvertTo-Limpio ([regex]::Match($ficha, '(?s)<dl class="price">.*?<dd>(.*?)</dd>').Groups[1].Value)
+      if ($precio -match '(?i)gratis|gratuit|entrada libre') { $precio = 'Gratis' }
+      elseif ($precio.Length -gt 40) { $precio = '' }
+      $ini = [regex]::Match($ficha, '(?s)<dl class="inidate">.*?datetime="([^"]*)"').Groups[1].Value
+      $fin = [regex]::Match($ficha, '(?s)<dl class="findate">.*?datetime="([^"]*)"').Groups[1].Value
+      if (-not $ini) { $ini = $fechas[0] }
+      if (-not $fin) { $fin = $fechas[-1] }
+      $ev = [pscustomobject]@{ name = $titulo; startDate = $ini; endDate = $fin; location = [pscustomobject]@{ name = $lugar }; precio = $precio; url = $enlace }
+      ConvertTo-Evento $ev $fuente $enlace
+    }
+  }
+}
+
+# Lector propio de LPA Cultura: todo sale de las tarjetas del listado.
+function Get-EventosLpaCultura($fuente) {
+  $meses = 'enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'
+  $hoyDia = (Get-Date).Date
+  foreach ($pagina in 1..10) {
+    $html = (Get-Texto "$($fuente.web)?page=$pagina") -replace '(?s)<!--.*?-->', ''
+    $tarjetas = @($html -split 'class="show-event">' | Select-Object -Skip 1)
+    if (-not $tarjetas) { break }
+    foreach ($t in $tarjetas) {
+      $nombre = [regex]::Match($t, '(?s)<div class="name[^"]*">\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>')
+      $textos = @([regex]::Matches($t, '(?s)<div class="pl-2 text-sm[^"]*">\s*<p>(.*?)</p>') | ForEach-Object { ConvertTo-Limpio $_.Groups[1].Value })
+      if (-not $nombre.Success -or -not $textos) { continue }
+      $dias = @([regex]::Matches($textos[0], "(\d{1,2}), ($($meses -join '|'))"))
+      if (-not $dias) { continue }
+      # La web no escribe el anio: es el primero en el que el evento no ha terminado.
+      $mesFin = [array]::IndexOf($meses, $dias[-1].Groups[2].Value) + 1
+      $fin = Get-Date -Year $hoyDia.Year -Month $mesFin -Day ([int]$dias[-1].Groups[1].Value)
+      if ($fin.Date -lt $hoyDia) { $fin = $fin.AddYears(1) }
+      $mesIni = [array]::IndexOf($meses, $dias[0].Groups[2].Value) + 1
+      $ini = Get-Date -Year $fin.Year -Month $mesIni -Day ([int]$dias[0].Groups[1].Value)
+      if ($ini.Date -gt $fin.Date) { $ini = $ini.AddYears(-1) }
+      $inicio = $ini.ToString('yyyy-MM-dd')
+      if ($textos[0] -match ' de (\d{1,2}):(\d{2})') { $inicio += 'T{0}:{1}' -f $Matches[1], $Matches[2] }
+
+      $etiquetas = ([regex]::Matches($t, '(?s)<div class="rounded-lg text-black[^>]*>(.*?)</div>') | ForEach-Object { ConvertTo-Limpio $_.Groups[1].Value }) -join ' '
+      $etiquetas = $etiquetas.Normalize('FormD') -replace '\p{Mn}', ''
+      $titulo = ConvertTo-Limpio $nombre.Groups[2].Value
+      $tipo = Get-Tipo $titulo
+      if ($etiquetas -match '(?i)deport') { $tipo = 'deporte' }
+      elseif ($tipo -eq 'otros') {
+        if ($etiquetas -match '(?i)musica') { $tipo = 'musica' }
+        elseif ($etiquetas -match '(?i)teatro|danza|circo|escenicas') { $tipo = 'teatro' }
+        elseif ($etiquetas -match '(?i)taller') { $tipo = 'talleres' }
+        elseif ($etiquetas -match '(?i)literatura|museo|exposicion|cine|artes') { $tipo = 'cultura' }
+      }
+
+      $lugar = if ($textos.Count -gt 1) { $textos[1] } else { '' }
+      $enlace = $nombre.Groups[1].Value
+      $ev = [pscustomobject]@{ name = $titulo; startDate = $inicio; endDate = $fin.ToString('yyyy-MM-dd'); location = [pscustomobject]@{ name = $lugar }; tipo = $tipo; url = $enlace }
+      ConvertTo-Evento $ev $fuente $enlace
+    }
+  }
+}
+
+# Agenda de turismo del Cabildo: toda la isla.
+function Get-EventosCabildo($fuente) {
+  $conocidos = @{}
+  foreach ($m in (Get-Content "$PSScriptRoot\fuentes.json" -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })) { $conocidos[$m.municipio] = $true }
+  $vistos = @{}
+  foreach ($pagina in 1..15) {
+    # A veces la web responde sin la lista: se reintenta.
+    foreach ($intento in 1..6) {
+      $html = Get-Texto "$($fuente.web)?r=event%2Findex&L=0&id=4066&page=$pagina"
+      if ($html -match '<h3 class="title">') { break }
+      Start-Sleep -Seconds 2
+    }
+    if ($pagina -eq 1 -and $html -notmatch '<h3 class="title">') { throw 'la web respondio sin la lista de eventos' }
+    $nuevos = 0
+    $patron = '(?s)<h3 class="title"><a href="([^"]+)"[^>]*>(.*?)</a></h3>\s*<p class="location">(.*?)</p>\s*<p class="date">(.*?)</p>'
+    foreach ($m in [regex]::Matches($html, $patron)) {
+      $enlace = [Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
+      if ($vistos[$enlace]) { continue }
+      $vistos[$enlace] = $true; $nuevos++
+      $fechas = @([regex]::Matches($m.Groups[4].Value, '(\d\d)/(\d\d)/(\d{4})') | ForEach-Object { '{0}-{1}-{2}' -f $_.Groups[3].Value, $_.Groups[2].Value, $_.Groups[1].Value })
+      if (-not $fechas) { continue }
+      $sitio = ConvertTo-Limpio $m.Groups[3].Value
+      $lugar = $sitio; $municipio = 'Varios municipios'
+      if ($sitio -match '^(.*)\(([^()]+)\)$') {
+        $lugar = $Matches[1].Trim(); $nombre = $Matches[2].Trim()
+        if ($conocidos[$nombre]) { $municipio = $nombre }
+      }
+      $ev = [pscustomobject]@{ name = $m.Groups[2].Value; startDate = $fechas[0]; endDate = $fechas[-1]; location = [pscustomobject]@{ name = $lugar }; url = $enlace }
+      ConvertTo-Evento $ev ([pscustomobject]@{ municipio = $municipio }) $enlace
+    }
+    if (-not $nuevos) { break }
+  }
+}
+
+# Calendario publico de Google (formato iCal). No se leen los eventos con repeticion (RRULE).
+function Get-EventosICal($fuente) {
+  $ical = (Get-Texto $fuente.ical) -replace '\r?\n[ \t]', ''
+  $zona = [TimeZoneInfo]::FindSystemTimeZoneById('GMT Standard Time')
+  foreach ($bloque in ($ical -split 'BEGIN:VEVENT' | Select-Object -Skip 1)) {
+    if ($bloque -match '(?m)^(RRULE|STATUS:CANCELLED)') { continue }
+    $campo = @{}
+    foreach ($n in 'DTSTART', 'DTEND', 'SUMMARY', 'LOCATION') {
+      $campo[$n] = [regex]::Match($bloque, "(?m)^$n[^:\r\n]*:([^\r\n]*)").Groups[1].Value -replace '\\n', ' ' -replace '\\([,;\\])', '$1'
+    }
+    $titulo = $campo.SUMMARY
+    # Avisos administrativos, que no son actividades.
+    if ($titulo -match '(?i)unidad m.vil|\bDNI\b|^pleno\b|recogida de') { continue }
+    $fechas = @{}
+    foreach ($n in 'DTSTART', 'DTEND') {
+      $v = $campo[$n]
+      if ($v -match '^\d{8}T\d{6}Z$') {
+        $utc = [datetime]::ParseExact($v, "yyyyMMdd'T'HHmmss'Z'", [Globalization.CultureInfo]::InvariantCulture)
+        $fechas[$n] = [TimeZoneInfo]::ConvertTimeFromUtc($utc, $zona).ToString("yyyy-MM-dd'T'HH:mm")
+      } elseif ($v -match '^(\d{4})(\d\d)(\d\d)(T(\d\d)(\d\d))?') {
+        $fechas[$n] = '{0}-{1}-{2}' -f $Matches[1], $Matches[2], $Matches[3]
+        if ($Matches[4]) { $fechas[$n] += 'T{0}:{1}' -f $Matches[5], $Matches[6] }
+        # En iCal el ultimo dia de un evento sin hora no esta incluido.
+        elseif ($n -eq 'DTEND') { $fechas[$n] = ([datetime]$fechas[$n]).AddDays(-1).ToString('yyyy-MM-dd') }
+      }
+    }
+    $ev = [pscustomobject]@{ name = $titulo; startDate = $fechas.DTSTART; endDate = $fechas.DTEND; location = [pscustomobject]@{ name = $campo.LOCATION }; url = $fuente.web }
+    ConvertTo-Evento $ev $fuente $fuente.web
+  }
+}
+
+# Lector propio de Arucas: las fechas vienen escritas ("Del 19 al 23 de diciembre").
+function Get-EventosArucas($fuente) {
+  $meses = 'enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'
+  $hoyDia = (Get-Date).Date
+  $html = Get-Texto $fuente.web
+  foreach ($a in [regex]::Matches($html, '(?s)<article.*?</article>')) {
+    $enlace = [regex]::Match($a.Value, 'href="(modules\.php[^"]*ver_gen[^"]*)"').Groups[1].Value
+    $titulo = ConvertTo-Limpio ([regex]::Match($a.Value, '(?s)<span class="entry-title"[^>]*>(.*?)</span>').Groups[1].Value)
+    $texto = (ConvertTo-Limpio ([regex]::Match($a.Value, '(?s)<span class="posted-on">(.*?)</span>').Groups[1].Value)).ToLower()
+    # Cada numero toma el primer mes que aparece despues de el.
+    $dias = @(foreach ($n in [regex]::Matches($texto, '\b\d{1,2}\b')) {
+      $mes = [regex]::Match($texto.Substring($n.Index), ($meses -join '|')).Value
+      if ($mes) { [pscustomobject]@{ d = [int]$n.Value; m = [array]::IndexOf($meses, $mes) + 1 } }
+    })
+    if (-not $dias -or -not $enlace) { continue }
+    try {
+      $fin = Get-Date -Year $hoyDia.Year -Month $dias[-1].m -Day $dias[-1].d
+      # Sin anio en la web: solo se pasa al siguiente si quedaria muy atras.
+      if ($fin.Date -lt $hoyDia.AddDays(-60)) { $fin = $fin.AddYears(1) }
+      $ini = Get-Date -Year $fin.Year -Month $dias[0].m -Day $dias[0].d
+      if ($ini.Date -gt $fin.Date) { $ini = $ini.AddYears(-1) }
+    } catch { continue }
+    $url = "$(([uri]$fuente.web).GetLeftPart('Authority'))/$([Net.WebUtility]::HtmlDecode($enlace))"
+    $ev = [pscustomobject]@{ name = $titulo; startDate = $ini.ToString('yyyy-MM-dd'); endDate = $fin.ToString('yyyy-MM-dd'); url = $url }
+    ConvertTo-Evento $ev $fuente $url
+  }
+}
+
+function ConvertTo-Evento($ev, $fuente, $enlace) {
+  $patron = '^(\d{4})-(\d{1,2})-(\d{1,2})(?:T(\d{1,2}):(\d{2}))?'
+  if ([string]$ev.startDate -notmatch $patron) { return }
+  $inicio = '{0}-{1:D2}-{2:D2}' -f $Matches[1], [int]$Matches[2], [int]$Matches[3]
+  $hora = ''
+  if ($Matches[4]) { $hora = '{0:D2}:{1}' -f [int]$Matches[4], $Matches[5] }
+  if ($hora -in '00:00', '00:01') { $hora = '' }
+  $fin = $inicio
+  if ([string]$ev.endDate -match $patron) { $fin = '{0}-{1:D2}-{2:D2}' -f $Matches[1], [int]$Matches[2], [int]$Matches[3] }
+  if ($fin -lt $inicio) { $fin = $inicio }
+  if ($fin -lt $hoy) { return }
+  $titulo = ConvertTo-Limpio $ev.name
+  # Las agendas de cargos publicos no son actividades.
+  if (-not $titulo -or $titulo -match '(?i)^agenda (del|de la) (alcalde|alcaldesa)|^agenda institucional') { return }
+  $lugar = ConvertTo-Limpio (@($ev.location)[0].name)
+  if ($ev.url) { $enlace = [string]$ev.url }
+  $tipo = Get-Correccion $titulo
+  if (-not $tipo) { $tipo = if ($ev.tipo) { $ev.tipo } else { Get-Tipo $titulo } }
+  [pscustomobject]@{
+    titulo = $titulo; tipo = $tipo; municipio = $fuente.municipio; lugar = $lugar
+    fecha = $inicio; fechaFin = $fin; hora = $hora; precio = [string]$ev.precio; enlace = $enlace
+  }
+}
+
+$fuentes = Get-Content "$PSScriptRoot\fuentes.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$todos = @()
+$anteriores = @()
+if (Test-Path "$PSScriptRoot\eventos.js") {
+  $previoJs = (Get-Content "$PSScriptRoot\eventos.js" -Raw -Encoding UTF8) -replace '(?s)^.*?const EVENTOS = ', '' -replace ';\s*$', ''
+  $anteriores = @($previoJs | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.fechaFin -ge $hoy })
+}
+$activas = @($fuentes | Where-Object { $_.lector -ne 'pendiente' })
+if ($Solo) {
+  $activas = @($activas | Where-Object { $_.municipio -eq $Solo })
+  if (-not $activas) { Write-Output "No hay ninguna fuente activa llamada $Solo"; exit 1 }
+  $previo = (Get-Content "$PSScriptRoot\eventos.js" -Raw -Encoding UTF8) -replace '(?s)^.*?const EVENTOS = ', '' -replace ';\s*$', ''
+  $todos = @($previo | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.municipio -ne $Solo -and $_.fechaFin -ge $hoy })
+}
+# -SoloHorarios: no busca eventos nuevos, solo relee los horarios de los ya guardados.
+if ($SoloHorarios -or $SoloUbicaciones) {
+  $activas = @()
+  $previo = (Get-Content "$PSScriptRoot\eventos.js" -Raw -Encoding UTF8) -replace '(?s)^.*?const EVENTOS = ', '' -replace ';\s*$', ''
+  $todos = @($previo | ConvertFrom-Json | ForEach-Object { $_ })
+}
+$n = 0
+foreach ($f in $activas) {
+  $n++
+  [IO.File]::WriteAllText("$PSScriptRoot\progreso.txt", "EN MARCHA: fuente $n de $($activas.Count) - $($f.municipio) ($($f.web))`r`nUltimo cambio: $(Get-Date -Format HH:mm)`r`n")
+  $antes = $todos.Count
+  $fallos = 0
+  try {
+    if ($f.lector -eq 'teatro') {
+      $todos += @(Get-EventosTeatro $f)
+    } elseif ($f.lector -eq 'granca') {
+      $todos += @(Get-EventosGranca $f)
+    } elseif ($f.lector -eq 'udlp') {
+      $todos += @(Get-EventosUdlp $f)
+    } elseif ($f.lector -eq 'conciertos') {
+      $todos += @(Get-EventosConciertos $f)
+    } elseif ($f.lector -eq 'cuyas') {
+      $todos += @(Get-EventosCuyas $f)
+    } elseif ($f.lector -eq 'telde') {
+      $todos += @(Get-EventosTelde $f)
+    } elseif ($f.lector -eq 'jazzcafe') {
+      $todos += @(Get-EventosJazzCafe $f)
+    } elseif ($f.lector -eq 'entrees') {
+      $todos += @(Get-EventosEntrees $f)
+    } elseif ($f.lector -eq 'cine') {
+      $todos += @(Get-EventosCine $f)
+    } elseif ($f.lector -eq 'cabildo') {
+      $todos += @(Get-EventosCabildo $f)
+    } elseif ($f.lector -eq 'ical') {
+      $todos += @(Get-EventosICal $f)
+    } elseif ($f.lector -eq 'arucas') {
+      $todos += @(Get-EventosArucas $f)
+    } elseif ($f.lector -eq 'lpacultura') {
+      $todos += @(Get-EventosLpaCultura $f)
+    } elseif ($f.lector -eq 'lpgc') {
+      $todos += @(Get-EventosLpgc $f)
+    } elseif ($f.lector -eq 'portada') {
+      $todos += @(Get-EventoJsonLd (Get-Texto "$($f.web)/") | ForEach-Object { ConvertTo-Evento $_ $f $f.web })
+    } else {
+      $lista = Get-Texto "$($f.web)/wp-json/wp/v2/$($f.tipo)?per_page=$PorWeb&_fields=link" | ConvertFrom-Json
+      foreach ($item in $lista) {
+        try {
+          $ev = @(Get-EventoJsonLd (Get-Texto $item.link))[0]
+          if ($ev) { $todos += @(ConvertTo-Evento $ev $f $item.link) }
+        } catch { $fallos++ }
+      }
+    }
+    for ($i = $antes; $i -lt $todos.Count; $i++) { $todos[$i] | Add-Member -NotePropertyName fuente -NotePropertyValue $f.web -Force }
+    $guardados = @($anteriores | Where-Object { $_.fuente -eq $f.web })
+    if ($todos.Count -eq $antes -and $guardados.Count -gt 3) { throw 'la web no devolvio nada' }
+    Write-Output ("{0}: {1} eventos ({2} paginas con error)" -f $f.municipio, ($todos.Count - $antes), $fallos)
+  } catch {
+    Write-Output ("{0} ({1}): NO SE PUDO LEER, se conservan los anteriores - {2}" -f $f.municipio, $f.web, $_.Exception.Message)
+    $todos += @($anteriores | Where-Object { $_.fuente -eq $f.web })
+  }
+}
+
+if (-not $todos.Count) { Write-Output 'No se ha obtenido ningun evento; eventos.js no se modifica.'; exit 1 }
+# Los partidos que se juegan fuera de la isla no se muestran.
+$unicos = @(Remove-Duplicados $todos | Where-Object { $_.municipio -ne 'Fuera de la isla' } | Sort-Object fecha, hora, titulo)
+if (-not $SoloUbicaciones) { $unicos = @(Add-Horarios $unicos) }
+$unicos = @(Add-Ubicaciones $unicos)
+# Los eventos conservados de antes pueden traer un tipo que ya no existe, o faltarles una correccion.
+foreach ($e in $unicos) {
+  $corregido = Get-Correccion $e.titulo
+  if ($corregido) { $e.tipo = $corregido } elseif ($e.tipo -notin $TiposValidos) { $e.tipo = Get-Tipo $e.titulo }
+}
+$js = "// Generado por actualizar.ps1 el $hoy. No editar a mano.`nconst EVENTOS = " + (ConvertTo-Json $unicos -Depth 4) + ";`n"
+[IO.File]::WriteAllText("$PSScriptRoot\eventos.js", $js, (New-Object Text.UTF8Encoding $false))
+Write-Output "Total: $($unicos.Count) eventos guardados en eventos.js"
+[IO.File]::WriteAllText("$PSScriptRoot\progreso.txt", "TERMINADO a las $(Get-Date -Format HH:mm): $($unicos.Count) eventos`r`n")

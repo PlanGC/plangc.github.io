@@ -1,0 +1,134 @@
+[
+    {
+        "patron":  "victor jara",
+        "nombre":  "Teatro Víctor Jara",
+        "municipio":  "Santa Lucía de Tirajana",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "juan ramon jimenez",
+        "nombre":  "Teatro Municipal Juan Ramón Jiménez",
+        "municipio":  "Telde",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "nuevo teatro viejo",
+        "nombre":  "Nuevo Teatro Viejo",
+        "municipio":  "Arucas",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "auditorio de teror",
+        "nombre":  "Auditorio de Teror",
+        "municipio":  "Teror",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "cruce de cultura",
+        "nombre":  "Teatro Cruce de Culturas",
+        "municipio":  "Agüimes",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "hesperides",
+        "nombre":  "Teatro Hespérides",
+        "municipio":  "Santa María de Guía",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "guaires",
+        "nombre":  "Centro Cultural Guaires",
+        "municipio":  "Gáldar",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "garcia lorca",
+        "nombre":  "Centro Cultural Federico García Lorca",
+        "municipio":  "Ingenio",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "centro cultural maspalomas",
+        "nombre":  "Centro Cultural Maspalomas",
+        "municipio":  "San Bartolomé de Tirajana",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "cicca",
+        "nombre":  "Centro Cultural Cicca",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "teatro"
+    },
+    {
+        "patron":  "gabinete literario",
+        "nombre":  "Gabinete Literario",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "alboroto",
+        "nombre":  "Alboroto",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "talleres palermo",
+        "nombre":  "Talleres Palermo",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "canarias en vivo",
+        "nombre":  "Canarias en Vivo",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "sala faro",
+        "nombre":  "Sala Faro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "imaginario",
+        "nombre":  "Imaginario",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "azabache",
+        "nombre":  "Azabache",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "lambada",
+        "nombre":  "Lambada Records",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "^(sala )?el bote",
+        "nombre":  "El Bote",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "gran canaria arena",
+        "nombre":  "Gran Canaria Arena",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "estadio( de)? gran canaria",
+        "nombre":  "Estadio de Gran Canaria",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    },
+    {
+        "patron":  "plaza de la musica",
+        "nombre":  "Plaza de la Música",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "tipo":  "musica"
+    }
+]

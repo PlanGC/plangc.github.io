@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanGC · Agenda de Gran Canaria</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="logo/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0a4f66">
+  <meta name="description" content="Agenda de actividades en Gran Canaria: música, teatro, cultura, fiestas, deporte y más.">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca-app">
+      <img class="simbolo" src="logo/plangc-simbolo-claro.svg" alt="" width="72" height="72">
+      <div>
+        <h1><img src="logo/plangc-letras-claro.svg" alt="PlanGC" width="136" height="36"></h1>
+        <p>Qué hacer en Gran Canaria</p>
+      </div>
+    </div>
+    <button id="btn-nuevo" class="primario" type="button">Añadir evento</button>
+  </header>
+
+  <main>
+    <nav class="vistas" aria-label="Forma de ver los eventos">
+      <button type="button" data-vista="lista">Listado</button>
+      <button type="button" data-vista="mapa">Mapa</button>
+      <button type="button" data-vista="calendario">Calendario</button>
+    </nav>
+
+    <form id="filtros" class="filtros">
+      <label>Buscar <input type="search" name="texto" placeholder="Nombre o lugar"></label>
+      <label>Tipo <select name="tipo"><option value="">Todos</option></select></label>
+      <label>Municipio <select name="municipio"><option value="">Toda la isla</option></select></label>
+      <label class="solo-fecha">Cuándo
+        <select name="cuando">
+          <option value="proximos">Próximos</option>
+          <option value="hoy">Hoy</option>
+          <option value="finde">Este fin de semana</option>
+          <option value="semana">Próximos 7 días</option>
+          <option value="rango">Elegir fechas</option>
+        </select>
+      </label>
+      <label class="solo-rango">Desde <input type="date" name="desde"></label>
+      <label class="solo-rango">Hasta <input type="date" name="hasta"></label>
+      <label class="casilla"><input type="checkbox" name="gratis"> Solo gratis</label>
+      <button type="reset">Limpiar</button>
+    </form>
+
+    <p id="contador" class="contador" aria-live="polite"></p>
+
+    <section id="vista-lista"></section>
+    <section id="vista-mapa" hidden><div id="lienzo-mapa"></div></section>
+    <section id="vista-calendario" hidden></section>
+  </main>
+
+  <dialog id="dialogo">
+    <form id="form-evento">
+      <h2>Añadir evento</h2>
+      <label>Título <input name="titulo" required maxlength="120"></label>
+      <div class="dos">
+        <label>Tipo <select name="tipo" required></select></label>
+        <label>Municipio <select name="municipio" required></select></label>
+      </div>
+      <label>Lugar <input name="lugar" maxlength="120"></label>
+      <div class="dos">
+        <label>Fecha <input type="date" name="fecha" required></label>
+        <label>Hora <input type="time" name="hora"></label>
+      </div>
+      <div class="dos">
+        <label>Último día (si dura varios) <input type="date" name="fechaFin"></label>
+        <label>Precio <input name="precio" maxlength="40" placeholder="Gratis, 10 €…"></label>
+      </div>
+      <label>Enlace (web o post de Instagram) <input type="url" name="enlace" placeholder="https://"></label>
+      <p class="nota">Por ahora se guarda solo en este navegador.</p>
+      <div class="acciones">
+        <button type="button" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="datos.js"></script>
+  <script src="eventos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

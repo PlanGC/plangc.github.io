@@ -1,0 +1,64 @@
+name: Actualizar y publicar
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # hora UTC: entre las 5 y las 7 en Canarias
+  workflow_dispatch:        # boton "Run workflow" para lanzarlo a mano
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Al subir cambios solo se publica; las fuentes se leen cada dia o a mano.
+      - name: Leer las fuentes
+        if: github.event_name != 'push'
+        shell: powershell
+        run: |
+          .\actualizar.ps1
+          if ((Get-Content progreso.txt -Raw) -notmatch 'TERMINADO') { exit 1 }
+          exit 0
+
+      - name: Guardar los eventos nuevos
+        if: github.event_name != 'push'
+        shell: powershell
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eventos.js ubicaciones.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "Actualizacion diaria de eventos"
+            git push
+          }
+          exit $LASTEXITCODE
+
+      - name: Preparar la web
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory _site | Out-Null
+          Copy-Item index.html, styles.css, app.js, datos.js, eventos.js, manifest.webmanifest _site
+          Copy-Item logo _site -Recurse
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v5

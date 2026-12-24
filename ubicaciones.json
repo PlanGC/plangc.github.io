@@ -1,0 +1,407 @@
+{
+    "Agencia de Extensión Agraria de Santa Brígida|Santa Brígida":  {
+                                                                        "lat":  null,
+                                                                        "lng":  null,
+                                                                        "visto":  "2026-12-23"
+                                                                    },
+    "Alboroto|Las Palmas de Gran Canaria":  {
+                                                "lat":  null,
+                                                "lng":  null,
+                                                "visto":  "2026-12-23"
+                                            },
+    "Auditorio Alfredo Kraus|Las Palmas de Gran Canaria":  {
+                                                               "lat":  28.130213,
+                                                               "lng":  -15.449014,
+                                                               "origen":  "nombre"
+                                                           },
+    "Auditorio de Teror|Teror":  {
+                                     "lat":  28.058547,
+                                     "lng":  -15.547982,
+                                     "origen":  "direccion"
+                                 },
+    "Base Naval|Las Palmas de Gran Canaria":  {
+                                                  "lat":  28.135145,
+                                                  "lng":  -15.428737,
+                                                  "origen":  "coordenadas"
+                                              },
+    "Biblioteca Municipal Alexis Ravelo|Las Palmas de Gran Canaria":  {
+                                                                          "lat":  28.097851,
+                                                                          "lng":  -15.478644,
+                                                                          "origen":  "coordenadas"
+                                                                      },
+    "Biblioteca Municipal de Valsequillo de Gran Canaria \"Benito Pérez Galdós\", Pl. San Miguel, 8, 35217 Valsequillo, Las Palmas, España|Valsequillo":  {
+                                                                                                                                                              "lat":  27.991133,
+                                                                                                                                                              "lng":  -15.498559,
+                                                                                                                                                              "origen":  "nombre"
+                                                                                                                                                          },
+    "Biblioteca Municipal Dolores Campos-Herrero|Las Palmas de Gran Canaria":  {
+                                                                                   "lat":  28.113246,
+                                                                                   "lng":  -15.433878,
+                                                                                   "origen":  "coordenadas"
+                                                                               },
+    "Biblioteca Municipal Josefina de La Torre|Las Palmas de Gran Canaria":  {
+                                                                                 "lat":  28.132376,
+                                                                                 "lng":  -15.442644,
+                                                                                 "origen":  "coordenadas"
+                                                                             },
+    "Biblioteca Municipal La Isleta|Las Palmas de Gran Canaria":  {
+                                                                      "lat":  28.15058,
+                                                                      "lng":  -15.420278,
+                                                                      "origen":  "coordenadas"
+                                                                  },
+    "Buenos Aires Jazz Café|Las Palmas de Gran Canaria":  {
+                                                              "lat":  28.101315,
+                                                              "lng":  -15.412634,
+                                                              "origen":  "direccion"
+                                                          },
+    "Calle Nueva|Santa Brígida":  {
+                                      "lat":  28.034038,
+                                      "lng":  -15.499067,
+                                      "origen":  "nombre"
+                                  },
+    "Canarias en Vivo|Las Palmas de Gran Canaria":  {
+                                                        "lat":  null,
+                                                        "lng":  null,
+                                                        "visto":  "2026-12-24"
+                                                    },
+    "Casa Consistorial|Teror":  {
+                                    "lat":  28.05937,
+                                    "lng":  -15.548537,
+                                    "origen":  "direccion"
+                                },
+    "Casa de Los Ponce|Ingenio":  {
+                                      "lat":  null,
+                                      "lng":  null,
+                                      "visto":  "2026-12-23"
+                                  },
+    "Castillo de Mata|Las Palmas de Gran Canaria":  {
+                                                        "lat":  28.107289,
+                                                        "lng":  -15.421664,
+                                                        "origen":  "coordenadas"
+                                                    },
+    "CEIP Sataute|Santa Brígida":  {
+                                       "lat":  null,
+                                       "lng":  null,
+                                       "visto":  "2026-12-24"
+                                   },
+    "Centro Cultural Cicca|Las Palmas de Gran Canaria":  {
+                                                             "lat":  28.102259,
+                                                             "lng":  -15.416372,
+                                                             "origen":  "nombre"
+                                                         },
+    "Centro Cultural Federico García Lorca|Ingenio":  {
+                                                          "lat":  27.91746,
+                                                          "lng":  -15.443528,
+                                                          "origen":  "nombre"
+                                                      },
+    "Centro Cultural Guaires|Gáldar":  {
+                                           "lat":  28.144634,
+                                           "lng":  -15.657544,
+                                           "origen":  "coordenadas"
+                                       },
+    "Centro Cultural Maspalomas|San Bartolomé de Tirajana":  {
+                                                                 "lat":  27.766605,
+                                                                 "lng":  -15.580932,
+                                                                 "origen":  "nombre"
+                                                             },
+    "Centro de Mayores de Ingenio|Ingenio":  {
+                                                 "lat":  null,
+                                                 "lng":  null,
+                                                 "visto":  "2026-12-23"
+                                             },
+    "El Refugio|Las Palmas de Gran Canaria":  {
+                                                  "lat":  28.142132,
+                                                  "lng":  -15.429888,
+                                                  "origen":  "coordenadas"
+                                              },
+    "Espacio Joven Municipal|Santa Brígida":  {
+                                                  "lat":  null,
+                                                  "lng":  null,
+                                                  "visto":  "2026-12-23"
+                                              },
+    "Espacio Juan Sixto Muñoz|Santa Brígida":  {
+                                                   "lat":  null,
+                                                   "lng":  null,
+                                                   "visto":  "2026-12-23"
+                                               },
+    "Estadio de Gran Canaria|Las Palmas de Gran Canaria":  {
+                                                               "lat":  28.100234,
+                                                               "lng":  -15.456725,
+                                                               "origen":  "nombre"
+                                                           },
+    "Estadio Gran Canaria|Las Palmas de Gran Canaria":  {
+                                                            "lat":  28.100234,
+                                                            "lng":  -15.456725,
+                                                            "origen":  "nombre"
+                                                        },
+    "Gabinete Literario|Las Palmas de Gran Canaria":  {
+                                                          "lat":  28.103174,
+                                                          "lng":  -15.416606,
+                                                          "origen":  "nombre"
+                                                      },
+    "Gran Canaria Arena|Las Palmas de Gran Canaria":  {
+                                                          "lat":  28.103008,
+                                                          "lng":  -15.456938,
+                                                          "origen":  "nombre"
+                                                      },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=10183\u0026id=4066\u0026L=0|32ª Feria de Artesanía Parque de San Telmo":  {
+                                                                                                                                                                  "lat":  null,
+                                                                                                                                                                  "lng":  null,
+                                                                                                                                                                  "visto":  "2026-12-23"
+                                                                                                                                                              },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=10185\u0026id=4066\u0026L=0|San Silvestre Las Palmas de Gran Canaria":  {
+                                                                                                                                                                "lat":  null,
+                                                                                                                                                                "lng":  null,
+                                                                                                                                                                "visto":  "2026-12-23"
+                                                                                                                                                            },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=10324\u0026id=4066\u0026L=0|Gran Canaria O-Meeting":  {
+                                                                                                                                              "lat":  null,
+                                                                                                                                              "lng":  null,
+                                                                                                                                              "visto":  "2026-12-23"
+                                                                                                                                          },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=10350\u0026id=4066\u0026L=0|Gran Canaria Walking Festival":  {
+                                                                                                                                                     "lat":  null,
+                                                                                                                                                     "lng":  null,
+                                                                                                                                                     "visto":  "2026-12-23"
+                                                                                                                                                 },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=11264\u0026id=4066\u0026L=0|Feria Europea del Queso":  {
+                                                                                                                                               "lat":  null,
+                                                                                                                                               "lng":  null,
+                                                                                                                                               "visto":  "2026-12-23"
+                                                                                                                                           },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=11678\u0026id=4066\u0026L=0|XXX TORNEO INTERNACIONAL LALIGA FC FUTURES en Gran Canaria 2026":  {
+                                                                                                                                                                                       "lat":  null,
+                                                                                                                                                                                       "lng":  null,
+                                                                                                                                                                                       "visto":  "2026-12-23"
+                                                                                                                                                                                   },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=11728\u0026id=4066\u0026L=0|Transgrancanaria":  {
+                                                                                                                                        "lat":  null,
+                                                                                                                                        "lng":  null,
+                                                                                                                                        "visto":  "2026-12-23"
+                                                                                                                                    },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=9362\u0026id=4066\u0026L=0|Challenge Mogán Gran Canaria":  {
+                                                                                                                                                   "lat":  null,
+                                                                                                                                                   "lng":  null,
+                                                                                                                                                   "visto":  "2026-12-23"
+                                                                                                                                               },
+    "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=9381\u0026id=4066\u0026L=0|Carnaval de Las Palmas de Gran Canaria":  {
+                                                                                                                                                             "lat":  null,
+                                                                                                                                                             "lng":  null,
+                                                                                                                                                             "visto":  "2026-12-23"
+                                                                                                                                                         },
+    "https://ingenio.es/events/visita-al-parque-sur-de-maspalomas-%c2%b7-san-bartolome-de-tirajana/|Visita al Parque Sur de Maspalomas · San Bartolomé de Tirajana":  {
+                                                                                                                                                                          "lat":  null,
+                                                                                                                                                                          "lng":  null,
+                                                                                                                                                                          "visto":  "2026-12-23"
+                                                                                                                                                                      },
+    "https://teldecultura.org/events/abrimos-plazas-para-el-club-de-lectura-de-fantasia-y-ciencia-ficcion-de-las-bibliotecas-municipales-de-telde/|¡Abrimos plazas para el Club de lectura de Fantasía y Ciencia Ficción de las Bibliotecas Municipales de Telde!":  {
+                                                                                                                                                                                                                                                                         "lat":  null,
+                                                                                                                                                                                                                                                                         "lng":  null,
+                                                                                                                                                                                                                                                                         "visto":  "2026-12-24"
+                                                                                                                                                                                                                                                                     },
+    "https://teldecultura.org/events/belen-tradicional-de-san-gregorio-2026/|Belén Tradicional de San Gregorio 2026":  {
+                                                                                                                           "lat":  null,
+                                                                                                                           "lng":  null,
+                                                                                                                           "visto":  "2026-12-24"
+                                                                                                                       },
+    "https://teldecultura.org/events/blancanieves-mas-alla-del-espejo/|BLANCANIEVES, MÁS ALLÁ DEL ESPEJO":  {
+                                                                                                                "lat":  null,
+                                                                                                                "lng":  null,
+                                                                                                                "visto":  "2026-12-24"
+                                                                                                            },
+    "https://teldecultura.org/events/cantilandia-como-estan-ustedes/|CANTILANDIA. ¿CÓMO ESTÁN USTEDES?":  {
+                                                                                                              "lat":  null,
+                                                                                                              "lng":  null,
+                                                                                                              "visto":  "2026-12-24"
+                                                                                                          },
+    "https://teldecultura.org/events/conferencia-que-futuro-quieres-para-tus-hijos/|CONFERENCIA ¿QUÉ FUTURO QUIERES PARA TUS HIJOS?":  {
+                                                                                                                                           "lat":  null,
+                                                                                                                                           "lng":  null,
+                                                                                                                                           "visto":  "2026-12-24"
+                                                                                                                                       },
+    "https://teldecultura.org/events/llega-teldelandia-2026-donde-los-suenos-se-hacen-realidad/|¡Llega TeldeLandia 2026, donde los sueños se hacen realidad!":  {
+                                                                                                                                                                    "lat":  null,
+                                                                                                                                                                    "lng":  null,
+                                                                                                                                                                    "visto":  "2026-12-24"
+                                                                                                                                                                },
+    "https://teldecultura.org/events/swingstar-en-telde/|SWINGSTAR EN TELDE":  {
+                                                                                   "lat":  null,
+                                                                                   "lng":  null,
+                                                                                   "visto":  "2026-12-24"
+                                                                               },
+    "https://teldecultura.org/events/telde-acoge-la-xix-edicion-de-imagenes-de-un-tiempo-pasado-una-mirada-etnografica-a-traves-de-la-fotografia-historica/|Telde acoge la XIX edición de «Imágenes de un Tiempo Pasado», una mirada etnográfica a través de la fotografía histórica":  {
+                                                                                                                                                                                                                                                                                            "lat":  null,
+                                                                                                                                                                                                                                                                                            "lng":  null,
+                                                                                                                                                                                                                                                                                            "visto":  "2026-12-24"
+                                                                                                                                                                                                                                                                                        },
+    "https://teldecultura.org/events/teldespide/|Teldespide":  {
+                                                                   "lat":  null,
+                                                                   "lng":  null,
+                                                                   "visto":  "2026-12-24"
+                                                               },
+    "https://teldecultura.org/events/xoel-lopez/|XOEL LOPEZ":  {
+                                                                   "lat":  null,
+                                                                   "lng":  null,
+                                                                   "visto":  "2026-12-24"
+                                                               },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd016Zz0=|ARUCAS NAVIDAD PARA COMPARTIR 2026 - 2027":  {
+                                                                                                                                           "lat":  null,
+                                                                                                                                           "lng":  null,
+                                                                                                                                           "visto":  "2026-12-23"
+                                                                                                                                       },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd056TT0=|EXPOSICIÓN RINCONES Y PAISAJE VS UN MUNDO OSCURO":  {
+                                                                                                                                                  "lat":  null,
+                                                                                                                                                  "lng":  null,
+                                                                                                                                                  "visto":  "2026-12-23"
+                                                                                                                                              },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd05ETT0=|BELÉN TRADICIONAL Y PARTICIPATIVO VECINAL":  {
+                                                                                                                                           "lat":  null,
+                                                                                                                                           "lng":  null,
+                                                                                                                                           "visto":  "2026-12-23"
+                                                                                                                                       },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09Uaz0=|LA FABRICA DE SONIDOS - TRADICIONAL CONCIERTO DE NAVIDAD":  {
+                                                                                                                                                          "lat":  null,
+                                                                                                                                                          "lng":  null,
+                                                                                                                                                          "visto":  "2026-12-23"
+                                                                                                                                                      },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09UQT0=|CAMPEONATO DE CANARIAS INDIVIDUAL FEDERADO DE TENIS DE MESA 2026":  {
+                                                                                                                                                                  "lat":  null,
+                                                                                                                                                                  "lng":  null,
+                                                                                                                                                                  "visto":  "2026-12-23"
+                                                                                                                                                              },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09URT0=|TORNEO SOLIDARIO DE TENIS DE MESA":  {
+                                                                                                                                   "lat":  null,
+                                                                                                                                   "lng":  null,
+                                                                                                                                   "visto":  "2026-12-23"
+                                                                                                                               },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09UYz0=|24 DE DICIEMBRE - SUNSET TO NIGHT":  {
+                                                                                                                                   "lat":  null,
+                                                                                                                                   "lng":  null,
+                                                                                                                                   "visto":  "2026-12-23"
+                                                                                                                               },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1Eaz0=|CIUDAD DE LA NAVIDAD":  {
+                                                                                                                      "lat":  null,
+                                                                                                                      "lng":  null,
+                                                                                                                      "visto":  "2026-12-23"
+                                                                                                                  },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1EQT0=|OMAYRA CAZORLA - DISPARATE":  {
+                                                                                                                            "lat":  null,
+                                                                                                                            "lng":  null,
+                                                                                                                            "visto":  "2026-12-23"
+                                                                                                                        },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1ERT0=|FIN DE AÑO EN FAMILIA":  {
+                                                                                                                       "lat":  null,
+                                                                                                                       "lng":  null,
+                                                                                                                       "visto":  "2026-12-23"
+                                                                                                                   },
+    "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1ETT0=|CAMPANADAS FIN DE AÑO":  {
+                                                                                                                       "lat":  null,
+                                                                                                                       "lng":  null,
+                                                                                                                       "visto":  "2026-12-23"
+                                                                                                                   },
+    "https://www.laspalmasgc.es/es/la-ciudad/agenda/detalle-de-evento-actividad/TALLERES-DE-PARTICIPACION-CIUDADANA-diciembre-2026/|TALLERES DE PARTICIPACIÓN CIUDADANA diciembre 2026":  {
+                                                                                                                                                                                              "lat":  null,
+                                                                                                                                                                                              "lng":  null,
+                                                                                                                                                                                              "visto":  "2026-12-23"
+                                                                                                                                                                                          },
+    "https://www.lpacultura.com/events/2422-gran-cabalgata-ssmm-reyes-magos-de-oriente|Gran Cabalgata SSMM Reyes Magos de Oriente":  {
+                                                                                                                                         "lat":  null,
+                                                                                                                                         "lng":  null,
+                                                                                                                                         "visto":  "2026-12-23"
+                                                                                                                                     },
+    "https://www.lpacultura.com/events/navidad-distritos|Navidad distritos":  {
+                                                                                  "lat":  null,
+                                                                                  "lng":  null,
+                                                                                  "visto":  "2026-12-23"
+                                                                              },
+    "Maspalomas|San Bartolomé de Tirajana":  {
+                                                 "lat":  27.752773,
+                                                 "lng":  -15.597083,
+                                                 "origen":  "nombre"
+                                             },
+    "Nuevo Teatro Viejo|Arucas":  {
+                                      "lat":  null,
+                                      "lng":  null,
+                                      "visto":  "2026-12-24"
+                                  },
+    "Parroquia Ntra. Sra. de La Candelaria|Ingenio":  {
+                                                          "lat":  null,
+                                                          "lng":  null,
+                                                          "visto":  "2026-12-23"
+                                                      },
+    "Pistas de Padel de Valsequillo|Valsequillo":  {
+                                                       "lat":  null,
+                                                       "lng":  null,
+                                                       "visto":  "2026-12-23"
+                                                   },
+    "Playa del Inglés|San Bartolomé de Tirajana":  {
+                                                       "lat":  27.759481,
+                                                       "lng":  -15.574086,
+                                                       "origen":  "nombre"
+                                                   },
+    "Plaza de Canarias (Trasera de Parque Santa Catalina)|Las Palmas de Gran Canaria":  {
+                                                                                            "lat":  28.139845,
+                                                                                            "lng":  -15.428887,
+                                                                                            "origen":  "coordenadas"
+                                                                                        },
+    "Plaza de la Música|Las Palmas de Gran Canaria":  {
+                                                          "lat":  28.129794,
+                                                          "lng":  -15.449878,
+                                                          "origen":  "nombre"
+                                                      },
+    "Plaza de Santa Ana|Las Palmas de Gran Canaria":  {
+                                                          "lat":  28.100634,
+                                                          "lng":  -15.415439,
+                                                          "origen":  "coordenadas"
+                                                      },
+    "Plaza de Santiago|Gáldar":  {
+                                     "lat":  28.145007,
+                                     "lng":  -15.655445,
+                                     "origen":  "coordenadas"
+                                 },
+    "Puerto Rico|Mogán":  {
+                              "lat":  27.786597,
+                              "lng":  -15.711777,
+                              "origen":  "nombre"
+                          },
+    "Talleres Palermo|Las Palmas de Gran Canaria":  {
+                                                        "lat":  28.131659,
+                                                        "lng":  -15.440212,
+                                                        "origen":  "nombre"
+                                                    },
+    "Teatro Cruce de Culturas - Cruce de Arinaga|Agüimes":  {
+                                                                "lat":  27.876698,
+                                                                "lng":  -15.42551,
+                                                                "origen":  "coordenadas"
+                                                            },
+    "Teatro Cruce de Culturas|Agimes":  {
+                                            "lat":  null,
+                                            "lng":  null,
+                                            "visto":  "2026-12-24"
+                                        },
+    "Teatro Cruce de Culturas|Agüimes":  {
+                                             "lat":  27.876606,
+                                             "lng":  -15.425335,
+                                             "origen":  "nombre"
+                                         },
+    "Teatro Cuyás|Las Palmas de Gran Canaria":  {
+                                                    "lat":  28.10646,
+                                                    "lng":  -15.418301,
+                                                    "origen":  "nombre"
+                                                },
+    "Teatro Hespérides|Santa María de Guía":  {
+                                                  "lat":  28.13899,
+                                                  "lng":  -15.6347,
+                                                  "origen":  "direccion"
+                                              },
+    "Teatro Pérez Galdós|Las Palmas de Gran Canaria":  {
+                                                           "lat":  28.103958,
+                                                           "lng":  -15.414094,
+                                                           "origen":  "coordenadas"
+                                                       },
+    "Teatro Víctor Jara|Santa Lucía de Tirajana":  {
+                                                       "lat":  27.844708,
+                                                       "lng":  -15.44477,
+                                                       "origen":  "direccion"
+                                                   }
+}

@@ -1,0 +1,332 @@
+const CLAVE = "plangc-eventos";
+const $ = (sel) => document.querySelector(sel);
+
+// ---------- Fechas (siempre en hora local, formato AAAA-MM-DD) ----------
+const iso = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const deIso = (s) => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
+const enDias = (n) => { const d = new Date(); return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); };
+const mayus = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const fechaLarga = (s) =>
+  mayus(deIso(s).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }));
+const fechaCorta = (s) => deIso(s).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+
+// ---------- Datos ----------
+function leerPropios() {
+  try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch { return []; }
+}
+let propios = leerPropios();
+
+function guardarPropios(lista) {
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify(lista));
+  } catch {
+    alert("No se pudo guardar: el navegador no permite almacenar datos.");
+    return false;
+  }
+  propios = lista;
+  return true;
+}
+
+function todos() {
+  const base = EVENTOS.map((e) => {
+    const fecha = e.fecha || enDias(e.dias);
+    const fin = e.fechaFin || (e.hastaDias !== undefined ? enDias(e.hastaDias) : fecha);
+    return { ...e, fecha, fechaFin: fin };
+  });
+  const tipoValido = (t) => { const v = TIPOS_ANTIGUOS[t] || t; return TIPOS[v] ? v : "otros"; };
+  return [...base, ...propios.map((e) => ({ ...e, fechaFin: e.fechaFin || e.fecha, propio: true }))]
+    .map((e) => ({ ...e, tipo: tipoValido(e.tipo) }))
+    .sort((a, b) => (a.fecha + (a.hora || "")).localeCompare(b.fecha + (b.hora || "")));
+}
+
+// ---------- Dias con actividad ----------
+// Algunos eventos de varios dias solo abren ciertos dias (ver horarios.ps1).
+function activoEn(e, f) {
+  if (f < e.fecha || f > e.fechaFin) return false;
+  if (e.solo) return e.solo.includes(f);
+  if (e.abierto && e.abierto.includes(f)) return true;
+  if (e.cerrado && e.cerrado.includes(f)) return false;
+  return !e.dias || e.dias.includes(deIso(f).getDay());
+}
+
+function activoEntre(e, desde, hasta) {
+  const fin = e.fechaFin < hasta ? e.fechaFin : hasta;
+  for (let f = e.fecha > desde ? e.fecha : desde; f <= fin;) {
+    if (activoEn(e, f)) return true;
+    const d = deIso(f);
+    d.setDate(d.getDate() + 1);
+    f = iso(d);
+  }
+  return false;
+}
+
+// ---------- Filtros ----------
+const filtros = $("#filtros");
+const sinTildes = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const esGratis = (e) => /^(gratis|gratuito|entrada libre|0\s*€?)$/i.test((e.precio || "").trim());
+
+function rangoFechas() {
+  const hoy = enDias(0);
+  switch (filtros.cuando.value) {
+    case "hoy": return [hoy, hoy];
+    case "semana": return [hoy, enDias(6)];
+    case "finde": {
+      const dia = new Date().getDay(); // 0 = domingo
+      return dia === 0 ? [hoy, hoy] : [enDias(6 - dia), enDias(7 - dia)];
+    }
+    case "rango": return [filtros.desde.value || "0000", filtros.hasta.value || "9999"];
+    default: return [hoy, "9999"];
+  }
+}
+
+function filtrar(conFecha) {
+  const texto = sinTildes(filtros.texto.value.trim());
+  const [desde, hasta] = conFecha ? rangoFechas() : ["0000", "9999"];
+  return todos().filter((e) =>
+    (!texto || sinTildes(`${e.titulo} ${e.lugar || ""} ${e.municipio}`).includes(texto)) &&
+    (!filtros.tipo.value || e.tipo === filtros.tipo.value) &&
+    (!filtros.municipio.value || e.municipio === filtros.municipio.value) &&
+    (!filtros.gratis.checked || esGratis(e)) &&
+    activoEntre(e, desde, hasta));
+}
+
+// ---------- Piezas de interfaz ----------
+// Crea elementos con textContent: los datos de fuera nunca se interpretan como HTML.
+function el(tag, clase, texto) {
+  const n = document.createElement(tag);
+  if (clase) n.className = clase;
+  if (texto !== undefined) n.textContent = texto;
+  return n;
+}
+
+function tarjeta(e) {
+  const t = el("article", "tarjeta");
+  t.style.setProperty("--color", TIPOS[e.tipo].color);
+  const etiquetas = el("div", "etiquetas");
+  etiquetas.append(el("span", "tipo", TIPOS[e.tipo].nombre));
+  t.append(etiquetas, el("h3", "", e.titulo));
+  const cuando = [
+    e.fechaFin !== e.fecha ? `Del ${fechaCorta(e.fecha)} al ${fechaCorta(e.fechaFin)}` : "",
+    e.horario ? "" : e.hora, e.precio,
+  ].filter(Boolean).join(" · ");
+  if (cuando) t.append(el("p", "", cuando));
+  t.append(el("p", "lugar", [e.lugar, e.municipio].filter(Boolean).join(", ")));
+  if (e.horario) t.append(el("p", "horario", e.horario));
+  else if (e.fechaFin !== e.fecha) t.append(el("p", "horario", "Días y horario por confirmar: consulta la web."));
+
+  const pie = el("div", "pie");
+  if (/^https?:\/\//i.test(e.enlace || "")) {
+    const a = el("a", "", "Más información");
+    a.href = e.enlace; a.target = "_blank"; a.rel = "noopener noreferrer";
+    pie.append(a);
+  }
+  if (e.propio) {
+    const b = el("button", "borrar", "Eliminar");
+    b.type = "button";
+    b.onclick = () => {
+      if (confirm(`¿Eliminar «${e.titulo}»?`) && guardarPropios(propios.filter((p) => p.id !== e.id))) pintar();
+    };
+    pie.append(b);
+  }
+  if (pie.children.length) t.append(pie);
+  return t;
+}
+
+const vacio = (texto) => el("p", "vacio", texto);
+
+// ---------- Vista: listado ----------
+function pintarLista(eventos) {
+  const cont = $("#vista-lista");
+  cont.replaceChildren();
+  if (!eventos.length) return cont.append(vacio("No hay eventos con estos filtros."));
+  const hoy = enDias(0);
+  const grupos = new Map();
+  for (const e of eventos) {
+    const clave = e.fecha < hoy && e.fechaFin >= hoy ? "En curso" : e.fecha;
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(e);
+  }
+  const enCurso = grupos.get("En curso");
+  if (enCurso) {
+    grupos.delete("En curso");
+    cont.append(plegableEnCurso("En curso", enCurso));
+  }
+  for (const [clave, lista] of grupos) {
+    const titulo = (clave === hoy ? "Hoy · " : "") + fechaLarga(clave);
+    const rejilla = el("div", "rejilla");
+    rejilla.append(...lista.map(tarjeta));
+    cont.append(el("h2", "dia", titulo), rejilla);
+  }
+}
+
+// ---------- Vista: mapa ----------
+let mapa, capa;
+function pintarMapa(eventos) {
+  if (typeof L === "undefined") {
+    $("#lienzo-mapa").replaceChildren(vacio("No se pudo cargar el mapa. Comprueba la conexión a internet."));
+    return;
+  }
+  if (!mapa) {
+    mapa = L.map("lienzo-mapa").setView([27.96, -15.59], 10);
+    L.tileLayer("https://www.ign.es/wmts/ign-base?service=WMTS&request=GetTile&version=1.0.0&layer=IGNBaseTodo&style=default&format=image/jpeg&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}",
+      { maxZoom: 18, attribution: '© <a href="https://www.ign.es">Instituto Geográfico Nacional</a> · ubicaciones © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(mapa);
+    capa = L.layerGroup().addTo(mapa);
+  }
+  mapa.invalidateSize();
+  capa.clearLayers();
+  // Los eventos en el mismo punto comparten marcador.
+  const puntos = new Map();
+  for (const e of eventos) {
+    const pos = e.lat !== undefined && e.lng !== undefined ? [e.lat, e.lng] : MUNICIPIOS[e.municipio];
+    if (!pos || e.lugar === "En cines") continue; // los estrenos de cine no tienen un sitio concreto
+    const clave = pos.join();
+    if (!puntos.has(clave)) puntos.set(clave, { pos, lista: [] });
+    puntos.get(clave).lista.push(e);
+  }
+  for (const { pos, lista } of puntos.values()) {
+    const mismoTipo = lista.every((e) => e.tipo === lista[0].tipo);
+    const pin = el("span", "pin", lista.length > 1 ? lista.length : "");
+    pin.style.background = mismoTipo ? TIPOS[lista[0].tipo].color : "#1d2b36";
+    const globo = el("div", "globo");
+    for (const e of lista) globo.append(el("strong", "", fechaLarga(e.fecha)), tarjeta(e));
+    L.marker(pos, {
+      icon: L.divIcon({ html: pin, className: "", iconSize: [30, 30] }),
+      title: lista.map((e) => e.titulo).join(", "),
+    }).bindPopup(globo, { maxHeight: 300 }).addTo(capa);
+  }
+}
+
+// ---------- Vista: calendario ----------
+let mes = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let diaElegido = enDias(0);
+
+// Eventos de larga duración: más de una semana y abiertos varios días por semana.
+// En el calendario van aparte, para no tapar las citas de cada día.
+const esLargo = (e) =>
+  !e.solo && (!e.dias || e.dias.length > 2) && (deIso(e.fechaFin) - deIso(e.fecha)) / 864e5 > 7;
+
+// Bloque plegado con fichas pequeñas; recuerda si se dejó abierto.
+let enCursoAbierto = false;
+function plegableEnCurso(titulo, eventos) {
+  const bloque = el("details", "en-curso");
+  bloque.open = enCursoAbierto;
+  bloque.addEventListener("toggle", () => { enCursoAbierto = bloque.open; });
+  bloque.append(el("summary", "", `${titulo} (${eventos.length})`));
+  const fichas = el("div", "fichas");
+  for (const e of [...eventos].sort((a, b) => a.fechaFin.localeCompare(b.fechaFin))) {
+    const conEnlace = /^https?:\/\//i.test(e.enlace || "");
+    const ficha = el(conEnlace ? "a" : "span", "ficha");
+    if (conEnlace) { ficha.href = e.enlace; ficha.target = "_blank"; ficha.rel = "noopener noreferrer"; }
+    ficha.style.setProperty("--color", TIPOS[e.tipo].color);
+    ficha.title = [e.titulo, e.lugar, e.horario].filter(Boolean).join("\n");
+    ficha.append(el("strong", "", e.titulo), el("span", "", `hasta el ${fechaCorta(e.fechaFin)} · ${e.municipio}`));
+    fichas.append(ficha);
+  }
+  bloque.append(fichas);
+  return bloque;
+}
+function pintarCalendario(eventos) {
+  const cont = $("#vista-calendario");
+  cont.replaceChildren();
+  const cambiar = (n) => () => {
+    mes = new Date(mes.getFullYear(), mes.getMonth() + n, 1);
+    diaElegido = iso(mes).slice(0, 7) === enDias(0).slice(0, 7) ? enDias(0) : iso(mes);
+    pintar();
+  };
+  const barra = el("div", "barra-mes");
+  const ant = el("button", "", "‹"), sig = el("button", "", "›");
+  ant.type = sig.type = "button";
+  ant.setAttribute("aria-label", "Mes anterior");
+  sig.setAttribute("aria-label", "Mes siguiente");
+  ant.onclick = cambiar(-1);
+  sig.onclick = cambiar(1);
+  barra.append(ant, el("h2", "", mayus(mes.toLocaleDateString("es-ES", { month: "long", year: "numeric" }))), sig);
+
+  const rejilla = el("div", "calendario");
+  for (const d of ["L", "M", "X", "J", "V", "S", "D"]) rejilla.append(el("span", "cab", d));
+  const huecos = (mes.getDay() + 6) % 7; // la semana empieza en lunes
+  for (let i = 0; i < huecos; i++) rejilla.append(el("span"));
+  const total = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+  const delDia = (f) => eventos.filter((e) => !esLargo(e) && activoEn(e, f));
+  for (let d = 1; d <= total; d++) {
+    const f = iso(new Date(mes.getFullYear(), mes.getMonth(), d));
+    const lista = delDia(f);
+    const celda = el("button", "celda");
+    celda.type = "button";
+    celda.classList.toggle("hoy", f === enDias(0));
+    celda.setAttribute("aria-pressed", f === diaElegido);
+    celda.setAttribute("aria-label", `${fechaLarga(f)}, ${lista.length} ${lista.length === 1 ? "evento" : "eventos"}`);
+    celda.append(el("span", "num", d));
+    const marcas = el("span", "marcas");
+    for (const e of lista.slice(0, 3)) {
+      const m = el("span", "marca", e.titulo);
+      m.style.background = TIPOS[e.tipo].color;
+      marcas.append(m);
+    }
+    if (lista.length > 3) marcas.append(el("span", "mas", `+${lista.length - 3}`));
+    celda.append(marcas);
+    celda.onclick = () => { diaElegido = f; pintar(); };
+    rejilla.append(celda);
+  }
+
+  const lista = delDia(diaElegido);
+  const detalle = el("div", "rejilla");
+  detalle.append(...(lista.length ? lista.map(tarjeta) : [vacio("No hay eventos este día.")]));
+  cont.append(barra, rejilla, el("h2", "dia", fechaLarga(diaElegido)), detalle);
+  const abiertos = eventos.filter((e) => esLargo(e) && activoEn(e, diaElegido));
+  if (abiertos.length) cont.append(plegableEnCurso("En curso ese día", abiertos));
+}
+// ---------- Coordinación ----------
+let vista = ["mapa", "calendario"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "lista";
+
+function pintar() {
+  const enCalendario = vista === "calendario";
+  for (const v of ["lista", "mapa", "calendario"]) $(`#vista-${v}`).hidden = v !== vista;
+  document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === vista));
+  // En el calendario la fecha se elige navegando por los meses.
+  $(".solo-fecha").hidden = enCalendario;
+  document.querySelectorAll(".solo-rango").forEach((n) => { n.hidden = enCalendario || filtros.cuando.value !== "rango"; });
+
+  let eventos = filtrar(!enCalendario);
+  ({ lista: pintarLista, mapa: pintarMapa, calendario: pintarCalendario })[vista](eventos);
+  if (enCalendario) {
+    const m = iso(mes).slice(0, 7);
+    eventos = eventos.filter((e) => e.fecha.slice(0, 7) <= m && e.fechaFin.slice(0, 7) >= m);
+  }
+  $("#contador").textContent =
+    `${eventos.length} ${eventos.length === 1 ? "evento" : "eventos"}${enCalendario ? " este mes" : ""}`;
+}
+
+const opciones = (select, pares) => select.append(...pares.map(([valor, nombre]) => new Option(nombre, valor)));
+const dialogo = $("#dialogo");
+const formEvento = $("#form-evento");
+for (const f of [filtros, formEvento]) {
+  opciones(f.elements.tipo, Object.entries(TIPOS).map(([k, t]) => [k, t.nombre]));
+  opciones(f.elements.municipio, Object.keys(MUNICIPIOS).map((m) => [m, m]));
+}
+
+document.querySelectorAll("[data-vista]").forEach((b) => {
+  b.onclick = () => { vista = b.dataset.vista; history.replaceState(null, "", `#${vista}`); pintar(); };
+});
+filtros.addEventListener("input", pintar);
+filtros.addEventListener("submit", (ev) => ev.preventDefault());
+filtros.addEventListener("reset", () => setTimeout(pintar)); // tras vaciarse los campos
+
+$("#btn-nuevo").onclick = () => {
+  formEvento.reset();
+  formEvento.elements.municipio.value = "Las Palmas de Gran Canaria";
+  formEvento.elements.fecha.value = enDias(0);
+  formEvento.elements.fechaFin.min = enDias(0);
+  dialogo.showModal();
+};
+formEvento.elements.fecha.addEventListener("input", (ev) => { formEvento.elements.fechaFin.min = ev.target.value; });
+$("#btn-cancelar").onclick = () => dialogo.close();
+formEvento.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const datos = Object.fromEntries(new FormData(formEvento));
+  datos.id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  if (guardarPropios([...propios, datos])) { dialogo.close(); pintar(); }
+});
+
+pintar();

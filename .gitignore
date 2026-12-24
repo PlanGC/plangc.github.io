@@ -1,0 +1,7 @@
+# Archivos locales que no se publican
+CLAUDE.md
+.claude/
+.vscode/
+actualizar.log
+progreso.txt
+_site/
