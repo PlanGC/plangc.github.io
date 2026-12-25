@@ -2466,18 +2466,6 @@ const EVENTOS = [
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
-        "titulo":  "Estreno: Look Back",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2027-01-29",
-        "fechaFin":  "2027-01-29",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000036658/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
         "titulo":  "Estreno: Pequeña Casba. Nuestro verano de libertad",
         "tipo":  "cultura",
         "municipio":  "Varios municipios",
