@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2026-12-24. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-25. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "REBEL WALLS. Urban Stories",
@@ -188,19 +188,6 @@ const EVENTOS = [
         "fuente":  "https://www.lpacultura.com/events"
     },
     {
-        "titulo":  "Telde acoge la XIX edición de «Imágenes de un Tiempo Pasado», una mirada etnográfica a través de la fotografía histórica",
-        "tipo":  "cultura",
-        "municipio":  "Telde",
-        "lugar":  "",
-        "fecha":  "2026-12-04",
-        "fechaFin":  "2026-12-24",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://teldecultura.org/events/telde-acoge-la-xix-edicion-de-imagenes-de-un-tiempo-pasado-una-mirada-etnografica-a-traves-de-la-fotografia-historica/",
-        "fuente":  "https://teldecultura.org",
-        "horario":  "17 de mayo de 2026 a las 12:00 horas"
-    },
-    {
         "titulo":  "Visita el Belén Municipal ‘Bajo la Estrella’",
         "tipo":  "fiestas",
         "municipio":  "Santa Brígida",
@@ -281,18 +268,6 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "https://eventos.santabrigida.es/eventos/uak-universidad-de-arte-callejero/",
         "fuente":  "https://eventos.santabrigida.es"
-    },
-    {
-        "titulo":  "Estreno: King",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-24",
-        "fechaFin":  "2026-12-24",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000039097/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
         "titulo":  "CIUDAD DE LA NAVIDAD",
@@ -2257,20 +2232,6 @@ const EVENTOS = [
         "lng":  -15.414094
     },
     {
-        "titulo":  "GRITO DE HOVIK KEUCHKERIAN",
-        "tipo":  "teatro",
-        "municipio":  "Agüimes",
-        "lugar":  "Teatro Cruce de Culturas",
-        "fecha":  "2027-01-23",
-        "fechaFin":  "2027-01-23",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://entrees.es/evento/ext/grito-de-hovik-keuchkerian-en-gran-canaria--entradas",
-        "fuente":  "https://entrees.es",
-        "lat":  27.876606,
-        "lng":  -15.425335
-    },
-    {
         "titulo":  "Luis Prado \u0026 Band",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -2349,6 +2310,20 @@ const EVENTOS = [
         "fuente":  "https://teldecultura.org"
     },
     {
+        "titulo":  "GRITO DE HOVIK KEUCHKERIAN",
+        "tipo":  "teatro",
+        "municipio":  "Agüimes",
+        "lugar":  "Teatro Cruce de Culturas - Cruce de Arinaga",
+        "fecha":  "2027-01-23",
+        "fechaFin":  "2027-01-23",
+        "hora":  "20:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/grito-de-hovik-keuchkerian/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.876698,
+        "lng":  -15.42551
+    },
+    {
         "titulo":  "El Señor de los Anillos. Candlelight",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -2417,6 +2392,114 @@ const EVENTOS = [
         "fuente":  "https://teror.es",
         "lat":  28.05937,
         "lng":  -15.548537
+    },
+    {
+        "titulo":  "Estreno: Carlos Saura, ese niño de la fotografía",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000057335/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: Cómo salvar el mundo",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000055788/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: El confidente",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000047566/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: El debut",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000015811/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: El rescate",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000019085/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: ETS, Itzal Argitan",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000057299/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: Look Back",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000036658/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: Pequeña Casba. Nuestro verano de libertad",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000047512/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: River",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000034882/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
         "titulo":  "TENET",
@@ -2573,6 +2656,20 @@ const EVENTOS = [
         "lng":  -15.44477
     },
     {
+        "titulo":  "Santero y Los Muchachos",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Talleres Palermo",
+        "fecha":  "2027-01-31",
+        "fechaFin":  "2027-01-31",
+        "hora":  "13:00",
+        "precio":  "Desde 22 €",
+        "enlace":  "https://conciertos.club/las-palmas/conciertos/134196-santero-y-los-muchachos",
+        "fuente":  "https://conciertos.club/las-palmas",
+        "lat":  28.131659,
+        "lng":  -15.440212
+    },
+    {
         "titulo":  "Daniela Garsal",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -2723,6 +2820,20 @@ const EVENTOS = [
         "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
         "lat":  28.101315,
         "lng":  -15.412634
+    },
+    {
+        "titulo":  "Ede",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Talleres Palermo",
+        "fecha":  "2027-02-07",
+        "fechaFin":  "2027-02-07",
+        "hora":  "13:00",
+        "precio":  "Desde 18 €",
+        "enlace":  "https://conciertos.club/las-palmas/conciertos/134195-ede",
+        "fuente":  "https://conciertos.club/las-palmas",
+        "lat":  28.131659,
+        "lng":  -15.440212
     },
     {
         "titulo":  "MARIO RIVERO — SUEÑOS DE VERANO",
@@ -2889,6 +3000,20 @@ const EVENTOS = [
         "fuente":  "https://cbgrancanaria.net/partidos/",
         "lat":  28.103008,
         "lng":  -15.456938
+    },
+    {
+        "titulo":  "Rubén Pozo",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Talleres Palermo",
+        "fecha":  "2027-02-14",
+        "fechaFin":  "2027-02-14",
+        "hora":  "13:00",
+        "precio":  "Desde 15 €",
+        "enlace":  "https://conciertos.club/las-palmas/conciertos/134194-ruben-pozo",
+        "fuente":  "https://conciertos.club/las-palmas",
+        "lat":  28.131659,
+        "lng":  -15.440212
     },
     {
         "titulo":  "EL LOCO DE LA KALIMA",
@@ -3551,18 +3676,6 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
-    },
-    {
-        "titulo":  "Estreno: Un hombre de nuestro tiempo",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2027-04-16",
-        "fechaFin":  "2027-04-16",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000007388/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
         "titulo":  "ANIMAL DE COMPAÑÍA, ¿Y TÚ, HABLAS CON TU PERRO? - UN ESPECTÁCULO DE JORGE BOLAÑOS",

@@ -34,20 +34,30 @@ function Get-EventosCuyas($fuente) {
 function Get-EventosTelde($fuente) {
   $lista = Get-Texto "$($fuente.web)/wp-json/wp/v2/event?per_page=60&_fields=link,title" | ConvertFrom-Json
   foreach ($item in @($lista | ForEach-Object { $_ })) {
-    try { $html = Get-Texto $item.link } catch { continue }
-    $cuando = [regex]::Match($html, '(?s)class="em-event-when">(.*?)</section>').Groups[1].Value
-    $fechas = @([regex]::Matches($cuando, '(\d\d)\.(\d\d)\.(\d{4})') | ForEach-Object { "$($_.Groups[3].Value)-$($_.Groups[2].Value)-$($_.Groups[1].Value)" })
+    try {
+      $ficha = Get-Ficha $item.link {
+        param($html)
+        $cuando = [regex]::Match($html, '(?s)class="em-event-when">(.*?)</section>').Groups[1].Value
+        $donde = [regex]::Match($html, '(?s)class="em-event-where">(.*?)</section>').Groups[1].Value
+        [pscustomobject]@{
+          fechas = @([regex]::Matches($cuando, '(\d\d)\.(\d\d)\.(\d{4})') | ForEach-Object { "$($_.Groups[3].Value)-$($_.Groups[2].Value)-$($_.Groups[1].Value)" })
+          hora = [regex]::Match($cuando, 'em-icon-clock em-icon"></span>\s*(\d{1,2}:\d\d)').Groups[1].Value
+          lugar = ConvertTo-Limpio ([regex]::Match($donde, '(?s)<a[^>]*>(.*?)</a>').Groups[1].Value)
+          categoria = ConvertTo-Limpio ([regex]::Match($html, '(?s)class="[^"]*em-event-categories"[^>]*>(.*?)</div>').Groups[1].Value)
+        }
+      }
+    } catch { continue }
+    $fechas = @($ficha.fechas)
     $titulo = ConvertTo-Limpio $item.title.rendered
     if (-not $fechas -or $titulo -match '(?i)aplazad|cancelad|suspendid') { continue }
-    $hora = [regex]::Match($cuando, 'em-icon-clock em-icon"></span>\s*(\d{1,2}:\d\d)').Groups[1].Value
+    $hora = $ficha.hora
     $inicio = $fechas[0]
     if ($hora -and $hora -ne '00:00') { $inicio = "${inicio}T$($hora.PadLeft(5, '0'))" }
-    $donde = [regex]::Match($html, '(?s)class="em-event-where">(.*?)</section>').Groups[1].Value
-    $lugar = ConvertTo-Limpio ([regex]::Match($donde, '(?s)<a[^>]*>(.*?)</a>').Groups[1].Value)
+    $lugar = $ficha.lugar
     # Si el titulo no basta para clasificarlo, se usa la categoria que pone Telde.
     $tipo = Get-Tipo $titulo
     if ($tipo -eq 'otros') {
-      $categoria = ConvertTo-Limpio ([regex]::Match($html, '(?s)class="[^"]*em-event-categories"[^>]*>(.*?)</div>').Groups[1].Value)
+      $categoria = $ficha.categoria
       $tipo = Get-Tipo $categoria
     }
     ConvertTo-Evento (New-Ev $titulo $inicio $fechas[-1] $lugar $item.link $tipo '') $fuente $item.link
@@ -65,18 +75,28 @@ function Get-EventosJazzCafe($fuente) {
       $enlace = $m.Groups[1].Value
       if ($vistos[$enlace]) { continue }
       $vistos[$enlace] = $true
-      try { $html = Get-Texto $enlace } catch { continue }
-      $texto = ConvertTo-Limpio ($html -replace '(?s)<(script|style)[^>]*>.*?</\1>', ' ')
-      $f = [regex]::Match($texto, 'Fecha:\s*(\d\d)/(\d\d)/(\d{4})\s*Hora:\s*(\d{1,2}:\d\d)')
-      if (-not $f.Success) { continue }
-      $inicio = '{0}-{1}-{2}T{3}' -f $f.Groups[3].Value, $f.Groups[2].Value, $f.Groups[1].Value, $f.Groups[4].Value.PadLeft(5, '0')
+      try {
+        $ficha = Get-Ficha $enlace {
+          param($html)
+          $texto = ConvertTo-Limpio ($html -replace '(?s)<(script|style)[^>]*>.*?</\1>', ' ')
+          $f = [regex]::Match($texto, 'Fecha:\s*(\d\d)/(\d\d)/(\d{4})\s*Hora:\s*(\d{1,2}:\d\d)')
+          if (-not $f.Success) { return $null }
+          [pscustomobject]@{
+            inicio = '{0}-{1}-{2}T{3}' -f $f.Groups[3].Value, $f.Groups[2].Value, $f.Groups[1].Value, $f.Groups[4].Value.PadLeft(5, '0')
+            titulo = ConvertTo-Limpio ([regex]::Match($html, '(?s)<title>(.*?)</title>').Groups[1].Value)
+            precio = [regex]::Match($texto, 'Entradas? Anticipadas?:\s*(\d+(,\d+)?)').Groups[1].Value
+          }
+        }
+      } catch { continue }
+      if (-not $ficha) { continue }
+      $inicio = $ficha.inicio
       if ($inicio.Substring(0, 10) -lt (Get-Date).ToString('yyyy-MM-dd')) { continue }
       $futuros++
-      $titulo = ConvertTo-Limpio ([regex]::Match($html, '(?s)<title>(.*?)</title>').Groups[1].Value)
+      $titulo = $ficha.titulo
       $titulo = $titulo -replace '\s+[\p{Pd}|]\s+Buenos Aires Jazz Caf.*$', ''
       # Los menus del local no son actividades.
       if ($titulo -match '(?i)^men. ') { continue }
-      $precio = [regex]::Match($texto, 'Entradas? Anticipadas?:\s*(\d+(,\d+)?)').Groups[1].Value
+      $precio = $ficha.precio
       if ($precio) { $precio = "$precio $([char]0x20AC)" }
       $tipo = if ($titulo -match '(?i)stand.?up|comedia|mon.logo|humor') { 'teatro' } else { 'musica' }
       ConvertTo-Evento (New-Ev $titulo $inicio $inicio $fuente.lugar $enlace $tipo $precio) $fuente $enlace
@@ -100,8 +120,7 @@ function Get-EventosEntrees($fuente) {
   if (-not $urls) { throw 'el mapa del sitio no tiene eventos de Gran Canaria' }
   $hoyT = (Get-Date).ToString('yyyy-MM-dd')
   foreach ($url in @($urls | Select-Object -Unique)) {
-    try { $html = Get-Texto $url } catch { continue }
-    $ev = @(Get-EventoJsonLd $html)[0]
+    try { $ev = Get-Ficha $url { param($html) Select-DatosEvento (@(Get-EventoJsonLd $html)[0]) } } catch { continue }
     if (-not $ev -or $ev.eventStatus -match 'Cancelled|Postponed') { continue }
     $dia = ([string]$ev.endDate) -replace 'T.*$', ''
     # Fechas muy lejanas: entradas sin dia (visitas, bonos).

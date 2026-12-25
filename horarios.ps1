@@ -1,4 +1,4 @@
-# Lee en la ficha de un evento de varios dias que dias hay actividad y a que horas.
+﻿# Lee en la ficha de un evento de varios dias que dias hay actividad y a que horas.
 # Sin tildes a proposito (Windows PowerShell 5.1). Dias: 0 = domingo ... 6 = sabado.
 
 $MesesH = 'enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'
@@ -126,16 +126,22 @@ function Add-Horarios($eventos) {
   foreach ($e in $eventos) {
     if ($e.fechaFin -gt $e.fecha -and $e.enlace -notmatch 'grancanaria\.com/turismo|calendario-de-eventos') {
       try {
-        $html = Get-Texto $e.enlace
-        if ($e.enlace -match 'ingenio\.es') {
-          # Solo el articulo: fuera quedan listados de instalaciones con sus horarios.
-          $articulo = [regex]::Match($html, '(?s)<article\b.*?</article>').Value
-          if ($articulo) { $html = $articulo }
-          Set-FechasDelTexto $e $html
+        $h = Get-Ficha $e.enlace -clave "horario|$($e.enlace)|$($e.fecha)|$($e.fechaFin)" -extraer {
+          param($html)
+          $copia = [pscustomobject]@{ fecha = $e.fecha; fechaFin = $e.fechaFin }
+          if ($e.enlace -match 'ingenio\.es') {
+            # Solo el articulo: fuera quedan listados de instalaciones con sus horarios.
+            $articulo = [regex]::Match($html, '(?s)<article\b.*?</article>').Value
+            if ($articulo) { $html = $articulo }
+            Set-FechasDelTexto $copia $html
+          }
+          $r = Get-Horario $html $copia.fecha $copia.fechaFin
+          $r | Add-Member -NotePropertyName fecha -NotePropertyValue $copia.fecha
+          $r | Add-Member -NotePropertyName fechaFin -NotePropertyValue $copia.fechaFin -PassThru
         }
-        foreach ($n in 'dias', 'solo', 'cerrado', 'abierto', 'horario') { $e.PSObject.Properties.Remove($n) }
-        $h = Get-Horario $html $e.fecha $e.fechaFin
+        $e.fecha = $h.fecha; $e.fechaFin = $h.fechaFin
         foreach ($n in 'dias', 'solo', 'cerrado', 'abierto', 'horario') {
+          $e.PSObject.Properties.Remove($n)
           if ($h.$n) { $e | Add-Member -NotePropertyName $n -NotePropertyValue $h.$n -Force }
         }
       } catch { Write-Host "  Sin horario (no se pudo leer): $($e.titulo)" }

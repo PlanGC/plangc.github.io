@@ -1,4 +1,4 @@
-# Lectores de teatros, deporte, conciertos y cine. Sin tildes a proposito (PowerShell 5.1).
+﻿# Lectores de teatros, deporte, conciertos y cine. Sin tildes a proposito (PowerShell 5.1).
 
 $MesesC = 'ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'
 $MesesL = 'enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'
@@ -91,7 +91,7 @@ function Get-EventosConciertos($fuente) {
   $urls = @([regex]::Matches($mapa, '<loc>(https://conciertos\.club/las-palmas/conciertos/\d[^<]+)</loc>') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
   if (-not $urls) { throw 'el mapa del sitio no tiene conciertos' }
   foreach ($url in $urls) {
-    try { $ev = @(Get-EventoJsonLd (Get-Texto $url))[0] } catch { continue }
+    try { $ev = Get-Ficha $url { param($html) Select-DatosEvento (@(Get-EventoJsonLd $html)[0]) } } catch { continue }
     if (-not $ev) { continue }
     $pueblo = ([string]$ev.location.address.addressLocality).Trim()
     $sala = ConvertTo-Limpio $ev.location.name

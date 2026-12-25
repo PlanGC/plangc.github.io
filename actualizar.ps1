@@ -1,4 +1,4 @@
-# Lee las webs de fuentes.json y genera eventos.js con los eventos de hoy en adelante.
+﻿# Lee las webs de fuentes.json y genera eventos.js con los eventos de hoy en adelante.
 # Este archivo se mantiene sin tildes a proposito (Windows PowerShell 5.1).
 # Con -Solo "municipio" se lee solo esa web y se conservan los demas eventos.
 param([int]$PorWeb = 80, [string]$Solo, [switch]$SoloHorarios, [switch]$SoloUbicaciones)
@@ -10,20 +10,11 @@ $hoy = (Get-Date).ToString('yyyy-MM-dd')
 # Evita que el PC se suspenda mientras se actualiza (solo mientras dura este proceso).
 $energia = Add-Type -Name Energia -Namespace PlanGC -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);'
 $energia::SetThreadExecutionState([uint32]'0x80000001') | Out-Null
+. "$PSScriptRoot\cache.ps1"
 . "$PSScriptRoot\horarios.ps1"
 . "$PSScriptRoot\lectores-extra.ps1"
 . "$PSScriptRoot\ubicaciones.ps1"
 . "$PSScriptRoot\lectores-salas.ps1"
-
-function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)') {
-  Start-Sleep -Milliseconds 250   # para no saturar las webs
-  $tmp = [IO.Path]::GetTempFileName()
-  try {
-    & curl.exe -s -f -L --retry 3 --retry-all-errors --retry-delay 3 --max-time 90 -A $agente -o $tmp $url
-    if ($LASTEXITCODE -ne 0) { throw "No se pudo descargar (curl $LASTEXITCODE)" }
-    [IO.File]::ReadAllText($tmp, [Text.Encoding]::UTF8)
-  } finally { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
-}
 
 function ConvertTo-Limpio($s) {
   $t = [Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode([string]$s))
@@ -95,17 +86,19 @@ function Get-EventosLpgc($fuente) {
       if (-not $fechas -or -not $ruta -or $vistos[$ruta] -or $fechas[-1] -lt $hoy) { continue }
       $vistos[$ruta] = $true
       $enlace = "$origen$ruta"
-      $ficha = Get-Texto $enlace
-      $titulo = [regex]::Match($ficha, '(?s)<h1 class="title"[^>]*>(.*?)</h1>').Groups[1].Value
-      $lugar = [regex]::Match($ficha, '(?s)<dl class="place">.*?<dd>(.*?)</dd>').Groups[1].Value
-      $precio = ConvertTo-Limpio ([regex]::Match($ficha, '(?s)<dl class="price">.*?<dd>(.*?)</dd>').Groups[1].Value)
-      if ($precio -match '(?i)gratis|gratuit|entrada libre') { $precio = 'Gratis' }
-      elseif ($precio.Length -gt 40) { $precio = '' }
-      $ini = [regex]::Match($ficha, '(?s)<dl class="inidate">.*?datetime="([^"]*)"').Groups[1].Value
-      $fin = [regex]::Match($ficha, '(?s)<dl class="findate">.*?datetime="([^"]*)"').Groups[1].Value
-      if (-not $ini) { $ini = $fechas[0] }
-      if (-not $fin) { $fin = $fechas[-1] }
-      $ev = [pscustomobject]@{ name = $titulo; startDate = $ini; endDate = $fin; location = [pscustomobject]@{ name = $lugar }; precio = $precio; url = $enlace }
+      $ev = Get-Ficha $enlace {
+        param($ficha)
+        $titulo = [regex]::Match($ficha, '(?s)<h1 class="title"[^>]*>(.*?)</h1>').Groups[1].Value
+        $lugar = [regex]::Match($ficha, '(?s)<dl class="place">.*?<dd>(.*?)</dd>').Groups[1].Value
+        $precio = ConvertTo-Limpio ([regex]::Match($ficha, '(?s)<dl class="price">.*?<dd>(.*?)</dd>').Groups[1].Value)
+        if ($precio -match '(?i)gratis|gratuit|entrada libre') { $precio = 'Gratis' }
+        elseif ($precio.Length -gt 40) { $precio = '' }
+        $ini = [regex]::Match($ficha, '(?s)<dl class="inidate">.*?datetime="([^"]*)"').Groups[1].Value
+        $fin = [regex]::Match($ficha, '(?s)<dl class="findate">.*?datetime="([^"]*)"').Groups[1].Value
+        if (-not $ini) { $ini = $fechas[0] }
+        if (-not $fin) { $fin = $fechas[-1] }
+        [pscustomobject]@{ name = $titulo; startDate = $ini; endDate = $fin; location = [pscustomobject]@{ name = $lugar }; precio = $precio; url = $enlace }
+      }
       ConvertTo-Evento $ev $fuente $enlace
     }
   }
@@ -292,8 +285,14 @@ if ($SoloHorarios -or $SoloUbicaciones) {
   $previo = (Get-Content "$PSScriptRoot\eventos.js" -Raw -Encoding UTF8) -replace '(?s)^.*?const EVENTOS = ', '' -replace ';\s*$', ''
   $todos = @($previo | ConvertFrom-Json | ForEach-Object { $_ })
 }
+# Para que siempre termine: tope total para las fuentes y tope por fuente.
+$script:LimiteTotal = (Get-Date).AddMinutes(90)
 $n = 0
 foreach ($f in $activas) {
+  $reloj = [Diagnostics.Stopwatch]::StartNew()
+  $script:Incompleta = $false
+  $script:FallosWeb = @{}
+  $script:LimiteFuente = (Get-Date).AddMinutes(25)
   $n++
   [IO.File]::WriteAllText("$PSScriptRoot\progreso.txt", "EN MARCHA: fuente $n de $($activas.Count) - $($f.municipio) ($($f.web))`r`nUltimo cambio: $(Get-Date -Format HH:mm)`r`n")
   $antes = $todos.Count
@@ -333,7 +332,7 @@ foreach ($f in $activas) {
       $lista = Get-Texto "$($f.web)/wp-json/wp/v2/$($f.tipo)?per_page=$PorWeb&_fields=link" | ConvertFrom-Json
       foreach ($item in $lista) {
         try {
-          $ev = @(Get-EventoJsonLd (Get-Texto $item.link))[0]
+          $ev = Get-Ficha $item.link { param($html) Select-DatosEvento (@(Get-EventoJsonLd $html)[0]) }
           if ($ev) { $todos += @(ConvertTo-Evento $ev $f $item.link) }
         } catch { $fallos++ }
       }
@@ -341,18 +340,33 @@ foreach ($f in $activas) {
     for ($i = $antes; $i -lt $todos.Count; $i++) { $todos[$i] | Add-Member -NotePropertyName fuente -NotePropertyValue $f.web -Force }
     $guardados = @($anteriores | Where-Object { $_.fuente -eq $f.web })
     if ($todos.Count -eq $antes -and $guardados.Count -gt 3) { throw 'la web no devolvio nada' }
-    Write-Output ("{0}: {1} eventos ({2} paginas con error)" -f $f.municipio, ($todos.Count - $antes), $fallos)
+    $nota = ''
+    if ($script:Incompleta) {
+      # Se ha leido a medias: se mantienen los eventos anteriores que no hayan vuelto a salir.
+      $leidos = @{}
+      for ($i = $antes; $i -lt $todos.Count; $i++) { $leidos["$($todos[$i].enlace)|$($todos[$i].titulo)|$($todos[$i].fecha)"] = $true }
+      $recuperados = @($guardados | Where-Object { -not $leidos["$($_.enlace)|$($_.titulo)|$($_.fecha)"] })
+      $todos += $recuperados
+      $nota = " - LECTURA INCOMPLETA, se conservan $($recuperados.Count) anteriores"
+    }
+    Write-Output ("{0}: {1} eventos ({2} paginas con error) en {3:N1} min{4} [{5}]" -f $f.municipio, ($todos.Count - $antes), $fallos, $reloj.Elapsed.TotalMinutes, $nota, ([uri]$f.web).Host)
   } catch {
-    Write-Output ("{0} ({1}): NO SE PUDO LEER, se conservan los anteriores - {2}" -f $f.municipio, $f.web, $_.Exception.Message)
+    Write-Output ("{0} ({1}): NO SE PUDO LEER en {2:N1} min, se conservan los anteriores - {3}" -f $f.municipio, $f.web, $reloj.Elapsed.TotalMinutes, $_.Exception.Message)
     $todos += @($anteriores | Where-Object { $_.fuente -eq $f.web })
   }
+  Save-Cache
 }
+# Horarios y ubicaciones tienen su propio tiempo.
+$script:LimiteTotal = (Get-Date).AddMinutes(30)
+$script:LimiteFuente = $script:LimiteTotal
+$script:FallosWeb = @{}
 
 if (-not $todos.Count) { Write-Output 'No se ha obtenido ningun evento; eventos.js no se modifica.'; exit 1 }
 # Los partidos que se juegan fuera de la isla no se muestran.
 $unicos = @(Remove-Duplicados $todos | Where-Object { $_.municipio -ne 'Fuera de la isla' } | Sort-Object fecha, hora, titulo)
 if (-not $SoloUbicaciones) { $unicos = @(Add-Horarios $unicos) }
 $unicos = @(Add-Ubicaciones $unicos)
+Save-Cache
 # Los eventos conservados de antes pueden traer un tipo que ya no existe, o faltarles una correccion.
 foreach ($e in $unicos) {
   $corregido = Get-Correccion $e.titulo
