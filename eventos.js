@@ -1,7 +1,7 @@
 // Generado por actualizar.ps1 el 2026-12-25. No editar a mano.
 const EVENTOS = [
     {
-        "titulo":  "REBEL WALLS. Urban Stories",
+        "titulo":  "Rebel Walls. Urban Stories",
         "tipo":  "cultura",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Castillo de Mata",
@@ -24,7 +24,7 @@ const EVENTOS = [
         "lng":  -15.421664
     },
     {
-        "titulo":  "TALLERES DE PARTICIPACIÓN CIUDADANA diciembre 2026",
+        "titulo":  "Talleres de participación ciudadana diciembre 2026",
         "tipo":  "talleres",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Locales Sociales y Centros Cívicos de la Ciudad",
@@ -36,7 +36,7 @@ const EVENTOS = [
         "fuente":  "https://www.laspalmasgc.es/es/la-ciudad/agenda/"
     },
     {
-        "titulo":  "¿Quieres dedicarte profesionalmente a la redes sociales?",
+        "titulo":  "¿Quieres dedicarte profesionalmente a las redes sociales?",
         "tipo":  "talleres",
         "municipio":  "Santa Brígida",
         "lugar":  "Agencia de Extensión Agraria de Santa Brígida",
@@ -93,7 +93,7 @@ const EVENTOS = [
         "horario":  "17 de mayo de 2026 a las 12:00 horas"
     },
     {
-        "titulo":  "ARUCAS NAVIDAD PARA COMPARTIR 2026 - 2027",
+        "titulo":  "Arucas Navidad para compartir 2026 - 2027",
         "tipo":  "fiestas",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -202,7 +202,7 @@ const EVENTOS = [
         "lng":  -15.499067
     },
     {
-        "titulo":  "BELÉN TRADICIONAL Y PARTICIPATIVO VECINAL",
+        "titulo":  "Belén tradicional y participativo vecinal",
         "tipo":  "fiestas",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -221,7 +221,7 @@ const EVENTOS = [
         "horario":  "De 10:00 a 14:00 h y de 17:00 a 21:00 h.\n24 y 31 de diciembre: de 10:00 a 14:00 h.\n25 de diciembre y 1 de enero: de 17:00 a 21:00 h."
     },
     {
-        "titulo":  "EXPOSICIÓN RINCONES Y PAISAJE VS UN MUNDO OSCURO",
+        "titulo":  "Exposición Rincones y Paisaje vs un Mundo Oscuro",
         "tipo":  "cultura",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -270,7 +270,7 @@ const EVENTOS = [
         "fuente":  "https://eventos.santabrigida.es"
     },
     {
-        "titulo":  "CIUDAD DE LA NAVIDAD",
+        "titulo":  "Ciudad de la Navidad",
         "tipo":  "fiestas",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -381,7 +381,7 @@ const EVENTOS = [
         "lng":  -15.428887
     },
     {
-        "titulo":  "CAMPEONATO DE CANARIAS INDIVIDUAL FEDERADO DE TENIS DE MESA 2026",
+        "titulo":  "Campeonato de Canarias individual federado de tenis de mesa 2026",
         "tipo":  "deporte",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -393,7 +393,7 @@ const EVENTOS = [
         "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos"
     },
     {
-        "titulo":  "GERSON GALVÁN EN CONCIERTO VIP EN CANARIAS EN VIVO",
+        "titulo":  "Gerson Galván en concierto VIP en Canarias en Vivo",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Canarias en Vivo",
@@ -405,7 +405,7 @@ const EVENTOS = [
         "fuente":  "https://entrees.es"
     },
     {
-        "titulo":  "LA FABRICA DE SONIDOS - TRADICIONAL CONCIERTO DE NAVIDAD",
+        "titulo":  "La Fábrica de sonidos - Tradicional concierto de Navidad",
         "tipo":  "musica",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -470,7 +470,7 @@ const EVENTOS = [
         "horario":  "Domingo 27, el lunes 28 y el martes 29: de 10:00 a 13:00 horas y de 16:00 a 20:00 horas.\nSábado 26: de 16:00 a 20:00 horas."
     },
     {
-        "titulo":  "CANTILANDIA. ¿CÓMO ESTÁN USTEDES?",
+        "titulo":  "Cantilandia. ¿Cómo están ustedes?",
         "tipo":  "teatro",
         "municipio":  "Telde",
         "lugar":  "",
@@ -524,7 +524,7 @@ const EVENTOS = [
         "lng":  -15.428887
     },
     {
-        "titulo":  "COVER ME",
+        "titulo":  "Cover Me",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -538,7 +538,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "DEMIAN DOMINGUEZ",
+        "titulo":  "Demian Domínguez",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -564,7 +564,7 @@ const EVENTOS = [
         "fuente":  "https://www.grancanaria.com/turismo/es/agenda/agenda/"
     },
     {
-        "titulo":  "OMAYRA CAZORLA - DISPARATE",
+        "titulo":  "Omayra Cazorla - Disparate",
         "tipo":  "teatro",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -576,7 +576,7 @@ const EVENTOS = [
         "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos"
     },
     {
-        "titulo":  "XXX TORNEO INTERNACIONAL LALIGA FC FUTURES en Gran Canaria 2026",
+        "titulo":  "XXX torneo internacional LaLiga FC Futures en Gran Canaria 2026",
         "tipo":  "deporte",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Las Palmas de Gran Canaria",
@@ -616,7 +616,7 @@ const EVENTOS = [
         "lng":  -15.428887
     },
     {
-        "titulo":  "BLANCANIEVES, MÁS ALLÁ DEL ESPEJO",
+        "titulo":  "Blancanieves, más allá del espejo",
         "tipo":  "teatro",
         "municipio":  "Telde",
         "lugar":  "",
@@ -642,7 +642,7 @@ const EVENTOS = [
         "lng":  -15.428887
     },
     {
-        "titulo":  "SWINGSTAR EN TELDE",
+        "titulo":  "Swingstar en Telde",
         "tipo":  "musica",
         "municipio":  "Telde",
         "lugar":  "",
@@ -654,7 +654,7 @@ const EVENTOS = [
         "fuente":  "https://teldecultura.org"
     },
     {
-        "titulo":  "BLANCANIEVES MÁS ALLÁ DEL ESPEJO",
+        "titulo":  "Blancanieves más allá del espejo",
         "tipo":  "teatro",
         "municipio":  "Teror",
         "lugar":  "Auditorio de Teror",
@@ -680,7 +680,7 @@ const EVENTOS = [
         "fuente":  "https://ingenio.es"
     },
     {
-        "titulo":  "PEQUECREA 2026 – VI EDICIÓN",
+        "titulo":  "Pequecrea 2026 – VI edición",
         "tipo":  "talleres",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -722,7 +722,7 @@ const EVENTOS = [
         "lng":  -15.442644
     },
     {
-        "titulo":  "GRUPO CERO",
+        "titulo":  "Grupo Cero",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -736,7 +736,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "Estreno: BTS WORLD TOUR \u0027ARIRANG\u0027 IN JAKARTA: LIVE VIEWING",
+        "titulo":  "Estreno: BTS World Tour \u0027Arirang\u0027 In Jakarta: Live Viewing",
         "tipo":  "cultura",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
@@ -804,7 +804,7 @@ const EVENTOS = [
         "lng":  -15.478644
     },
     {
-        "titulo":  "NUEVOS TALENTOS BAIRES – FIN DE AÑO",
+        "titulo":  "Nuevos talentos Baires – Fin de año",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -832,7 +832,7 @@ const EVENTOS = [
         "lng":  -15.711777
     },
     {
-        "titulo":  "CAMPANADAS FIN DE AÑO",
+        "titulo":  "Campanadas fin de año",
         "tipo":  "fiestas",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -856,7 +856,7 @@ const EVENTOS = [
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
-        "titulo":  "FIN DE AÑO EN FAMILIA",
+        "titulo":  "Fin de año en familia",
         "tipo":  "fiestas",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -1014,7 +1014,7 @@ const EVENTOS = [
         "fuente":  "https://www.grancanaria.com/turismo/es/agenda/agenda/"
     },
     {
-        "titulo":  "CONCIERTO DE AÑO NUEVO 2027 – CARMINA BURANA - JOVEN ORQUESTA DE CANARIAS",
+        "titulo":  "Concierto de Año Nuevo 2027 – Carmina Burana - Joven Orquesta de Canarias",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Auditorio Alfredo Kraus",
@@ -1028,7 +1028,7 @@ const EVENTOS = [
         "lng":  -15.449014
     },
     {
-        "titulo":  "TORNEO SOLIDARIO DE TENIS DE MESA",
+        "titulo":  "Torneo solidario de tenis de mesa",
         "tipo":  "deporte",
         "municipio":  "Arucas",
         "lugar":  "",
@@ -1068,7 +1068,7 @@ const EVENTOS = [
         "lng":  -15.428887
     },
     {
-        "titulo":  "JALEOX",
+        "titulo":  "Jaleox",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1082,7 +1082,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "MANOLO DELGADO",
+        "titulo":  "Manolo Delgado",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1096,7 +1096,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "CORAZÓN VALIENTE, EL SOLDADITO DE PLOMO",
+        "titulo":  "Corazón valiente, el soldadito de plomo",
         "tipo":  "teatro",
         "municipio":  "Teror",
         "lugar":  "Auditorio de Teror",
@@ -1152,7 +1152,7 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
-        "titulo":  "Futbol: UD Las Palmas - CD Tenerife",
+        "titulo":  "Fútbol: UD Las Palmas - CD Tenerife",
         "tipo":  "deporte",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Estadio Gran Canaria",
@@ -1330,7 +1330,7 @@ const EVENTOS = [
         "lng":  -15.449014
     },
     {
-        "titulo":  "TRES NOCHES EN ÍTACA",
+        "titulo":  "Tres noches en Ítaca",
         "tipo":  "teatro",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -1358,7 +1358,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "JULIO MINCHALA",
+        "titulo":  "Julio Minchala",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1386,7 +1386,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "THIS KINGDOM",
+        "titulo":  "This Kingdom",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1428,7 +1428,7 @@ const EVENTOS = [
         "lng":  -15.414094
     },
     {
-        "titulo":  "GONZALO HERMIDA",
+        "titulo":  "Gonzalo Hermida",
         "tipo":  "musica",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -1442,7 +1442,7 @@ const EVENTOS = [
         "lng":  -15.44477
     },
     {
-        "titulo":  "ELÍAS UCHE",
+        "titulo":  "Elías Uche",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1526,7 +1526,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "BOSSA \u0026 MÁS – “Campodarve y Rossger”",
+        "titulo":  "Bossa \u0026 más – “Campodarve y Rossger”",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1688,7 +1688,7 @@ const EVENTOS = [
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
-        "titulo":  "FANTASÍA - UN ESPECTÁCULO DE SAÚL ROMERO",
+        "titulo":  "Fantasía - Un espectáculo de Saúl Romero",
         "tipo":  "teatro",
         "municipio":  "San Bartolomé de Tirajana",
         "lugar":  "Centro Cultural Maspalomas",
@@ -1702,7 +1702,7 @@ const EVENTOS = [
         "lng":  -15.580932
     },
     {
-        "titulo":  "GISELA SHOW KIDS",
+        "titulo":  "Gisela Show Kids",
         "tipo":  "teatro",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -1744,7 +1744,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "LAS MUSAS",
+        "titulo":  "Las Musas",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1772,7 +1772,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "CHE CHANGO \u0026 AMIGOS",
+        "titulo":  "Che Chango \u0026 Amigos",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1800,7 +1800,7 @@ const EVENTOS = [
         "lng":  -15.449014
     },
     {
-        "titulo":  "ROCIO DÚRCAL ES INOLVIDABLE",
+        "titulo":  "Rocío Dúrcal es inolvidable",
         "tipo":  "teatro",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -1856,7 +1856,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "¿ DE QUÉ VAS ?",
+        "titulo":  "¿De qué vas?",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1870,7 +1870,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "DEMIAN DOMINGUEZ",
+        "titulo":  "Demian Domínguez",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1946,7 +1946,7 @@ const EVENTOS = [
         "fuente":  "https://www.valsequillogc.es/ayto3/calendario-de-eventos/"
     },
     {
-        "titulo":  "JUAN A. MARTÍN TRÍO",
+        "titulo":  "Juan A. Martín Trío",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -1986,7 +1986,7 @@ const EVENTOS = [
         "fuente":  "https://www.grancanaria.com/turismo/es/agenda/agenda/"
     },
     {
-        "titulo":  "DISPARATE - UN ESPECTÁCULO DE OMAYRA CAZORLA",
+        "titulo":  "Disparate - Un espectáculo de Omayra Cazorla",
         "tipo":  "teatro",
         "municipio":  "San Bartolomé de Tirajana",
         "lugar":  "Centro Cultural Maspalomas",
@@ -2000,7 +2000,7 @@ const EVENTOS = [
         "lng":  -15.580932
     },
     {
-        "titulo":  "DULCINEA",
+        "titulo":  "Dulcinea",
         "tipo":  "teatro",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -2122,7 +2122,7 @@ const EVENTOS = [
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
-        "titulo":  "GRITO DE HOVIK KEUCHKERIAN",
+        "titulo":  "Grito de Hovik Keuchkerian",
         "tipo":  "teatro",
         "municipio":  "Santa María de Guía",
         "lugar":  "Teatro Hespérides",
@@ -2176,7 +2176,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "DOBLE ZENTIDO",
+        "titulo":  "Doble Zentido",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2204,7 +2204,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "THE VUELTAS ESPECIAL",
+        "titulo":  "The Vueltas especial",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2298,7 +2298,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "CONFERENCIA ¿QUÉ FUTURO QUIERES PARA TUS HIJOS?",
+        "titulo":  "Conferencia ¿Qué futuro quieres para tus hijos?",
         "tipo":  "cultura",
         "municipio":  "Telde",
         "lugar":  "",
@@ -2310,7 +2310,7 @@ const EVENTOS = [
         "fuente":  "https://teldecultura.org"
     },
     {
-        "titulo":  "GRITO DE HOVIK KEUCHKERIAN",
+        "titulo":  "Grito de Hovik Keuchkerian",
         "tipo":  "teatro",
         "municipio":  "Agüimes",
         "lugar":  "Teatro Cruce de Culturas - Cruce de Arinaga",
@@ -2338,7 +2338,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "LA BELLA DURMIENTE. EL MUSICAL DE TUS RECUERDOS",
+        "titulo":  "La Bella Durmiente. El musical de tus recuerdos",
         "tipo":  "teatro",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -2502,7 +2502,7 @@ const EVENTOS = [
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
-        "titulo":  "TENET",
+        "titulo":  "Tenet",
         "tipo":  "teatro",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -2544,7 +2544,7 @@ const EVENTOS = [
         "lng":  -15.657544
     },
     {
-        "titulo":  "FRAN RODRÍGUEZ",
+        "titulo":  "Fran Rodríguez",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2558,7 +2558,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "JAMMING SESSION",
+        "titulo":  "Jamming Session",
         "tipo":  "teatro",
         "municipio":  "Santa María de Guía",
         "lugar":  "Teatro Hespérides",
@@ -2614,7 +2614,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "MAGUA",
+        "titulo":  "Magua",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2642,7 +2642,7 @@ const EVENTOS = [
         "lng":  -15.440212
     },
     {
-        "titulo":  "LOS 3 TENORES",
+        "titulo":  "Los 3 Tenores",
         "tipo":  "teatro",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -2696,7 +2696,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "AFRO-CUBAN JAZZ DESCARGA",
+        "titulo":  "Afro-Cuban Jazz descarga",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2724,7 +2724,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "ESQUINA VERGARA",
+        "titulo":  "Esquina Vergara",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2752,7 +2752,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "NO CREDITT",
+        "titulo":  "No Creditt",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2794,7 +2794,7 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
-        "titulo":  "PAULA OJEDA",
+        "titulo":  "Paula Ojeda",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2808,7 +2808,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "SAOCO COLLECTIVE",
+        "titulo":  "Saoco Collective",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2836,7 +2836,7 @@ const EVENTOS = [
         "lng":  -15.440212
     },
     {
-        "titulo":  "MARIO RIVERO — SUEÑOS DE VERANO",
+        "titulo":  "Mario Rivero — Sueños de verano",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2850,7 +2850,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "ALPILPIL",
+        "titulo":  "Alpilpil",
         "tipo":  "teatro",
         "municipio":  "Arucas",
         "lugar":  "Nuevo Teatro Viejo",
@@ -2876,7 +2876,7 @@ const EVENTOS = [
         "lng":  -15.548537
     },
     {
-        "titulo":  "ALPILPIL",
+        "titulo":  "Alpilpil",
         "tipo":  "teatro",
         "municipio":  "San Bartolomé de Tirajana",
         "lugar":  "Centro Cultural Maspalomas",
@@ -2890,7 +2890,7 @@ const EVENTOS = [
         "lng":  -15.580932
     },
     {
-        "titulo":  "CRÓNICA DEL REY PASMADO",
+        "titulo":  "Crónica del rey pasmado",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -2918,7 +2918,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "DE RAÍZ LATINOAMERICANA",
+        "titulo":  "De raíz latinoamericana",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -2946,7 +2946,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "CRÓNICA DEL REY PASMADO",
+        "titulo":  "Crónica del rey pasmado",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3016,7 +3016,7 @@ const EVENTOS = [
         "lng":  -15.440212
     },
     {
-        "titulo":  "EL LOCO DE LA KALIMA",
+        "titulo":  "El loco de la Kalima",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -3030,7 +3030,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "TRÍO DE LEYENDAS - Pedro Quintana",
+        "titulo":  "Trío de Leyendas - Pedro Quintana",
         "tipo":  "musica",
         "municipio":  "Ingenio",
         "lugar":  "Centro Cultural Federico García Lorca",
@@ -3058,7 +3058,7 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
-        "titulo":  "JOMA",
+        "titulo":  "Joma",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -3140,7 +3140,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "GRANDES ÉXITOS MECANO - JOANA CERPA",
+        "titulo":  "Grandes Éxitos Mecano - Joana Cerpa",
         "tipo":  "musica",
         "municipio":  "Ingenio",
         "lugar":  "Centro Cultural Federico García Lorca",
@@ -3154,7 +3154,7 @@ const EVENTOS = [
         "lng":  -15.443528
     },
     {
-        "titulo":  "URBAN BAIRES SHOW – LIBERO \u0026 GABY",
+        "titulo":  "Urban Baires Show – Libero \u0026 Gaby",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -3182,7 +3182,7 @@ const EVENTOS = [
         "lng":  -15.414094
     },
     {
-        "titulo":  "CALENTAMIENTO",
+        "titulo":  "Calentamiento",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3262,7 +3262,7 @@ const EVENTOS = [
         "fuente":  "https://www.grancanaria.com/turismo/es/agenda/agenda/"
     },
     {
-        "titulo":  "FANTASMAS DE GUERRA",
+        "titulo":  "Fantasmas de guerra",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3332,7 +3332,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "CONCIERTO ARCO",
+        "titulo":  "Concierto Arco",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Talleres Palermo",
@@ -3400,7 +3400,7 @@ const EVENTOS = [
         "lng":  -15.416372
     },
     {
-        "titulo":  "TENTATIVO",
+        "titulo":  "Tentativo",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3442,7 +3442,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "MORIRSE DE RABIA, UN MONÓLOGO DE MÍSTER JÄGGER",
+        "titulo":  "Morirse de rabia, un monólogo de Míster Jägger",
         "tipo":  "teatro",
         "municipio":  "Ingenio",
         "lugar":  "Centro Cultural Federico García Lorca",
@@ -3456,7 +3456,7 @@ const EVENTOS = [
         "lng":  -15.443528
     },
     {
-        "titulo":  "YERMA",
+        "titulo":  "Yerma",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3470,7 +3470,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "YERMA",
+        "titulo":  "Yerma",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3484,7 +3484,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "BETTY BROWN",
+        "titulo":  "Betty Brown",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -3554,7 +3554,7 @@ const EVENTOS = [
         "lng":  -15.440212
     },
     {
-        "titulo":  "LA DESCONQUISTA",
+        "titulo":  "La desconquista",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3568,7 +3568,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "XOEL LOPEZ",
+        "titulo":  "Xoel López",
         "tipo":  "musica",
         "municipio":  "Telde",
         "lugar":  "",
@@ -3594,7 +3594,7 @@ const EVENTOS = [
         "lng":  -15.440212
     },
     {
-        "titulo":  "LA DESCONQUISTA",
+        "titulo":  "La desconquista",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3622,7 +3622,7 @@ const EVENTOS = [
         "lng":  -15.548537
     },
     {
-        "titulo":  "CASTING LEAR",
+        "titulo":  "Casting Lear",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3636,7 +3636,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "SOLO PALIQUE",
+        "titulo":  "Solo palique",
         "tipo":  "teatro",
         "municipio":  "Ingenio",
         "lugar":  "Centro Cultural Federico García Lorca",
@@ -3664,7 +3664,7 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
-        "titulo":  "CASTING LEAR",
+        "titulo":  "Casting Lear",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3678,7 +3678,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "ANIMAL DE COMPAÑÍA, ¿Y TÚ, HABLAS CON TU PERRO? - UN ESPECTÁCULO DE JORGE BOLAÑOS",
+        "titulo":  "Animal de compañía, ¿Y tú, hablas con tu perro? - Un espectáculo de Jorge Bolaños",
         "tipo":  "teatro",
         "municipio":  "San Bartolomé de Tirajana",
         "lugar":  "Centro Cultural Maspalomas",
@@ -3746,7 +3746,7 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
-        "titulo":  "TÉLLEZ",
+        "titulo":  "Téllez",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3760,7 +3760,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "NOSOLOVIERNES",
+        "titulo":  "Nosoloviernes",
         "tipo":  "teatro",
         "municipio":  "Gáldar",
         "lugar":  "Centro Cultural Guaires",
@@ -3774,7 +3774,7 @@ const EVENTOS = [
         "lng":  -15.657544
     },
     {
-        "titulo":  "TÉLLEZ",
+        "titulo":  "Téllez",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3788,7 +3788,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "GOOL, UN ESPECTÁCULO DE YLLANA",
+        "titulo":  "Gool, un espectáculo de Yllana",
         "tipo":  "teatro",
         "municipio":  "Ingenio",
         "lugar":  "Centro Cultural Federico García Lorca",
@@ -3814,7 +3814,7 @@ const EVENTOS = [
         "fuente":  "https://conciertos.club/las-palmas"
     },
     {
-        "titulo":  "FLAMENC OH!!",
+        "titulo":  "Flamenc Oh!!",
         "tipo":  "teatro",
         "municipio":  "Ingenio",
         "lugar":  "Centro Cultural Federico García Lorca",
@@ -3842,7 +3842,7 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
-        "titulo":  "GOOL, UN ESPECTÁCULO DE YLLANA",
+        "titulo":  "Gool, un espectáculo de Yllana",
         "tipo":  "teatro",
         "municipio":  "Gáldar",
         "lugar":  "Centro Cultural Guaires",
@@ -3896,7 +3896,7 @@ const EVENTOS = [
         "fuente":  "https://entrees.es"
     },
     {
-        "titulo":  "MARWÁN",
+        "titulo":  "Marwán",
         "tipo":  "musica",
         "municipio":  "Santa Lucía de Tirajana",
         "lugar":  "Teatro Víctor Jara",
@@ -3910,7 +3910,7 @@ const EVENTOS = [
         "lng":  -15.44477
     },
     {
-        "titulo":  "ELARA, UN VIAJE A LAS ESTRELLAS",
+        "titulo":  "Elara, un viaje a las estrellas",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3924,7 +3924,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "COMPAÑÍA DE DANZA NACHO DUATO",
+        "titulo":  "Compañía de danza Nacho Duato",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3938,7 +3938,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "COMPAÑÍA DE DANZA NACHO DUATO",
+        "titulo":  "Compañía de danza Nacho Duato",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3966,7 +3966,7 @@ const EVENTOS = [
         "lng":  -15.548537
     },
     {
-        "titulo":  "LAS GRATITUDES",
+        "titulo":  "Las gratitudes",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3980,7 +3980,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "LAS GRATITUDES",
+        "titulo":  "Las gratitudes",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -3994,7 +3994,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "LOS DÍAS PERFECTOS",
+        "titulo":  "Los días perfectos",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -4008,7 +4008,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "LOS DÍAS PERFECTOS",
+        "titulo":  "Los días perfectos",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -4022,7 +4022,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "TAO DANCE THEATRE",
+        "titulo":  "Tao Dance Theatre",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -4036,7 +4036,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "TAO DANCE THEATRE",
+        "titulo":  "Tao Dance Theatre",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -4050,7 +4050,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "7 MINUTOS",
+        "titulo":  "7 minutos",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -4078,7 +4078,7 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
-        "titulo":  "7 MINUTOS",
+        "titulo":  "7 minutos",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -4092,7 +4092,7 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
-        "titulo":  "ELIOHT",
+        "titulo":  "Elioht",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Buenos Aires Jazz Café",
@@ -4106,7 +4106,7 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
-        "titulo":  "LIBRO DE BUEN AMOR",
+        "titulo":  "Libro de buen amor",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",
@@ -4134,7 +4134,7 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
-        "titulo":  "LIBRO DE BUEN AMOR",
+        "titulo":  "Libro de buen amor",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Teatro Cuyás",

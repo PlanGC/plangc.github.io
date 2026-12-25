@@ -143,3 +143,14 @@ dialog::backdrop { background: #12343b99; backdrop-filter: blur(4px); }
 .ficha span { color: var(--suave); font-size: .74rem; }
 a.ficha:hover { box-shadow: var(--sombra); }
 @media (max-width: 600px) { .ficha { max-width: 100%; flex: 1 1 100%; } }
+
+/* Toda la tarjeta abre el enlace de "Mas informacion". */
+.pie a.principal::after { content: ""; position: absolute; inset: 0; }
+.tarjeta:has(a.principal) { cursor: pointer; }
+.borrar { position: relative; z-index: 1; }
+.mio { background: #fff7e0; color: #7a5200; }
+.peliculas { margin: 8px 0 0; padding-left: 18px; font-size: .93rem; }
+.peliculas li { margin-top: 4px; }
+.peliculas a { color: var(--acento); font-weight: 600; text-decoration: none; }
+.peliculas a:hover { text-decoration: underline; }
+.en-curso summary small { display: block; margin-left: 18px; font-weight: 400; font-size: .8rem; color: var(--suave); }

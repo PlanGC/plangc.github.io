@@ -12,6 +12,11 @@ function Add-Municipio($nombre) { [pscustomobject]@{ municipio = $nombre } }
 function Get-EventosTeatro($fuente) {
   $origen = ([uri]$fuente.web).GetLeftPart('Authority')
   $html = Get-Texto $fuente.web
+  # Desde los servidores de GitHub esta web responde otra pagina: se prueba con otro identificador.
+  if ($html -notmatch '<article class="event-card">') { $html = Get-Texto $fuente.web 'PlanGC/1.0' }
+  if ($html -notmatch '<article class="event-card">') {
+    Write-Host "  $($fuente.lugar): pagina sin eventos ($($html.Length) caracteres, titulo '$([regex]::Match($html, '(?s)<title>(.*?)</title>').Groups[1].Value.Trim())')"
+  }
   foreach ($a in [regex]::Matches($html, '(?s)<article class="event-card">.*?</article>')) {
     $fechas = @([regex]::Matches([regex]::Match($a.Value, '<time class="event-card__date">(.*?)</time>').Groups[1].Value, "(\d{2}) ($($MesesC -join '|')) (\d{4})") | ForEach-Object {
       '{0}-{1:D2}-{2}' -f $_.Groups[3].Value, ([array]::IndexOf($MesesC, $_.Groups[2].Value) + 1), $_.Groups[1].Value })

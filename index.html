@@ -22,7 +22,7 @@
         <p>Qué hacer en Gran Canaria</p>
       </div>
     </div>
-    <button id="btn-nuevo" class="primario" type="button">Añadir evento</button>
+    <button id="btn-nuevo" class="primario" type="button">Añadir a mi agenda</button>
   </header>
 
   <main>
@@ -47,7 +47,6 @@
       </label>
       <label class="solo-rango">Desde <input type="date" name="desde"></label>
       <label class="solo-rango">Hasta <input type="date" name="hasta"></label>
-      <label class="casilla"><input type="checkbox" name="gratis"> Solo gratis</label>
       <button type="reset">Limpiar</button>
     </form>
 
@@ -60,7 +59,8 @@
 
   <dialog id="dialogo">
     <form id="form-evento">
-      <h2>Añadir evento</h2>
+      <h2>Añadir a mi agenda</h2>
+      <p class="nota">Para tus propios planes. Solo los verás tú, en este dispositivo y navegador.</p>
       <label>Título <input name="titulo" required maxlength="120"></label>
       <div class="dos">
         <label>Tipo <select name="tipo" required></select></label>
@@ -76,7 +76,6 @@
         <label>Precio <input name="precio" maxlength="40" placeholder="Gratis, 10 €…"></label>
       </div>
       <label>Enlace (web o post de Instagram) <input type="url" name="enlace" placeholder="https://"></label>
-      <p class="nota">Por ahora se guarda solo en este navegador.</p>
       <div class="acciones">
         <button type="button" id="btn-cancelar">Cancelar</button>
         <button type="submit" class="primario">Guardar</button>

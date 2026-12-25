@@ -64,7 +64,6 @@ function activoEntre(e, desde, hasta) {
 // ---------- Filtros ----------
 const filtros = $("#filtros");
 const sinTildes = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const esGratis = (e) => /^(gratis|gratuito|entrada libre|0\s*€?)$/i.test((e.precio || "").trim());
 
 function rangoFechas() {
   const hoy = enDias(0);
@@ -87,7 +86,6 @@ function filtrar(conFecha) {
     (!texto || sinTildes(`${e.titulo} ${e.lugar || ""} ${e.municipio}`).includes(texto)) &&
     (!filtros.tipo.value || e.tipo === filtros.tipo.value) &&
     (!filtros.municipio.value || e.municipio === filtros.municipio.value) &&
-    (!filtros.gratis.checked || esGratis(e)) &&
     activoEntre(e, desde, hasta));
 }
 
@@ -100,11 +98,30 @@ function el(tag, clase, texto) {
   return n;
 }
 
+// Los estrenos de cine de un mismo día se muestran juntos en una sola tarjeta.
+function agruparEstrenos(eventos) {
+  const porDia = new Map();
+  const salida = [];
+  for (const e of eventos) {
+    if (e.lugar !== "En cines" || e.propio) { salida.push(e); continue; }
+    let grupo = porDia.get(e.fecha);
+    if (!grupo) {
+      grupo = { ...e, enlace: "", peliculas: [] };
+      porDia.set(e.fecha, grupo);
+      salida.push(grupo);
+    }
+    grupo.peliculas.push({ titulo: e.titulo.replace(/^Estreno:\s*/, ""), enlace: e.enlace });
+    grupo.titulo = grupo.peliculas.length === 1 ? "Estreno de cine" : `Estrenos de cine (${grupo.peliculas.length})`;
+  }
+  return salida;
+}
+
 function tarjeta(e) {
   const t = el("article", "tarjeta");
   t.style.setProperty("--color", TIPOS[e.tipo].color);
   const etiquetas = el("div", "etiquetas");
   etiquetas.append(el("span", "tipo", TIPOS[e.tipo].nombre));
+  if (e.propio) etiquetas.append(el("span", "mio", "Solo tú"));
   t.append(etiquetas, el("h3", "", e.titulo));
   const cuando = [
     e.fechaFin !== e.fecha ? `Del ${fechaCorta(e.fecha)} al ${fechaCorta(e.fechaFin)}` : "",
@@ -115,17 +132,31 @@ function tarjeta(e) {
   if (e.horario) t.append(el("p", "horario", e.horario));
   else if (e.fechaFin !== e.fecha) t.append(el("p", "horario", "Días y horario por confirmar: consulta la web."));
 
+  if (e.peliculas) {
+    const lista = el("ul", "peliculas");
+    for (const p of e.peliculas) {
+      const li = el("li");
+      if (/^https?:\/\//i.test(p.enlace || "")) {
+        const a = el("a", "", p.titulo);
+        a.href = p.enlace; a.target = "_blank"; a.rel = "noopener noreferrer";
+        li.append(a);
+      } else li.textContent = p.titulo;
+      lista.append(li);
+    }
+    t.append(lista);
+  }
+
   const pie = el("div", "pie");
   if (/^https?:\/\//i.test(e.enlace || "")) {
-    const a = el("a", "", "Más información");
+    const a = el("a", "principal", "Más información");
     a.href = e.enlace; a.target = "_blank"; a.rel = "noopener noreferrer";
     pie.append(a);
   }
   if (e.propio) {
-    const b = el("button", "borrar", "Eliminar");
+    const b = el("button", "borrar", "Quitar de mi agenda");
     b.type = "button";
     b.onclick = () => {
-      if (confirm(`¿Eliminar «${e.titulo}»?`) && guardarPropios(propios.filter((p) => p.id !== e.id))) pintar();
+      if (confirm(`¿Quitar «${e.titulo}» de tu agenda?`) && guardarPropios(propios.filter((p) => p.id !== e.id))) pintar();
     };
     pie.append(b);
   }
@@ -150,7 +181,7 @@ function pintarLista(eventos) {
   const enCurso = grupos.get("En curso");
   if (enCurso) {
     grupos.delete("En curso");
-    cont.append(plegableEnCurso("En curso", enCurso));
+    cont.append(plegableEnCurso("Actividades de larga duración", enCurso));
   }
   for (const [clave, lista] of grupos) {
     const titulo = (clave === hoy ? "Hoy · " : "") + fechaLarga(clave);
@@ -212,7 +243,9 @@ function plegableEnCurso(titulo, eventos) {
   const bloque = el("details", "en-curso");
   bloque.open = enCursoAbierto;
   bloque.addEventListener("toggle", () => { enCursoAbierto = bloque.open; });
-  bloque.append(el("summary", "", `${titulo} (${eventos.length})`));
+  const cabecera = el("summary", "", `${titulo} (${eventos.length})`);
+  cabecera.append(el("small", "", "Exposiciones, belenes, ferias y otras que duran varios días"));
+  bloque.append(cabecera);
   const fichas = el("div", "fichas");
   for (const e of [...eventos].sort((a, b) => a.fechaFin.localeCompare(b.fechaFin))) {
     const conEnlace = /^https?:\/\//i.test(e.enlace || "");
@@ -275,7 +308,7 @@ function pintarCalendario(eventos) {
   detalle.append(...(lista.length ? lista.map(tarjeta) : [vacio("No hay eventos este día.")]));
   cont.append(barra, rejilla, el("h2", "dia", fechaLarga(diaElegido)), detalle);
   const abiertos = eventos.filter((e) => esLargo(e) && activoEn(e, diaElegido));
-  if (abiertos.length) cont.append(plegableEnCurso("En curso ese día", abiertos));
+  if (abiertos.length) cont.append(plegableEnCurso("De larga duración abiertas ese día", abiertos));
 }
 // ---------- Coordinación ----------
 let vista = ["mapa", "calendario"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "lista";
@@ -288,7 +321,7 @@ function pintar() {
   $(".solo-fecha").hidden = enCalendario;
   document.querySelectorAll(".solo-rango").forEach((n) => { n.hidden = enCalendario || filtros.cuando.value !== "rango"; });
 
-  let eventos = filtrar(!enCalendario);
+  let eventos = agruparEstrenos(filtrar(!enCalendario));
   ({ lista: pintarLista, mapa: pintarMapa, calendario: pintarCalendario })[vista](eventos);
   if (enCalendario) {
     const m = iso(mes).slice(0, 7);

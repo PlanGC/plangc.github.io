@@ -11,6 +11,7 @@ $hoy = (Get-Date).ToString('yyyy-MM-dd')
 $energia = Add-Type -Name Energia -Namespace PlanGC -PassThru -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);'
 $energia::SetThreadExecutionState([uint32]'0x80000001') | Out-Null
 . "$PSScriptRoot\cache.ps1"
+. "$PSScriptRoot\titulos.ps1"
 . "$PSScriptRoot\horarios.ps1"
 . "$PSScriptRoot\lectores-extra.ps1"
 . "$PSScriptRoot\ubicaciones.ps1"
@@ -344,8 +345,8 @@ foreach ($f in $activas) {
     if ($script:Incompleta) {
       # Se ha leido a medias: se mantienen los eventos anteriores que no hayan vuelto a salir.
       $leidos = @{}
-      for ($i = $antes; $i -lt $todos.Count; $i++) { $leidos["$($todos[$i].enlace)|$($todos[$i].titulo)|$($todos[$i].fecha)"] = $true }
-      $recuperados = @($guardados | Where-Object { -not $leidos["$($_.enlace)|$($_.titulo)|$($_.fecha)"] })
+      for ($i = $antes; $i -lt $todos.Count; $i++) { $leidos["$($todos[$i].enlace)|$(Format-Titulo $todos[$i].titulo)|$($todos[$i].fecha)"] = $true }
+      $recuperados = @($guardados | Where-Object { -not $leidos["$($_.enlace)|$(Format-Titulo $_.titulo)|$($_.fecha)"] })
       $todos += $recuperados
       $nota = " - LECTURA INCOMPLETA, se conservan $($recuperados.Count) anteriores"
     }
@@ -372,6 +373,7 @@ foreach ($e in $unicos) {
   $corregido = Get-Correccion $e.titulo
   if ($corregido) { $e.tipo = $corregido } elseif ($e.tipo -notin $TiposValidos) { $e.tipo = Get-Tipo $e.titulo }
 }
+foreach ($e in $unicos) { $e.titulo = Format-Titulo $e.titulo }
 $js = "// Generado por actualizar.ps1 el $hoy. No editar a mano.`nconst EVENTOS = " + (ConvertTo-Json $unicos -Depth 4) + ";`n"
 [IO.File]::WriteAllText("$PSScriptRoot\eventos.js", $js, (New-Object Text.UTF8Encoding $false))
 Write-Output "Total: $($unicos.Count) eventos guardados en eventos.js"

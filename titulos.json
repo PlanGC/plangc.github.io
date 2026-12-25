@@ -1,0 +1,20 @@
+{
+  "comunes": "a al ante tú ustedes con contra de del desde en entre hacia hasta para por según sin sobre tras y e o u ni que qué como cómo cuando donde el la los las un una unos unas lo le les se su sus tu tus mi mis te nos este esta estos estas ese esa son es está están hay ser vas va muy más menos todo toda todos todas otro otra inolvidable vivo año fin familia noche noches día días tarde mañana viaje sueños verano invierno otoño primavera concierto conciertos orquesta joven coral coro coros villancicos recital banda música musical tributo festival feria ferias mercado artesanía gastronomía queso vino cata tapas teatro espectáculo monólogo humor comedia danza compañía circo magia títeres cuentos cuento exposición conferencia charla coloquio taller talleres curso club lectura libro cine campeonato torneo internacional nacional individual federado solidario tenis mesa fútbol baloncesto carrera ruta caminata belén cabalgata campanadas fiesta fiestas tradicional participativo participación ciudadana vecinal reyes magos llegada ciudad municipal parque sur visita gran edición compartir futuro quieres hijos amor canciones bandas sonoras películas clásicos especial popular nuevo nuevos nueva talentos bella durmiente recuerdos fantasía fantasmas guerra estrellas anzuelo arte fábrica sonidos corazón valiente soldadito plomo espejo allá crónica rey pasmado gratitudes perfectos buen calentamiento desconquista mujeres hombres largo libro poeta perdido desde puente minutos animal perro hablas rabia morirse solo palique grito loco raíz latinoamericana descarga afrocuban solidaria atracciones infancia juventud final clasificatoria cierre asadero diciembre enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre",
+  "siglas": "VIP BTS DJ FC UD CD CB FIMC SSMM UAK SFDK TV LGTBI ONG",
+  "fijos": ["Gran Canaria", "Las Palmas", "Año Nuevo", "Reyes Magos", "Joven Orquesta de Canarias", "Canarias en Vivo", "San Silvestre", "Ciudad de la Navidad", "Santa Lucía", "San Bartolomé", "San Gregorio", "San Telmo", "San Valentín", "Bella Durmiente"],
+  "cambios": {
+    "Rocio": "Rocío",
+    "Dominguez": "Domínguez",
+    "Lopez": "López",
+    "Fabrica": "Fábrica",
+    "Futbol": "Fútbol",
+    "Musica": "Música",
+    "Exposicion": "Exposición",
+    "Edicion": "Edición",
+    "Clasico": "Clásico",
+    "Sinfonica": "Sinfónica",
+    "Filarmonica": "Filarmónica",
+    "a la redes": "a las redes",
+    "Laliga": "LaLiga"
+  }
+}
