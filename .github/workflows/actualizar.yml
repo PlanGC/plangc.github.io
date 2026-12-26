@@ -55,6 +55,10 @@ jobs:
           New-Item -ItemType Directory _site | Out-Null
           Copy-Item index.html, styles.css, app.js, asistente.js, datos.js, eventos.js, manifest.webmanifest _site
           Copy-Item logo _site -Recurse
+          # Cada publicacion cambia la direccion de los archivos, para que el movil no use copias antiguas.
+          $pagina = "$PWD\_site\index.html"
+          $html = [IO.File]::ReadAllText($pagina) -replace '((?:src|href)="(?:styles\.css|app\.js|asistente\.js|datos\.js|eventos\.js))"', "`$1?v=$env:GITHUB_RUN_ID`""
+          [IO.File]::WriteAllText($pagina, $html, (New-Object Text.UTF8Encoding $false))
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
