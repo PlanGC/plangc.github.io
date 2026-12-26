@@ -4352,6 +4352,42 @@ const EVENTOS = [
         "lng":  -15.597083
     },
     {
+        "titulo":  "Cine: Gayarre",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-05-03",
+        "fechaFin":  "2027-05-03",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/gayarre/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
+        "titulo":  "Cine: El vagabundo y la estrella",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-05-04",
+        "fechaFin":  "2027-05-04",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/el-vagabundo-y-la-estrella/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
+        "titulo":  "Cine: Kraus, el último romántico",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-05-05",
+        "fechaFin":  "2027-05-05",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/kraus-el-ultimo-romantico/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "\u0027El arte de edificarse\u0027: taller de desarrollo personal",
         "tipo":  "talleres",
         "municipio":  "Teror",
