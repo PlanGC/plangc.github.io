@@ -253,6 +253,16 @@ function pintarMapa(eventos) {
       title: lista.map((e) => e.titulo).join(", "),
     }).bindPopup(globo, { maxHeight: 300 }).addTo(capa);
   }
+  // Los cines, salvo que se esté buscando otra cosa.
+  if (!pedido && (!marcados("tipo").length || marcados("tipo").includes("cultura"))) {
+    Cine.marcadores(capa, marcados("municipio"), (id) => { Cine.elegir(id); irA("cine"); window.scrollTo(0, 0); });
+  }
+}
+
+function irA(nombre) {
+  vista = nombre;
+  history.replaceState(null, "", `#${vista}`);
+  pintar();
 }
 
 // ---------- Vista: calendario ----------
@@ -338,12 +348,18 @@ function pintarCalendario(eventos) {
   if (abiertos.length) cont.append(plegableEnCurso("De larga duración abiertas ese día", abiertos));
 }
 // ---------- Coordinación ----------
-let vista = ["mapa", "calendario"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "lista";
+let vista = ["mapa", "calendario", "cine"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "lista";
 
 function pintar() {
   const enCalendario = vista === "calendario";
-  for (const v of ["lista", "mapa", "calendario"]) $(`#vista-${v}`).hidden = v !== vista;
+  for (const v of ["lista", "mapa", "calendario", "cine"]) $(`#vista-${v}`).hidden = v !== vista;
   document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === vista));
+  // La cartelera tiene sus propios mandos.
+  filtros.hidden = vista === "cine";
+  if (vista === "cine") {
+    $("#contador").textContent = Cine.pintar($("#vista-cine"));
+    return;
+  }
   // En el calendario la fecha se elige navegando por los meses.
   $(".solo-fecha").hidden = enCalendario;
   document.querySelectorAll(".solo-rango").forEach((n) => { n.hidden = enCalendario || filtros.cuando.value !== "rango"; });
@@ -393,7 +409,7 @@ document.addEventListener("click", (ev) => cerrarDesplegables(ev.target.closest(
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") cerrarDesplegables(); });
 
 document.querySelectorAll("[data-vista]").forEach((b) => {
-  b.onclick = () => { vista = b.dataset.vista; history.replaceState(null, "", `#${vista}`); pintar(); };
+  b.onclick = () => { if (vista === "cine") { decir(""); } irA(b.dataset.vista); };
 });
 // ---------- Asistente «¿Qué te apetece?» ----------
 const formAsistente = $("#asistente");
@@ -450,6 +466,13 @@ function buscar(frase) {
   decir("");
   if (frase.trim()) {
     const r = Asistente.entender(frase, todos());
+    // Lo que es solo de cine abre la cartelera. Los estrenos siguen en el listado.
+    if (r.temas.join() === "Cine" && !r.tipos.some((t) => t !== "cultura") && !/estreno/.test(sinTildes(frase))) {
+      decir(Cine.pedir(frase, r));
+      pintarEntendido();
+      return irA("cine");
+    }
+    if (vista === "cine") { vista = "lista"; history.replaceState(null, "", "#lista"); }
     if (!quedaAlgo(r)) {
       decir("No te he entendido. Prueba a decir cuándo, dónde o qué te apetece: «conciertos este finde en Las Palmas».");
     } else {

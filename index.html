@@ -29,6 +29,7 @@
       <button type="button" data-vista="lista">Listado</button>
       <button type="button" data-vista="mapa">Mapa</button>
       <button type="button" data-vista="calendario">Calendario</button>
+      <button type="button" data-vista="cine">Cine</button>
     </nav>
 
     <form id="asistente" class="asistente">
@@ -54,9 +55,11 @@
           <option value="rango">Elegir fechas</option>
         </select>
       </label>
-      <label class="solo-rango">Desde <input type="date" name="desde"></label>
-      <label class="solo-rango">Hasta <input type="date" name="hasta"></label>
       <button type="reset">Limpiar</button>
+      <div class="rango solo-rango">
+        <label>Desde <input type="date" name="desde"></label>
+        <label>Hasta <input type="date" name="hasta"></label>
+      </div>
     </form>
 
     <p id="contador" class="contador" aria-live="polite"></p>
@@ -64,12 +67,15 @@
     <section id="vista-lista"></section>
     <section id="vista-mapa" hidden><div id="lienzo-mapa"></div></section>
     <section id="vista-calendario" hidden></section>
+    <section id="vista-cine" hidden></section>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="datos.js"></script>
   <script src="eventos.js"></script>
+  <script src="cartelera.js"></script>
   <script src="asistente.js"></script>
+  <script src="cine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -246,6 +246,10 @@ const Asistente = (() => {
       if (!r.sinTipos.includes(tipo) && palabra(lista).test(t)) { r.tipos.push(tipo); t = t.replace(palabra(lista), " "); }
     }
 
+    // «¿Qué ponen en Telde?», sin decir más, es el cine.
+    if (/\b(?:que|a que hora) (?:ponen|echan)\b/.test(plano(frase)) && !r.tipos.length && !r.temas.length &&
+      !/cuyas|galdos|auditorio|teatro|\bsala\b/.test(plano(frase))) r.temas.push("Cine");
+
     // Un tema concreto manda sobre su tipo: «partido de la Unión» no es cualquier deporte.
     r.tipos = r.tipos.filter((tipo) => !r.temas.some((n) => TIPO_DE_TEMA[n] === tipo));
 

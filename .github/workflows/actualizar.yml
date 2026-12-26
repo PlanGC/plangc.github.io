@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add eventos.js ubicaciones.json cache.json
+          git add eventos.js cartelera.js ubicaciones.json cache.json
           git diff --cached --quiet
           if ($LASTEXITCODE -ne 0) {
             git commit -m "Actualizacion diaria de eventos"
@@ -53,11 +53,11 @@ jobs:
         shell: powershell
         run: |
           New-Item -ItemType Directory _site | Out-Null
-          Copy-Item index.html, styles.css, app.js, asistente.js, datos.js, eventos.js, manifest.webmanifest _site
+          Copy-Item index.html, styles.css, app.js, asistente.js, cine.js, datos.js, eventos.js, cartelera.js, manifest.webmanifest _site
           Copy-Item logo _site -Recurse
           # Cada publicacion cambia la direccion de los archivos, para que el movil no use copias antiguas.
           $pagina = "$PWD\_site\index.html"
-          $html = [IO.File]::ReadAllText($pagina) -replace '((?:src|href)="(?:styles\.css|app\.js|asistente\.js|datos\.js|eventos\.js))"', "`$1?v=$env:GITHUB_RUN_ID`""
+          $html = [IO.File]::ReadAllText($pagina) -replace '((?:src|href)="(?:styles\.css|app\.js|asistente\.js|cine\.js|datos\.js|eventos\.js|cartelera\.js))"', "`$1?v=$env:GITHUB_RUN_ID`""
           [IO.File]::WriteAllText($pagina, $html, (New-Object Text.UTF8Encoding $false))
 
       - uses: actions/configure-pages@v6

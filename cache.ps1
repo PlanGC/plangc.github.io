@@ -6,7 +6,7 @@ $script:Incompleta = $false             # alguna pagina de la fuente actual no s
 $script:LimiteFuente = [datetime]::MaxValue
 $script:LimiteTotal = [datetime]::MaxValue
 
-function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)') {
+function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)', $codificacion = [Text.Encoding]::UTF8) {
   $web = ([uri]$url).Host
   if ($script:FallosWeb[$web] -ge 3) { $script:Incompleta = $true; throw "$web no responde: se deja para manana" }
   $ahora = Get-Date
@@ -24,7 +24,7 @@ function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)') {
       throw "No se pudo descargar (curl $codigo)"
     }
     $script:FallosWeb[$web] = 0
-    [IO.File]::ReadAllText($tmp, [Text.Encoding]::UTF8)
+    [IO.File]::ReadAllText($tmp, $codificacion)
   } finally { Remove-Item $tmp -Force -ErrorAction SilentlyContinue }
 }
 

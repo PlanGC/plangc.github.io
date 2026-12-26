@@ -1,7 +1,7 @@
 ﻿# Lee las webs de fuentes.json y genera eventos.js con los eventos de hoy en adelante.
 # Este archivo se mantiene sin tildes a proposito (Windows PowerShell 5.1).
 # Con -Solo "municipio" se lee solo esa web y se conservan los demas eventos.
-param([int]$PorWeb = 80, [string]$Solo, [switch]$SoloHorarios, [switch]$SoloUbicaciones)
+param([int]$PorWeb = 80, [string]$Solo, [switch]$SoloHorarios, [switch]$SoloUbicaciones, [switch]$SoloCartelera)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -16,6 +16,9 @@ $energia::SetThreadExecutionState([uint32]'0x80000001') | Out-Null
 . "$PSScriptRoot\lectores-extra.ps1"
 . "$PSScriptRoot\ubicaciones.ps1"
 . "$PSScriptRoot\lectores-salas.ps1"
+. "$PSScriptRoot\cartelera.ps1"
+# -SoloCartelera: actualiza solo la cartelera de cine.
+if ($SoloCartelera) { Update-Cartelera; exit 0 }
 
 function ConvertTo-Limpio($s) {
   $t = [Net.WebUtility]::HtmlDecode([Net.WebUtility]::HtmlDecode([string]$s))
@@ -377,4 +380,8 @@ foreach ($e in $unicos) { $e.titulo = Format-Titulo $e.titulo }
 $js = "// Generado por actualizar.ps1 el $hoy. No editar a mano.`nconst EVENTOS = " + (ConvertTo-Json $unicos -Depth 4) + ";`n"
 [IO.File]::WriteAllText("$PSScriptRoot\eventos.js", $js, (New-Object Text.UTF8Encoding $false))
 Write-Output "Total: $($unicos.Count) eventos guardados en eventos.js"
+# La cartelera tiene su propio tiempo; si falla, los eventos ya estan guardados.
+$script:LimiteTotal = (Get-Date).AddMinutes(10)
+$script:LimiteFuente = $script:LimiteTotal
+try { Update-Cartelera } catch { Write-Output "Cartelera: NO SE PUDO ACTUALIZAR - $($_.Exception.Message)" }
 [IO.File]::WriteAllText("$PSScriptRoot\progreso.txt", "TERMINADO a las $(Get-Date -Format HH:mm): $($unicos.Count) eventos`r`n")

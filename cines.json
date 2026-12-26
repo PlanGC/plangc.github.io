@@ -1,0 +1,23 @@
+[
+  { "id": "arenas", "nombre": "Yelmo Las Arenas", "municipio": "Las Palmas de Gran Canaria", "direccion": "C.C. Las Arenas, Ctra. del Rincón",
+    "lat": 28.1286439, "lng": -15.4464768, "alias": "las arenas|arenas",
+    "web": "https://cineyelmo.com/es?cinema=cinepolis-las-arenas",
+    "lector": "publicine", "url": "https://www.publicine.net/cartelera-cine/las-palmas-de-gran-canaria/yelmo-cines-las-arenas" },
+  { "id": "alisios", "nombre": "Yelmo Premium Alisios", "municipio": "Las Palmas de Gran Canaria", "direccion": "C.C. Los Alisios, Tamaraceite",
+    "lat": 28.0947988, "lng": -15.4768251, "alias": "alisios|tamaraceite",
+    "web": "https://cineyelmo.com/es?cinema=premium-alisios-las-palmas",
+    "lector": "publicine", "url": "https://www.publicine.net/cartelera-cine/las-palmas-de-gran-canaria/yelmo-cines-premium-alisios" },
+  { "id": "ocine", "nombre": "OCine Premium 7 Palmas", "municipio": "Las Palmas de Gran Canaria", "direccion": "C.C. 7 Palmas, Avda. Pintor Felo Monzón",
+    "lat": 28.0980522, "lng": -15.4556276, "alias": "ocine|7 palmas|siete palmas",
+    "web": "https://ocinepremium7palmas.es/",
+    "lector": "publicine", "url": "https://www.publicine.net/cartelera-cine/las-palmas-de-gran-canaria/cines-ocine-premium-7-palmas" },
+  { "id": "terrazas", "nombre": "Artesiete Las Terrazas", "municipio": "Telde", "direccion": "C.C. Las Terrazas, autovía GC-1, km 5",
+    "lat": 28.02783, "lng": -15.393847, "alias": "las terrazas|terrazas|artesiete",
+    "web": "https://terrazas.artesiete.es/Cine/1/Artesiete-terrazas",
+    "lector": "artesiete", "url": "https://artesiete.es/Cine/1/Artesiete-terrazas",
+    "titulos": "https://www.ecartelera.com/cines/artesiete-las-terrazas/" },
+  { "id": "vecindario", "nombre": "Yelmo Vecindario", "municipio": "Santa Lucía de Tirajana", "direccion": "C.C. Atlántico, Avda. del Atlántico",
+    "lat": 27.8475, "lng": -15.4379, "alias": "atlantico",
+    "web": "https://cineyelmo.com/es?cinema=vecindario-las-palmas",
+    "lector": "publicine", "url": "https://www.publicine.net/cartelera-cine/santa-lucia-de-tirajana/yelmo-cines-vecindario" }
+]
