@@ -355,14 +355,8 @@ function pintar() {
     `${eventos.length} ${eventos.length === 1 ? "evento" : "eventos"}${enCalendario ? " este mes" : ""}`;
 }
 
-const opciones = (select, pares) => select.append(...pares.map(([valor, nombre]) => new Option(nombre, valor)));
-const dialogo = $("#dialogo");
-const formEvento = $("#form-evento");
 const listaTipos = Object.entries(TIPOS).map(([k, t]) => [k, t.nombre]);
 const listaMunicipios = Object.keys(MUNICIPIOS).map((m) => [m, m]);
-opciones(formEvento.elements.tipo, listaTipos);
-opciones(formEvento.elements.municipio, listaMunicipios);
-
 for (const m of filtros.querySelectorAll(".multi")) {
   const desplegable = el("details");
   const caja = el("div", "opciones");
@@ -500,22 +494,6 @@ $("#filtros button[type=reset]").addEventListener("click", () => {
   decir("");
   pintarEntendido();
   setTimeout(pintar); // tras vaciarse los campos
-});
-
-$("#btn-nuevo").onclick = () => {
-  formEvento.reset();
-  formEvento.elements.municipio.value = "Las Palmas de Gran Canaria";
-  formEvento.elements.fecha.value = enDias(0);
-  formEvento.elements.fechaFin.min = enDias(0);
-  dialogo.showModal();
-};
-formEvento.elements.fecha.addEventListener("input", (ev) => { formEvento.elements.fechaFin.min = ev.target.value; });
-$("#btn-cancelar").onclick = () => dialogo.close();
-formEvento.addEventListener("submit", (ev) => {
-  ev.preventDefault();
-  const datos = Object.fromEntries(new FormData(formEvento));
-  datos.id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  if (guardarPropios([...propios, datos])) { dialogo.close(); pintar(); }
 });
 
 pintar();

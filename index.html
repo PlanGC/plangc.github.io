@@ -22,7 +22,6 @@
         <p>Qué hacer en Gran Canaria</p>
       </div>
     </div>
-    <button id="btn-nuevo" class="primario" type="button">Añadir a mi agenda</button>
   </header>
 
   <main>
@@ -67,32 +66,6 @@
     <section id="vista-mapa" hidden><div id="lienzo-mapa"></div></section>
     <section id="vista-calendario" hidden></section>
   </main>
-
-  <dialog id="dialogo">
-    <form id="form-evento">
-      <h2>Añadir a mi agenda</h2>
-      <p class="nota">Para tus propios planes. Solo los verás tú, en este dispositivo y navegador.</p>
-      <label>Título <input name="titulo" required maxlength="120"></label>
-      <div class="dos">
-        <label>Tipo <select name="tipo" required></select></label>
-        <label>Municipio <select name="municipio" required></select></label>
-      </div>
-      <label>Lugar <input name="lugar" maxlength="120"></label>
-      <div class="dos">
-        <label>Fecha <input type="date" name="fecha" required></label>
-        <label>Hora <input type="time" name="hora"></label>
-      </div>
-      <div class="dos">
-        <label>Último día (si dura varios) <input type="date" name="fechaFin"></label>
-        <label>Precio <input name="precio" maxlength="40" placeholder="Gratis, 10 €…"></label>
-      </div>
-      <label>Enlace (web o post de Instagram) <input type="url" name="enlace" placeholder="https://"></label>
-      <div class="acciones">
-        <button type="button" id="btn-cancelar">Cancelar</button>
-        <button type="submit" class="primario">Guardar</button>
-      </div>
-    </form>
-  </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="datos.js"></script>
