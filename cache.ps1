@@ -54,7 +54,7 @@ function Test-Vigente($entrada, $clave) {
 }
 
 # Devuelve lo que $extraer saca de la pagina; la descarga solo si no esta guardado o ha caducado.
-function Get-Ficha($url, [scriptblock]$extraer, $agente = 'Mozilla/5.0 (compatible; PlanGC)', $clave = $url) {
+function Get-Ficha($url, [scriptblock]$extraer, $agente = 'Mozilla/5.0 (compatible; PlanGC)', $clave = $url, $codificacion = [Text.Encoding]::UTF8) {
   $hoyT = (Get-Date).ToString('yyyy-MM-dd')
   $entrada = $script:Cache[$clave]
   if ($entrada) {
@@ -62,7 +62,7 @@ function Get-Ficha($url, [scriptblock]$extraer, $agente = 'Mozilla/5.0 (compatib
     if (Test-Vigente $entrada $clave) { return $entrada.datos }
   }
   $incompletaAntes = $script:Incompleta
-  try { $html = Get-Texto $url $agente }
+  try { $html = Get-Texto $url $agente $codificacion }
   catch {
     # Si no se puede releer, vale lo que se leyo la ultima vez.
     if ($entrada) { $script:Incompleta = $incompletaAntes; return $entrada.datos }

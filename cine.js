@@ -38,14 +38,43 @@ const Cine = (() => {
     return a;
   }
 
-  // Cada hora lleva a la web del cine, para confirmar y comprar.
-  function horas(sesiones, cine) {
+  // La ficha de la película: sinopsis y, si se ha pulsado una hora, la compra de esa sesión.
+  let ventana;
+  function abrirFicha(p, cine, s) {
+    if (!ventana) {
+      ventana = el("dialog", "ficha-peli");
+      // Pulsar fuera la cierra.
+      ventana.addEventListener("click", (ev) => { if (ev.target === ventana) ventana.close(); });
+      document.body.append(ventana);
+    }
+    const cuerpo = el("div");
+    cuerpo.append(el("h3", "", p.titulo), el("p", "lugar", detalles(p)));
+    if (s) cuerpo.append(el("p", "sesion", [cine.nombre, fechaLarga(s.f), s.h, s.v].filter(Boolean).join(" · ")));
+    cuerpo.append(el("p", "sinopsis", p.sinopsis || "Sin sinopsis publicada."));
+    const botones = el("div", "acciones");
+    const cerrar = el("button", "", "Cerrar");
+    cerrar.type = "button";
+    cerrar.onclick = () => ventana.close();
+    botones.append(cerrar);
+    if (s) {
+      // Sin enlace de la sesión, la web del cine.
+      botones.append(enlace("Comprar entradas", /^https:\/\//i.test(s.u || "") ? s.u : cine.web, "comprar"));
+      cuerpo.append(botones, el("p", "nota", "Se abre la web de venta de entradas, donde se confirma el horario y el precio."));
+    } else cuerpo.append(botones);
+    ventana.replaceChildren(cuerpo);
+    ventana.showModal();
+    ventana.scrollTop = 0;
+  }
+
+  function horas(sesiones, cine, p) {
     const caja = el("div", "horas");
     for (const s of [...sesiones].sort((a, b) => a.h.localeCompare(b.h))) {
-      const a = enlace(s.h, cine.web, "hora");
-      if (s.v) a.append(el("small", "", s.v));
-      a.setAttribute("aria-label", `${s.h} ${s.v} en ${cine.nombre}: abrir la web del cine`);
-      caja.append(a);
+      const b = el("button", "hora", s.h);
+      b.type = "button";
+      if (s.v) b.append(el("small", "", s.v));
+      b.setAttribute("aria-label", `${s.h} ${s.v} en ${cine.nombre}: sinopsis y entradas`);
+      b.onclick = () => abrirFicha(p, cine, s);
+      caja.append(b);
     }
     return caja;
   }
@@ -55,9 +84,15 @@ const Cine = (() => {
   function tarjetaPelicula(p) {
     const t = el("article", "tarjeta peli");
     t.append(el("h3", "", p.titulo), el("p", "lugar", detalles(p)));
+    if (p.sinopsis) {
+      const b = el("button", "ver-sinopsis", "Sinopsis");
+      b.type = "button";
+      b.onclick = () => abrirFicha(p);
+      t.append(b);
+    }
     for (const c of datos.cines) {
       const suyas = p.sesiones.filter((s) => s.c === c.id);
-      if (suyas.length) t.append(el("h4", "", c.nombre), horas(suyas, c));
+      if (suyas.length) t.append(el("h4", "", c.nombre), horas(suyas, c, p));
     }
     return t;
   }
@@ -67,7 +102,7 @@ const Cine = (() => {
     t.append(el("h3", "", c.nombre), el("p", "lugar", `${c.direccion}, ${c.municipio}`), enlace("Web del cine y entradas", c.web, "web-cine"));
     for (const p of peliculas) {
       const suyas = p.sesiones.filter((s) => s.c === c.id);
-      if (suyas.length) t.append(el("h4", "", p.titulo), horas(suyas, c));
+      if (suyas.length) t.append(el("h4", "", p.titulo), horas(suyas, c, p));
     }
     return t;
   }
@@ -138,7 +173,7 @@ const Cine = (() => {
     else rejilla.append(...peliculas.map(tarjetaPelicula));
 
     cont.append(mandos, el("p", "aviso",
-      `Horarios leídos el ${fechaCorta(datos.leido)}. Pueden cambiar: pulsa una hora para confirmarla en la web del cine. Los cines publican los próximos días poco a poco.`), rejilla);
+      `Horarios leídos el ${fechaCorta(datos.leido)}. Pueden cambiar: pulsa una hora para ver la sinopsis y comprar entradas. Los cines publican los próximos días poco a poco.`), rejilla);
     const n = peliculas.length;
     return `${n} ${n === 1 ? "película" : "películas"} en ${salas.length} ${salas.length === 1 ? "cine" : "cines"} · ${fechaLarga(estado.dia)}`;
   }

@@ -9,8 +9,29 @@ function Get-ClavePelicula($titulo) {
   (($t -replace '\([^)]*\)', ' ' -replace '\b(vose|vo|3d|atmos)\b', ' ' -replace '[^a-z0-9]+', ' ')).Trim()
 }
 
-function New-Sesion($titulo, $fecha, $hora, $version, $genero, $duracion) {
-  [pscustomobject]@{ titulo = $titulo; fecha = $fecha; hora = $hora; version = $version; genero = $genero; duracion = $duracion }
+# compra: pagina de venta de esa sesion. ficha: pagina de la pelicula, de donde sale la sinopsis.
+function New-Sesion($titulo, $fecha, $hora, $version, $genero, $duracion, $compra, $ficha, $sinopsis) {
+  [pscustomobject]@{ titulo = $titulo; fecha = $fecha; hora = $hora; version = $version; genero = $genero; duracion = $duracion; compra = $compra; ficha = $ficha; sinopsis = $sinopsis }
+}
+
+# Publicine guarda el enlace de venta del cine codificado al final de "data-href".
+function ConvertFrom-EnlaceVenta($codigo) {
+  if (-not $codigo) { return '' }
+  try {
+    $u = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($codigo + ('=' * ((4 - $codigo.Length % 4) % 4))))
+    if ($u -match '^https://[^\s"<>]+$') { $u } else { '' }
+  } catch { '' }
+}
+
+function Get-Sinopsis($url) {
+  try {
+    $f = Get-Ficha $url {
+      param($html)
+      $texto = [Net.WebUtility]::HtmlDecode(($html -replace '(?s)<(script|style)[^>]*>.*?</\1>', ' ' -replace '<[^>]+>', '|' -replace '(\|\s*)+', '|'))
+      [pscustomobject]@{ sinopsis = [regex]::Match($texto, 'SINOPSIS\|([^|]{20,})\|').Groups[1].Value.Trim() }
+    } -codificacion ([Text.Encoding]::GetEncoding(1252))
+    $f.sinopsis
+  } catch { '' }
 }
 
 # Solo se muestra lo que cambia la forma de ver la pelicula.
@@ -32,13 +53,15 @@ function Get-SesionesPublicine($cine) {
     $texto = [Net.WebUtility]::HtmlDecode(($bloque -replace '<[^>]+>', '|' -replace '(\|\s*)+', '|'))
     $genero = [regex]::Match($texto, "G.NERO\|([^|]+)\|").Groups[1].Value.Trim()
     $duracion = [regex]::Match($texto, '\|(\d+) min').Groups[1].Value
+    $pagina = [regex]::Match($bloque, "href='(/pelicula/\d+/[a-z0-9-]+)'").Groups[1].Value
+    if ($pagina) { $pagina = "https://www.publicine.net$pagina" }
     foreach ($dia in ($bloque -split "class='box_dia'" | Select-Object -Skip 1)) {
       $f = [regex]::Match($dia, '(\d\d)/(\d\d)')
       if (-not $f.Success) { continue }
       $fecha = Get-Date -Year $ayer.Year -Month ([int]$f.Groups[2].Value) -Day ([int]$f.Groups[1].Value)
       if ($fecha.Date -lt $ayer) { $fecha = $fecha.AddYears(1) }
-      foreach ($h in [regex]::Matches($dia, "(?s)class='horari_pelicula'>\s*(\d\d)\.(\d\d)\s*(?:<div class='versio_pelicula'>([^<]*)</div>)?")) {
-        New-Sesion $titulo $fecha.ToString('yyyy-MM-dd') "$($h.Groups[1].Value):$($h.Groups[2].Value)" (Get-Version $h.Groups[3].Value) $genero $duracion
+      foreach ($h in [regex]::Matches($dia, "(?s)(?:data-href='/venda/\d+/\d+/([A-Za-z0-9+/=]+)'[^>]*>\s*<div )?class='horari_pelicula'>\s*(\d\d)\.(\d\d)\s*(?:<div class='versio_pelicula'>([^<]*)</div>)?")) {
+        New-Sesion $titulo $fecha.ToString('yyyy-MM-dd') "$($h.Groups[2].Value):$($h.Groups[3].Value)" (Get-Version $h.Groups[4].Value) $genero $duracion (ConvertFrom-EnlaceVenta $h.Groups[1].Value) $pagina ''
       }
     }
   }
@@ -49,9 +72,17 @@ function Get-SesionesArtesiete($cine) {
   $json = [regex]::Match($html, "(?s):fullsessionsinfo='(.*?)'").Groups[1].Value
   if (-not $json) { throw 'la web no trae las sesiones' }
   $lista = [Net.WebUtility]::HtmlDecode($json) | ConvertFrom-Json | ForEach-Object { $_ }
+  # La direccion de cada sesion se forma igual que en su web.
+  $sala = [Net.WebUtility]::HtmlDecode([regex]::Match($html, "(?s):theaters='(.*?)'").Groups[1].Value) | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.ID_Centro -eq 1 } | Select-Object -First 1
+  $base = if ($sala.redireccionar -eq 1 -and $sala.urlredir -match '^https://') { ([string]$sala.urlredir).TrimEnd('/') } else { '' }
   foreach ($s in $lista) {
     if ([string]$s.HoraCine -notmatch '^(\d{4}-\d\d-\d\d) (\d\d:\d\d)') { continue }
-    New-Sesion (($s.NombreEspectaculo -replace '\s+', ' ').Trim()) $Matches[1] $Matches[2] (Get-Version "$($s.NombreEspectaculo) $($s.NombreFormato)") ([string]$s.NombreGenero) ([string]$s.Duracion)
+    $dia = $Matches[1]; $hora = $Matches[2]
+    $compra = ''
+    if ($base -and $s.ID_Pase) {
+      $compra = "$base/Session/$($sala.ID_Centro)/$([uri]::EscapeDataString($sala.Nombre))/$($s.ID_Espectaculo)/$([uri]::EscapeDataString(($s.NombreEspectaculo -replace '[?\u00BF]', '')))/$($s.ID_Pase)"
+    }
+    New-Sesion (($s.NombreEspectaculo -replace '\s+', ' ').Trim()) $dia $hora (Get-Version "$($s.NombreEspectaculo) $($s.NombreFormato)") ([string]$s.NombreGenero) ([string]$s.Duracion) $compra '' (([string]$s.Sinopsis -replace '\s+', ' ').Trim())
   }
 }
 
@@ -74,6 +105,7 @@ function Update-Cartelera {
   $hasta = (Get-Date).AddDays($DiasCartelera - 1).ToString('yyyy-MM-dd')
 
   $todas = @(); $buenos = @{}
+  $script:LimiteFuente = $script:LimiteTotal
   foreach ($cine in $cines) {
     $script:Incompleta = $false; $script:FallosWeb = @{}
     $sesiones = @()
@@ -87,7 +119,7 @@ function Update-Cartelera {
       # Se conservan las sesiones anteriores de ese cine que aun no han pasado.
       $sesiones = @(foreach ($p in @($anterior.peliculas)) {
         foreach ($s in @($p.sesiones)) {
-          if ($s.c -eq $cine.id -and $s.f -ge $desde) { New-Sesion $p.titulo $s.f $s.h $s.v $p.genero $p.duracion }
+          if ($s.c -eq $cine.id -and $s.f -ge $desde) { New-Sesion $p.titulo $s.f $s.h $s.v $p.genero $p.duracion $s.u '' $p.sinopsis }
         }
       })
       Write-Output "Cine $($cine.nombre): NO SE PUDO LEER, se conservan $($sesiones.Count) sesiones - $($_.Exception.Message)"
@@ -109,9 +141,12 @@ function Update-Cartelera {
     $vistas = @{}
     $lista = foreach ($s in ($g.Group | Sort-Object fecha, hora, cine)) {
       $k = "$($s.cine)|$($s.fecha)|$($s.hora)|$($s.version)"
-      if (-not $vistas[$k]) { $vistas[$k] = $true; [pscustomobject]@{ c = $s.cine; f = $s.fecha; h = $s.hora; v = $s.version } }
+      if (-not $vistas[$k]) { $vistas[$k] = $true; [pscustomobject]@{ c = $s.cine; f = $s.fecha; h = $s.hora; v = $s.version; u = $s.compra } }
     }
-    [pscustomobject]@{ titulo = $titulo; genero = $ficha.genero; duracion = $ficha.duracion; sesiones = @($lista) }
+    $url = @($g.Group | Where-Object { $_.ficha })[0].ficha
+    $sinopsis = if ($url) { Get-Sinopsis $url } else { '' }
+    if (-not $sinopsis) { $sinopsis = @($g.Group | Where-Object { $_.sinopsis })[0].sinopsis }
+    [pscustomobject]@{ titulo = $titulo; genero = $ficha.genero; duracion = $ficha.duracion; sinopsis = [string]$sinopsis; sesiones = @($lista) }
   }
   $datos = [pscustomobject]@{
     leido = $desde
