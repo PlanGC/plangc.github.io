@@ -40,7 +40,6 @@ const MUNICIPIOS = {
   // Eventos de toda la isla: se situan en el centro.
   "Varios municipios": [27.960, -15.590],
   // Partidos que se juegan fuera: no se pintan en el mapa.
-  "Fuera de la isla": null,
 };
 
 // Los eventos están en eventos.js, que genera actualizar.ps1.

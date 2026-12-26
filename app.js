@@ -86,7 +86,9 @@ function marcar(nombre, valores) {
 }
 function resumirFiltros() {
   for (const m of filtros.querySelectorAll(".multi")) {
-    const elegidos = [...m.querySelectorAll("input:checked")];
+    const elegidos = [...m.querySelectorAll(`input[name="${m.dataset.nombre}"]:checked`)];
+    // «Todos» queda marcado siempre que no haya nada elegido.
+    m.querySelector("input[data-todos]").checked = !elegidos.length;
     m.querySelector("summary").textContent = !elegidos.length ? m.dataset.todos
       : elegidos.length === 1 ? elegidos[0].parentNode.textContent : `${elegidos.length} elegidos`;
   }
@@ -371,6 +373,14 @@ for (const m of filtros.querySelectorAll(".multi")) {
     fila.append(casilla, nombre);
     caja.append(fila);
   }
+  // Primera opción: todos (la marcada por defecto). Al pulsarla se desmarca lo demás.
+  const filaTodos = el("label");
+  const todas = el("input");
+  todas.type = "checkbox"; todas.checked = todas.defaultChecked = true;
+  todas.dataset.todos = m.dataset.nombre;
+  todas.addEventListener("input", () => marcar(m.dataset.nombre, []));
+  filaTodos.append(todas, m.dataset.todos);
+  caja.prepend(filaTodos);
   desplegable.append(el("summary"), caja);
   m.append(desplegable);
 }
@@ -474,8 +484,9 @@ if (Voz) {
 filtros.addEventListener("input", (ev) => {
   // Si se cambia un filtro a mano, manda el filtro.
   if (pedido) {
-    if (ev.target.name === "tipo") { pedido.tipos = []; pedido.temas = []; }
-    if (ev.target.name === "municipio") pedido.municipios = [];
+    const campo = ev.target.name || ev.target.dataset.todos;
+    if (campo === "tipo") { pedido.tipos = []; pedido.temas = []; }
+    if (campo === "municipio") pedido.municipios = [];
     if (["cuando", "desde", "hasta"].includes(ev.target.name)) pedido.fecha = null;
     pintarEntendido();
     decir("");
