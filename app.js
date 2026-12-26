@@ -80,17 +80,23 @@ function rangoFechas() {
 }
 
 // ---------- Filtros de varias opciones ----------
-const marcados = (nombre) => [...filtros.querySelectorAll(`input[name="${nombre}"]:checked`)].map((c) => c.value);
+const casillas = (nombre) => [...filtros.querySelectorAll(`input[name="${nombre}"]`)];
+// Con todo marcado (o nada) no hay que filtrar.
+function marcados(nombre) {
+  const todas = casillas(nombre), elegidas = todas.filter((c) => c.checked);
+  return elegidas.length === todas.length ? [] : elegidas.map((c) => c.value);
+}
+// Sin valores concretos, quedan todas marcadas.
 function marcar(nombre, valores) {
-  filtros.querySelectorAll(`input[name="${nombre}"]`).forEach((c) => { c.checked = valores.includes(c.value); });
+  casillas(nombre).forEach((c) => { c.checked = !valores.length || valores.includes(c.value); });
 }
 function resumirFiltros() {
   for (const m of filtros.querySelectorAll(".multi")) {
-    const elegidos = [...m.querySelectorAll(`input[name="${m.dataset.nombre}"]:checked`)];
-    // «Todos» queda marcado siempre que no haya nada elegido.
-    m.querySelector("input[data-todos]").checked = !elegidos.length;
-    m.querySelector("summary").textContent = !elegidos.length ? m.dataset.todos
-      : elegidos.length === 1 ? elegidos[0].parentNode.textContent : `${elegidos.length} elegidos`;
+    const todas = casillas(m.dataset.nombre), elegidas = todas.filter((c) => c.checked);
+    m.querySelector("input[data-todos]").checked = elegidas.length === todas.length;
+    m.querySelector("summary").textContent = elegidas.length === todas.length ? m.dataset.todos
+      : !elegidas.length ? "Elige…"
+      : elegidas.length === 1 ? elegidas[0].parentNode.textContent : `${elegidas.length} elegidos`;
   }
 }
 
@@ -98,10 +104,8 @@ function resumirFiltros() {
 let pedido = null;
 
 function filtrar(conFecha) {
-  const texto = sinTildes(filtros.texto.value.trim());
   const [desde, hasta] = conFecha ? rangoFechas() : ["0000", "9999"];
   return todos().filter((e) =>
-    (!texto || sinTildes(`${e.titulo} ${e.lugar || ""} ${e.municipio}`).includes(texto)) &&
     (!marcados("tipo").length || marcados("tipo").includes(e.tipo)) &&
     (!marcados("municipio").length || marcados("municipio").includes(e.municipio)) &&
     (!pedido || Asistente.pasa(e, pedido)) &&
@@ -364,15 +368,20 @@ for (const m of filtros.querySelectorAll(".multi")) {
     const fila = el("label");
     const casilla = el("input");
     casilla.type = "checkbox"; casilla.name = m.dataset.nombre; casilla.value = valor;
+    casilla.checked = casilla.defaultChecked = true;
     fila.append(casilla, nombre);
     caja.append(fila);
   }
-  // Primera opción: todos (la marcada por defecto). Al pulsarla se desmarca lo demás.
+  // Primera opción: todos (por defecto). Marca o desmarca la lista entera.
   const filaTodos = el("label");
   const todas = el("input");
   todas.type = "checkbox"; todas.checked = todas.defaultChecked = true;
   todas.dataset.todos = m.dataset.nombre;
-  todas.addEventListener("input", () => marcar(m.dataset.nombre, []));
+  todas.addEventListener("input", () => casillas(m.dataset.nombre).forEach((c) => { c.checked = todas.checked; }));
+  // Si se cierra sin nada elegido, vuelve a «Todos».
+  desplegable.addEventListener("toggle", () => {
+    if (!desplegable.open && !casillas(m.dataset.nombre).some((c) => c.checked)) { marcar(m.dataset.nombre, []); resumirFiltros(); }
+  });
   filaTodos.append(todas, m.dataset.todos);
   caja.prepend(filaTodos);
   desplegable.append(el("summary"), caja);
@@ -405,7 +414,7 @@ function pintarEntendido() {
     const b = el("button", "entendida", `${texto} ✕`);
     b.type = "button";
     b.setAttribute("aria-label", `Quitar: ${texto}`);
-    b.onclick = () => { quitar(); pintarEntendido(); pintar(); };
+    b.onclick = () => { quitar(); pintarEntendido(); pintar(); contarPlanes(); };
     cont.append(b);
   };
   const deLista = (lista, nombre, despues) => [...lista].forEach((v) =>
@@ -423,14 +432,25 @@ function pintarEntendido() {
   if (pedido.precio) ficha(pedido.precio === "gratis" ? "Gratis" : "Barato", () => { pedido.precio = null; });
 }
 
+const quedaAlgo = (r) => Boolean(r.fecha || r.momento || r.precio ||
+  [r.tipos, r.sinTipos, r.temas, r.sinTemas, r.municipios, r.ambientes, r.nombres].some((x) => x.length));
+
+// El mensaje describe lo que queda; sin condiciones, desaparece.
+function contarPlanes() {
+  if (!pedido || !quedaAlgo(pedido)) { pedido = null; pregunta.value = ""; return decir(""); }
+  const n = agruparEstrenos(filtrar(true)).length;
+  const aviso = pedido.precio ? " Muchas webs no publican el precio, así que puede haber más." : "";
+  decir((n ? `He encontrado ${n} ${n === 1 ? "plan" : "planes"}. Pulsa en una ficha para quitar esa condición.`
+    : "No hay nada que cumpla todo. Pulsa en una ficha para quitar esa condición.") + aviso);
+}
+
 function buscar(frase) {
   filtros.reset();
   pedido = null;
   decir("");
   if (frase.trim()) {
     const r = Asistente.entender(frase, todos());
-    const algo = r.fecha || r.momento || r.precio || [r.tipos, r.sinTipos, r.temas, r.sinTemas, r.municipios, r.ambientes, r.nombres].some((x) => x.length);
-    if (!algo) {
+    if (!quedaAlgo(r)) {
       decir("No te he entendido. Prueba a decir cuándo, dónde o qué te apetece: «conciertos este finde en Las Palmas».");
     } else {
       pedido = r;
@@ -446,12 +466,7 @@ function buscar(frase) {
   }
   pintarEntendido();
   pintar();
-  if (pedido) {
-    const n = agruparEstrenos(filtrar(true)).length;
-    const aviso = pedido.precio ? " Muchas webs no publican el precio, así que puede haber más." : "";
-    decir((n ? `He encontrado ${n} ${n === 1 ? "plan" : "planes"}. Pulsa en una ficha para quitar esa condición.`
-      : "No hay nada que cumpla todo. Pulsa en una ficha para quitar esa condición.") + aviso);
-  }
+  if (pedido) contarPlanes();
 }
 
 formAsistente.addEventListener("submit", (ev) => { ev.preventDefault(); pregunta.blur(); buscar(pregunta.value); });

@@ -183,3 +183,6 @@ a.ficha:hover { box-shadow: var(--sombra); }
 #vista-lista .jornada .dia { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 14px; padding: 12px 16px; background: var(--tinta); color: #fff; border-radius: 12px; border-bottom: 4px solid #c98a4b; box-shadow: 0 6px 14px #0003; }
 .dia small { flex: none; font-size: .8rem; font-weight: 400; opacity: .85; }
 @media (max-width: 380px) { .cabecera .primario { white-space: normal; max-width: 108px; line-height: 1.2; padding: 6px 10px; font-size: .8rem; } }
+
+/* Cuadro de filtros: tipo y municipio a medias; debajo, cuando y limpiar. */
+@media (max-width: 600px) { .multi { flex-basis: calc(50% - 5px); } .filtros button[type="reset"] { margin-left: auto; } }
