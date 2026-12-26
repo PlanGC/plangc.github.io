@@ -79,13 +79,30 @@ function rangoFechas() {
   }
 }
 
+// ---------- Filtros de varias opciones ----------
+const marcados = (nombre) => [...filtros.querySelectorAll(`input[name="${nombre}"]:checked`)].map((c) => c.value);
+function marcar(nombre, valores) {
+  filtros.querySelectorAll(`input[name="${nombre}"]`).forEach((c) => { c.checked = valores.includes(c.value); });
+}
+function resumirFiltros() {
+  for (const m of filtros.querySelectorAll(".multi")) {
+    const elegidos = [...m.querySelectorAll("input:checked")];
+    m.querySelector("summary").textContent = !elegidos.length ? m.dataset.todos
+      : elegidos.length === 1 ? elegidos[0].parentNode.textContent : `${elegidos.length} elegidos`;
+  }
+}
+
+// Lo entendido por el asistente que no cabe en los filtros normales.
+let pedido = null;
+
 function filtrar(conFecha) {
   const texto = sinTildes(filtros.texto.value.trim());
   const [desde, hasta] = conFecha ? rangoFechas() : ["0000", "9999"];
   return todos().filter((e) =>
     (!texto || sinTildes(`${e.titulo} ${e.lugar || ""} ${e.municipio}`).includes(texto)) &&
-    (!filtros.tipo.value || e.tipo === filtros.tipo.value) &&
-    (!filtros.municipio.value || e.municipio === filtros.municipio.value) &&
+    (!marcados("tipo").length || marcados("tipo").includes(e.tipo)) &&
+    (!marcados("municipio").length || marcados("municipio").includes(e.municipio)) &&
+    (!pedido || Asistente.pasa(e, pedido)) &&
     activoEntre(e, desde, hasta));
 }
 
@@ -170,7 +187,7 @@ const vacio = (texto) => el("p", "vacio", texto);
 function pintarLista(eventos) {
   const cont = $("#vista-lista");
   cont.replaceChildren();
-  if (!eventos.length) return cont.append(vacio("No hay eventos con estos filtros."));
+  if (!eventos.length) return cont.append(vacio("No hay actividades con estos filtros. Prueba a quitar alguno."));
   const hoy = enDias(0);
   const grupos = new Map();
   for (const e of eventos) {
@@ -187,7 +204,11 @@ function pintarLista(eventos) {
     const titulo = (clave === hoy ? "Hoy · " : "") + fechaLarga(clave);
     const rejilla = el("div", "rejilla");
     rejilla.append(...lista.map(tarjeta));
-    cont.append(el("h2", "dia", titulo), rejilla);
+    const jornada = el("section", "jornada");
+    const cabecera = el("h2", "dia", titulo);
+    cabecera.append(el("small", "", `${lista.length} ${lista.length === 1 ? "plan" : "planes"}`));
+    jornada.append(cabecera, rejilla);
+    cont.append(jornada);
   }
 }
 
@@ -244,7 +265,7 @@ function plegableEnCurso(titulo, eventos) {
   bloque.open = enCursoAbierto;
   bloque.addEventListener("toggle", () => { enCursoAbierto = bloque.open; });
   const cabecera = el("summary", "", `${titulo} (${eventos.length})`);
-  cabecera.append(el("small", "", "Exposiciones, belenes, ferias y otras que duran varios días"));
+  cabecera.append(el("small", "", "Exposiciones, talleres, ferias y otras que duran varios días"));
   bloque.append(cabecera);
   const fichas = el("div", "fichas");
   for (const e of [...eventos].sort((a, b) => a.fechaFin.localeCompare(b.fechaFin))) {
@@ -321,6 +342,7 @@ function pintar() {
   $(".solo-fecha").hidden = enCalendario;
   document.querySelectorAll(".solo-rango").forEach((n) => { n.hidden = enCalendario || filtros.cuando.value !== "rango"; });
 
+  resumirFiltros();
   let eventos = agruparEstrenos(filtrar(!enCalendario));
   ({ lista: pintarLista, mapa: pintarMapa, calendario: pintarCalendario })[vista](eventos);
   if (enCalendario) {
@@ -334,17 +356,140 @@ function pintar() {
 const opciones = (select, pares) => select.append(...pares.map(([valor, nombre]) => new Option(nombre, valor)));
 const dialogo = $("#dialogo");
 const formEvento = $("#form-evento");
-for (const f of [filtros, formEvento]) {
-  opciones(f.elements.tipo, Object.entries(TIPOS).map(([k, t]) => [k, t.nombre]));
-  opciones(f.elements.municipio, Object.keys(MUNICIPIOS).map((m) => [m, m]));
+const listaTipos = Object.entries(TIPOS).map(([k, t]) => [k, t.nombre]);
+const listaMunicipios = Object.keys(MUNICIPIOS).map((m) => [m, m]);
+opciones(formEvento.elements.tipo, listaTipos);
+opciones(formEvento.elements.municipio, listaMunicipios);
+
+for (const m of filtros.querySelectorAll(".multi")) {
+  const desplegable = el("details");
+  const caja = el("div", "opciones");
+  for (const [valor, nombre] of m.dataset.nombre === "tipo" ? listaTipos : listaMunicipios) {
+    const fila = el("label");
+    const casilla = el("input");
+    casilla.type = "checkbox"; casilla.name = m.dataset.nombre; casilla.value = valor;
+    fila.append(casilla, nombre);
+    caja.append(fila);
+  }
+  desplegable.append(el("summary"), caja);
+  m.append(desplegable);
 }
+// Al pulsar fuera (o Escape) se cierran los desplegables.
+const cerrarDesplegables = (salvo) => filtros.querySelectorAll(".multi details[open]").forEach((d) => { if (d !== salvo) d.open = false; });
+document.addEventListener("click", (ev) => cerrarDesplegables(ev.target.closest(".multi details")));
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") cerrarDesplegables(); });
 
 document.querySelectorAll("[data-vista]").forEach((b) => {
   b.onclick = () => { vista = b.dataset.vista; history.replaceState(null, "", `#${vista}`); pintar(); };
 });
-filtros.addEventListener("input", pintar);
+// ---------- Asistente «¿Qué te apetece?» ----------
+const formAsistente = $("#asistente");
+const pregunta = $("#pregunta");
+const respuesta = $("#respuesta");
+
+function decir(texto) {
+  respuesta.textContent = texto;
+  respuesta.hidden = !texto;
+}
+
+// Cada ficha es algo que se ha entendido; al pulsarla se quita.
+function pintarEntendido() {
+  const cont = $("#fichas-entendido");
+  cont.replaceChildren();
+  if (!pedido) return;
+  const ficha = (texto, quitar) => {
+    const b = el("button", "entendida", `${texto} ✕`);
+    b.type = "button";
+    b.setAttribute("aria-label", `Quitar: ${texto}`);
+    b.onclick = () => { quitar(); pintarEntendido(); pintar(); };
+    cont.append(b);
+  };
+  const deLista = (lista, nombre, despues) => [...lista].forEach((v) =>
+    ficha(nombre(v), () => { lista.splice(lista.indexOf(v), 1); if (despues) despues(); }));
+  if (pedido.fecha) ficha(pedido.fecha.nombre, () => { pedido.fecha = null; filtros.cuando.value = "proximos"; });
+  if (pedido.municipios.length > 2) ficha(`${pedido.municipios.length} municipios`, () => { pedido.municipios = []; marcar("municipio", []); });
+  else deLista(pedido.municipios, (m) => m, () => marcar("municipio", pedido.municipios));
+  deLista(pedido.tipos, (t) => TIPOS[t].nombre, () => marcar("tipo", pedido.temas.length ? [] : pedido.tipos));
+  deLista(pedido.temas, (t) => t, () => marcar("tipo", pedido.temas.length ? [] : pedido.tipos));
+  deLista(pedido.ambientes, (a) => a);
+  deLista(pedido.nombres, (n) => `«${n}»`);
+  deLista(pedido.sinTipos, (t) => `Sin ${TIPOS[t].nombre.toLowerCase()}`);
+  deLista(pedido.sinTemas, (t) => `Sin ${t.toLowerCase()}`);
+  if (pedido.momento) ficha(`Por la ${pedido.momento}`, () => { pedido.momento = null; });
+  if (pedido.precio) ficha(pedido.precio === "gratis" ? "Gratis" : "Barato", () => { pedido.precio = null; });
+}
+
+function buscar(frase) {
+  filtros.reset();
+  pedido = null;
+  decir("");
+  if (frase.trim()) {
+    const r = Asistente.entender(frase, todos());
+    const algo = r.fecha || r.momento || r.precio || [r.tipos, r.sinTipos, r.temas, r.sinTemas, r.municipios, r.ambientes, r.nombres].some((x) => x.length);
+    if (!algo) {
+      decir("No te he entendido. Prueba a decir cuándo, dónde o qué te apetece: «conciertos este finde en Las Palmas».");
+    } else {
+      pedido = r;
+      marcar("municipio", r.municipios);
+      marcar("tipo", r.temas.length ? [] : r.tipos);
+      if (r.fecha) {
+        filtros.cuando.value = "rango";
+        filtros.desde.value = iso(r.fecha.desde);
+        filtros.hasta.value = iso(r.fecha.hasta);
+      }
+      if (vista === "calendario") { vista = "lista"; history.replaceState(null, "", "#lista"); }
+    }
+  }
+  pintarEntendido();
+  pintar();
+  if (pedido) {
+    const n = agruparEstrenos(filtrar(true)).length;
+    const aviso = pedido.precio ? " Muchas webs no publican el precio, así que puede haber más." : "";
+    decir((n ? `He encontrado ${n} ${n === 1 ? "plan" : "planes"}. Pulsa en una ficha para quitar esa condición.`
+      : "No hay nada que cumpla todo. Pulsa en una ficha para quitar esa condición.") + aviso);
+  }
+}
+
+formAsistente.addEventListener("submit", (ev) => { ev.preventDefault(); pregunta.blur(); buscar(pregunta.value); });
+
+// Dictado con el reconocimiento de voz del navegador, donde exista.
+const Voz = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Voz) {
+  const boton = $("#btn-voz");
+  const oido = new Voz();
+  let escuchando = false;
+  oido.lang = "es-ES";
+  oido.interimResults = true;
+  boton.hidden = false;
+  boton.onclick = () => { if (escuchando) return oido.stop(); decir("Te escucho…"); try { oido.start(); } catch { decir(""); } };
+  oido.onstart = () => { escuchando = true; boton.classList.add("escuchando"); };
+  oido.onresult = (ev) => {
+    pregunta.value = [...ev.results].map((x) => x[0].transcript).join(" ");
+    if (ev.results[ev.results.length - 1].isFinal) buscar(pregunta.value);
+  };
+  oido.onerror = (ev) => decir(ev.error === "not-allowed" ? "No tengo permiso para usar el micrófono." : "No te he oído bien. Inténtalo otra vez o escríbelo.");
+  oido.onend = () => { escuchando = false; boton.classList.remove("escuchando"); if (respuesta.textContent === "Te escucho…") decir(""); };
+}
+
+filtros.addEventListener("input", (ev) => {
+  // Si se cambia un filtro a mano, manda el filtro.
+  if (pedido) {
+    if (ev.target.name === "tipo") { pedido.tipos = []; pedido.temas = []; }
+    if (ev.target.name === "municipio") pedido.municipios = [];
+    if (["cuando", "desde", "hasta"].includes(ev.target.name)) pedido.fecha = null;
+    pintarEntendido();
+    decir("");
+  }
+  pintar();
+});
 filtros.addEventListener("submit", (ev) => ev.preventDefault());
-filtros.addEventListener("reset", () => setTimeout(pintar)); // tras vaciarse los campos
+$("#filtros button[type=reset]").addEventListener("click", () => {
+  pedido = null;
+  pregunta.value = "";
+  decir("");
+  pintarEntendido();
+  setTimeout(pintar); // tras vaciarse los campos
+});
 
 $("#btn-nuevo").onclick = () => {
   formEvento.reset();

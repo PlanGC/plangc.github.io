@@ -32,10 +32,21 @@
       <button type="button" data-vista="calendario">Calendario</button>
     </nav>
 
+    <form id="asistente" class="asistente">
+      <label for="pregunta">¿Qué te apetece?</label>
+      <div class="pregunta">
+        <input id="pregunta" type="search" enterkeyhint="search" autocomplete="off" placeholder="Pide tu plan…">
+        <button type="button" id="btn-voz" aria-label="Decirlo de viva voz" title="Decirlo de viva voz" hidden>🎤</button>
+        <button type="submit" class="primario">Buscar</button>
+      </div>
+      <p id="respuesta" class="respuesta" aria-live="polite" hidden></p>
+      <div id="fichas-entendido" class="entendido"></div>
+    </form>
+
     <form id="filtros" class="filtros">
       <label>Buscar <input type="search" name="texto" placeholder="Nombre o lugar"></label>
-      <label>Tipo <select name="tipo"><option value="">Todos</option></select></label>
-      <label>Municipio <select name="municipio"><option value="">Toda la isla</option></select></label>
+      <div class="multi" data-nombre="tipo" data-todos="Todos"><span class="rotulo">Tipo</span></div>
+      <div class="multi" data-nombre="municipio" data-todos="Toda la isla"><span class="rotulo">Municipio</span></div>
       <label class="solo-fecha">Cuándo
         <select name="cuando">
           <option value="proximos">Próximos</option>
@@ -86,6 +97,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="datos.js"></script>
   <script src="eventos.js"></script>
+  <script src="asistente.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
