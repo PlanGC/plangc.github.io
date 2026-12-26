@@ -212,10 +212,15 @@ a.ficha:hover { box-shadow: var(--sombra); }
 .globo-cine { min-width: 200px; }
 .globo-cine .primario { min-height: 38px; }
 
-/* Entre fechas: «Desde» y «Hasta» en su propia fila, iguales y alineados. */
-.rango { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 10px; }
+/* Entre fechas: «Desde» y «Hasta» van pegados debajo de «Cuando», con su mismo ancho. */
+.cuando { flex: 1 1 150px; min-width: 0; align-self: flex-start; }
+.filtros .cuando > label { flex: none; }
+.cuando:has(.rango:not([hidden])) { flex-basis: 320px; }
+.rango { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .rango input { -webkit-appearance: none; appearance: none; min-width: 0; height: 44px; }
-@media (max-width: 600px) { .rango { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.filtros { align-items: flex-start; }
+.filtros button[type="reset"] { margin-top: 23px; }
+@media (max-width: 600px) { .cuando { flex-basis: calc(50% - 5px); } .cuando:has(.rango:not([hidden])) { flex-basis: 100%; } .cuando:has(.rango:not([hidden])) + button[type="reset"] { margin-top: 0; } }
 /* Las cuatro vistas caben tambien en moviles estrechos. */
 .vistas button { min-width: 0; padding-inline: 4px; }
 @media (max-width: 380px) {

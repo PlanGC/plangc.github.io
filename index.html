@@ -46,20 +46,22 @@
     <form id="filtros" class="filtros">
       <div class="multi" data-nombre="tipo" data-todos="Todos"><span class="rotulo">Tipo</span></div>
       <div class="multi" data-nombre="municipio" data-todos="Todos"><span class="rotulo">Municipio</span></div>
-      <label class="solo-fecha">Cuándo
-        <select name="cuando">
-          <option value="proximos">Próximos</option>
-          <option value="hoy">Hoy</option>
-          <option value="finde">Este fin de semana</option>
-          <option value="semana">Próximos 7 días</option>
-          <option value="rango">Elegir fechas</option>
-        </select>
-      </label>
-      <button type="reset">Limpiar</button>
-      <div class="rango solo-rango">
-        <label>Desde <input type="date" name="desde"></label>
-        <label>Hasta <input type="date" name="hasta"></label>
+      <div class="cuando solo-fecha">
+        <label>Cuándo
+          <select name="cuando">
+            <option value="proximos">Próximos</option>
+            <option value="hoy">Hoy</option>
+            <option value="finde">Este fin de semana</option>
+            <option value="semana">Próximos 7 días</option>
+            <option value="rango">Elegir fechas</option>
+          </select>
+        </label>
+        <div class="rango solo-rango">
+          <label>Desde <input type="date" name="desde"></label>
+          <label>Hasta <input type="date" name="hasta"></label>
+        </div>
       </div>
+      <button type="reset">Limpiar</button>
     </form>
 
     <p id="contador" class="contador" aria-live="polite"></p>

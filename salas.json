@@ -130,5 +130,14 @@
         "nombre":  "Plaza de la Música",
         "municipio":  "Las Palmas de Gran Canaria",
         "tipo":  "musica"
-    }
+    },
+    { "patron": "guiniguada", "nombre": "Teatro Guiniguada", "municipio": "Las Palmas de Gran Canaria", "tipo": "teatro" },
+    { "patron": "insular de teatro", "nombre": "Sala Insular de Teatro", "municipio": "Las Palmas de Gran Canaria", "tipo": "teatro" },
+    { "patron": "el aparte", "nombre": "El Aparte Espacio Creativo", "municipio": "Las Palmas de Gran Canaria", "tipo": "teatro" },
+    { "patron": "(auditorio.*aguimes|aguimes.*auditorio)", "nombre": "Teatro Auditorio Agüimes", "municipio": "Agüimes", "tipo": "teatro" },
+    { "patron": "teatro (municipal )?de aguimes|teatro municipal.*aguimes", "nombre": "Teatro Municipal de Agüimes", "municipio": "Agüimes", "tipo": "teatro" },
+    { "patron": "consistorial.*galdar|teatro consistorial", "nombre": "Teatro Consistorial", "municipio": "Gáldar", "tipo": "teatro" },
+    { "patron": "auditorio.*(valleseco|juan rodriguez)", "nombre": "Auditorio de Valleseco", "municipio": "Valleseco", "tipo": "teatro" },
+    { "patron": "jacinto suarez|cronista oficial", "nombre": "Teatro Jacinto Suárez Martel", "municipio": "Valsequillo", "tipo": "teatro" },
+    { "patron": "carmelo perez|(centro cultural|c\\.c\\.).*tablero", "nombre": "Centro Cultural Carmelo Pérez Rodríguez (El Tablero)", "municipio": "San Bartolomé de Tirajana", "tipo": "teatro" }
 ]

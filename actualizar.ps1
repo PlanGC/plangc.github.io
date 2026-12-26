@@ -260,6 +260,7 @@ function ConvertTo-Evento($ev, $fuente, $enlace) {
   # Las agendas de cargos publicos no son actividades.
   if (-not $titulo -or $titulo -match '(?i)^agenda (del|de la) (alcalde|alcaldesa)|^agenda institucional') { return }
   $lugar = ConvertTo-Limpio (@($ev.location)[0].name)
+  if (-not $lugar) { $lugar = [string]$fuente.lugar }
   if ($ev.url) { $enlace = [string]$ev.url }
   $tipo = Get-Correccion $titulo
   if (-not $tipo) { $tipo = if ($ev.tipo) { $ev.tipo } else { Get-Tipo $titulo } }
@@ -312,6 +313,12 @@ foreach ($f in $activas) {
       $todos += @(Get-EventosConciertos $f)
     } elseif ($f.lector -eq 'cuyas') {
       $todos += @(Get-EventosCuyas $f)
+    } elseif ($f.lector -eq 'cicca') {
+      $todos += @(Get-EventosCicca $f)
+    } elseif ($f.lector -eq 'aulacine') {
+      $todos += @(Get-EventosAulaCine $f)
+    } elseif ($f.lector -eq 'aparte') {
+      $todos += @(Get-EventosAparte $f)
     } elseif ($f.lector -eq 'telde') {
       $todos += @(Get-EventosTelde $f)
     } elseif ($f.lector -eq 'jazzcafe') {

@@ -19,6 +19,11 @@
                                      "lng":  -15.547982,
                                      "origen":  "direccion"
                                  },
+    "Aula de Cine ULPGC (Edificio de Humanidades)|Las Palmas de Gran Canaria":  {
+                                                                                    "lat":  null,
+                                                                                    "lng":  null,
+                                                                                    "visto":  "2026-12-26"
+                                                                                },
     "Base Naval|Las Palmas de Gran Canaria":  {
                                                   "lat":  28.135145,
                                                   "lng":  -15.428737,
@@ -109,6 +114,11 @@
                                                  "lng":  null,
                                                  "visto":  "2026-12-23"
                                              },
+    "El Aparte Espacio Creativo|Las Palmas de Gran Canaria":  {
+                                                                  "lat":  null,
+                                                                  "lng":  null,
+                                                                  "visto":  "2026-12-26"
+                                                              },
     "El Refugio|Las Palmas de Gran Canaria":  {
                                                   "lat":  28.142132,
                                                   "lng":  -15.429888,
@@ -349,6 +359,11 @@
                                                           "lng":  -15.449878,
                                                           "origen":  "nombre"
                                                       },
+    "Plaza de San Gregorio|Telde":  {
+                                        "lat":  27.995985,
+                                        "lng":  -15.417867,
+                                        "origen":  "nombre"
+                                    },
     "Plaza de Santa Ana|Las Palmas de Gran Canaria":  {
                                                           "lat":  28.100634,
                                                           "lng":  -15.415439,
@@ -364,6 +379,11 @@
                               "lng":  -15.711777,
                               "origen":  "nombre"
                           },
+    "Sala Insular de Teatro|Las Palmas de Gran Canaria":  {
+                                                              "lat":  28.107312,
+                                                              "lng":  -15.420745,
+                                                              "origen":  "nombre"
+                                                          },
     "Talleres Palermo|Las Palmas de Gran Canaria":  {
                                                         "lat":  28.131659,
                                                         "lng":  -15.440212,
@@ -394,6 +414,16 @@
                                                   "lng":  -15.6347,
                                                   "origen":  "direccion"
                                               },
+    "Teatro Juan Ramón Jiménez|Telde":  {
+                                            "lat":  27.998557,
+                                            "lng":  -15.413671,
+                                            "origen":  "nombre"
+                                        },
+    "Teatro Municipal Juan Ramón Jiménez|Telde":  {
+                                                      "lat":  null,
+                                                      "lng":  null,
+                                                      "visto":  "2026-12-26"
+                                                  },
     "Teatro Pérez Galdós|Las Palmas de Gran Canaria":  {
                                                            "lat":  28.103958,
                                                            "lng":  -15.414094,

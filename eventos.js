@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2026-12-25. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-26. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
@@ -108,14 +108,16 @@ const EVENTOS = [
         "titulo":  "Belén Tradicional de San Gregorio 2026",
         "tipo":  "fiestas",
         "municipio":  "Telde",
-        "lugar":  "",
+        "lugar":  "Plaza de San Gregorio",
         "fecha":  "2026-12-04",
         "fechaFin":  "2027-01-11",
         "hora":  "",
         "precio":  "",
         "enlace":  "https://teldecultura.org/events/belen-tradicional-de-san-gregorio-2026/",
         "fuente":  "https://teldecultura.org",
-        "horario":  "17 de mayo de 2026 a las 12:00 horas"
+        "horario":  "17 de mayo de 2026 a las 12:00 horas",
+        "lat":  27.995985,
+        "lng":  -15.417867
     },
     {
         "titulo":  "Feria de atracciones",
@@ -283,104 +285,6 @@ const EVENTOS = [
         "horario":  "Podrás visitar la Ciudad de la Navidad: Del 25 de diciembre al 4 de enero. De 11:00 a 14:00 h y de 17:00 a 20:00 h."
     },
     {
-        "titulo":  "Estreno: Año cero: El nacimiento de Cristo",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000015051/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Detective Conan: El caso especial número 30",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000052410/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Jumanji: Mundo abierto",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-274111/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Oca",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000028061/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Puedes verlo todo",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000051707/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Sucederá esta noche",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000026193/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "XXXV Recital de Villancicos con Coros y Danzas de Ingenio",
-        "tipo":  "musica",
-        "municipio":  "Ingenio",
-        "lugar":  "Parroquia Ntra. Sra. de La Candelaria",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://ingenio.es/events/xxxv-recital-de-villancicos-con-coros-y-danzas-de-ingenio/",
-        "fuente":  "https://ingenio.es"
-    },
-    {
-        "titulo":  "DJ Santy Alonso | Aseres",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "19:00",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/dj-santy-alonso-aseres",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887
-    },
-    {
         "titulo":  "Campeonato de Canarias individual federado de tenis de mesa 2026",
         "tipo":  "deporte",
         "municipio":  "Arucas",
@@ -403,18 +307,6 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "https://entrees.es/evento/ext/gerson-galvan-en-concierto-vip-en-canarias-en-vivo-las-palmas-de-gran-canaria-en-palmas-las-entradas",
         "fuente":  "https://entrees.es"
-    },
-    {
-        "titulo":  "La Fábrica de sonidos - Tradicional concierto de Navidad",
-        "tipo":  "musica",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09Uaz0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos"
     },
     {
         "titulo":  "Lleides Freestyle Zombies Show",
@@ -473,7 +365,7 @@ const EVENTOS = [
         "titulo":  "Cantilandia. ¿Cómo están ustedes?",
         "tipo":  "teatro",
         "municipio":  "Telde",
-        "lugar":  "",
+        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
         "fecha":  "2026-12-26",
         "fechaFin":  "2026-12-26",
         "hora":  "12:00",
@@ -619,7 +511,7 @@ const EVENTOS = [
         "titulo":  "Blancanieves, más allá del espejo",
         "tipo":  "teatro",
         "municipio":  "Telde",
-        "lugar":  "",
+        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
         "fecha":  "2026-12-27",
         "fechaFin":  "2026-12-27",
         "hora":  "12:00",
@@ -645,7 +537,7 @@ const EVENTOS = [
         "titulo":  "Swingstar en Telde",
         "tipo":  "musica",
         "municipio":  "Telde",
-        "lugar":  "",
+        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
         "fecha":  "2026-12-27",
         "fechaFin":  "2026-12-27",
         "hora":  "19:00",
@@ -762,6 +654,48 @@ const EVENTOS = [
         "lng":  -15.442644
     },
     {
+        "titulo":  "Los viajes de Flip",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2026-12-29",
+        "fechaFin":  "2026-12-29",
+        "hora":  "16:00",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/los-viajes-de-flip/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Los viajes de Flip",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2026-12-29",
+        "fechaFin":  "2026-12-29",
+        "hora":  "17:00",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/los-viajes-de-flip/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Los viajes de Flip",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2026-12-29",
+        "fechaFin":  "2026-12-29",
+        "hora":  "18:00",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/los-viajes-de-flip/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Clásicos Navideños. Candlelight",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -788,6 +722,48 @@ const EVENTOS = [
         "fuente":  "https://conciertos.club/las-palmas",
         "lat":  28.103174,
         "lng":  -15.416606
+    },
+    {
+        "titulo":  "Los viajes de Flip",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2026-12-30",
+        "fechaFin":  "2026-12-30",
+        "hora":  "16:00",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/los-viajes-de-flip/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Los viajes de Flip",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2026-12-30",
+        "fechaFin":  "2026-12-30",
+        "hora":  "17:00",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/los-viajes-de-flip/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Los viajes de Flip",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2026-12-30",
+        "fechaFin":  "2026-12-30",
+        "hora":  "18:00",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/los-viajes-de-flip/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Concierto de Fin de Año",
@@ -890,6 +866,34 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "https://teldecultura.org/events/teldespide/",
         "fuente":  "https://teldecultura.org"
+    },
+    {
+        "titulo":  "Fiesta de Nochevieja",
+        "tipo":  "fiestas",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2027-01-01",
+        "hora":  "22:00",
+        "precio":  "",
+        "enlace":  "https://www.lpacultura.com/events/fiesta-de-nochevieja",
+        "fuente":  "https://www.lpacultura.com/events",
+        "lat":  28.139845,
+        "lng":  -15.428887
+    },
+    {
+        "titulo":  "Campanadas Fin de año",
+        "tipo":  "fiestas",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Plaza de Santa Ana",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2027-01-01",
+        "hora":  "23:59",
+        "precio":  "",
+        "enlace":  "https://www.lpacultura.com/events/campanadas-fin-de-ano",
+        "fuente":  "https://www.lpacultura.com/events",
+        "lat":  28.100634,
+        "lng":  -15.415439
     },
     {
         "titulo":  "Concierto de Año Nuevo - Olga Cerpa y Mestisay",
@@ -1080,6 +1084,20 @@ const EVENTOS = [
         "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
         "lat":  28.101315,
         "lng":  -15.412634
+    },
+    {
+        "titulo":  "«La Tienda de Inventos”",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-01-02",
+        "fechaFin":  "2027-01-02",
+        "hora":  "19:00",
+        "precio":  "8 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/la-tienda-de-inventos/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
     },
     {
         "titulo":  "Manolo Delgado",
@@ -1442,6 +1460,18 @@ const EVENTOS = [
         "lng":  -15.44477
     },
     {
+        "titulo":  "A corazón Abierto",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "El Aparte Espacio Creativo",
+        "fecha":  "2027-01-09",
+        "fechaFin":  "2027-01-09",
+        "hora":  "20:00",
+        "precio":  "",
+        "enlace":  "https://www.elaparte.com/programacion/",
+        "fuente":  "https://www.elaparte.com/programacion/"
+    },
+    {
         "titulo":  "Elías Uche",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -1730,6 +1760,18 @@ const EVENTOS = [
         "lng":  -15.498559
     },
     {
+        "titulo":  "Cine: Aquel día frío en el parque",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-01-15",
+        "fechaFin":  "2027-01-15",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/aquel-dia-frio-en-el-parque/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "Largo viaje hacia la noche",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -1742,6 +1784,20 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Unoporuno",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-01-15",
+        "fechaFin":  "2027-01-15",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/unoporuno/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Las Musas",
@@ -1854,6 +1910,20 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Unoporuno",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-01-16",
+        "fechaFin":  "2027-01-16",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/unoporuno/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "¿De qué vas?",
@@ -2148,6 +2218,18 @@ const EVENTOS = [
         "fuente":  "https://www.valsequillogc.es/ayto3/calendario-de-eventos/"
     },
     {
+        "titulo":  "Cine: M.a.S.H.",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-01-22",
+        "fechaFin":  "2027-01-22",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/m-a-s-h/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "Fronteras",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -2270,6 +2352,20 @@ const EVENTOS = [
         "fuente":  "https://www.valsequillogc.es/ayto3/calendario-de-eventos/"
     },
     {
+        "titulo":  "Ciclo #Nosoloautor: Cristina Mahelo",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-01-23",
+        "fechaFin":  "2027-01-23",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/cristina-mahelo/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "El Señor de los Anillos. Candlelight",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -2301,13 +2397,15 @@ const EVENTOS = [
         "titulo":  "Conferencia ¿Qué futuro quieres para tus hijos?",
         "tipo":  "cultura",
         "municipio":  "Telde",
-        "lugar":  "",
+        "lugar":  "Teatro Juan Ramón Jiménez",
         "fecha":  "2027-01-23",
         "fechaFin":  "2027-01-23",
         "hora":  "20:00",
         "precio":  "",
         "enlace":  "https://teldecultura.org/events/conferencia-que-futuro-quieres-para-tus-hijos/",
-        "fuente":  "https://teldecultura.org"
+        "fuente":  "https://teldecultura.org",
+        "lat":  27.998557,
+        "lng":  -15.413671
     },
     {
         "titulo":  "Grito de Hovik Keuchkerian",
@@ -2466,6 +2564,18 @@ const EVENTOS = [
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
+        "titulo":  "Estreno: Look Back",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000036658/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
         "titulo":  "Estreno: Pequeña Casba. Nuestro verano de libertad",
         "tipo":  "cultura",
         "municipio":  "Varios municipios",
@@ -2502,6 +2612,18 @@ const EVENTOS = [
         "fuente":  "https://entrees.es",
         "lat":  27.844708,
         "lng":  -15.44477
+    },
+    {
+        "titulo":  "Cine: El volar es para los pájaros",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/el-volar-es-para-los-pajaros/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Invisible",
@@ -2574,18 +2696,32 @@ const EVENTOS = [
         "lng":  -15.414094
     },
     {
-        "titulo":  "Show Patético de Abián Díaz",
+        "titulo":  "Show Patético – Abián Díaz",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Centro Cultural Cicca",
         "fecha":  "2027-01-30",
         "fechaFin":  "2027-01-30",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://entrees.es/evento/ext/show-patetico-de-abian-diaz-en-gran-canaria-entradas",
-        "fuente":  "https://entrees.es",
+        "hora":  "18:00",
+        "precio":  "18 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/show-patetico-abian-diaz/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
         "lat":  28.102259,
         "lng":  -15.416372
+    },
+    {
+        "titulo":  "Ciclo #Nosoloautor: Rodrigo Fénix",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-01-30",
+        "fechaFin":  "2027-01-30",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/rodrigo-fenix/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Invisible",
@@ -2698,6 +2834,18 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
+        "titulo":  "Cine: Los vividores",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-02-05",
+        "fechaFin":  "2027-02-05",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/los-vividores/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "Las Cuatro Estaciones de Vivaldi. Candlelight",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -2780,6 +2928,20 @@ const EVENTOS = [
         "fuente":  "https://cbgrancanaria.net/partidos/",
         "lat":  28.103008,
         "lng":  -15.456938
+    },
+    {
+        "titulo":  "Ciclo #Nosoloautor: Vila",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-02-06",
+        "fechaFin":  "2027-02-06",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/vila/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Paula Ojeda",
@@ -2876,6 +3038,18 @@ const EVENTOS = [
         "fuente":  "https://entrees.es",
         "lat":  27.766605,
         "lng":  -15.580932
+    },
+    {
+        "titulo":  "Cine: Un largo adios",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-02-12",
+        "fechaFin":  "2027-02-12",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/un-largo-adios/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Crónica del rey pasmado",
@@ -3002,6 +3176,18 @@ const EVENTOS = [
         "fuente":  "https://conciertos.club/las-palmas",
         "lat":  28.131659,
         "lng":  -15.440212
+    },
+    {
+        "titulo":  "Cine: Tres mujeres",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-02-19",
+        "fechaFin":  "2027-02-19",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/tres-mujeres/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "El loco de la Kalima",
@@ -3142,6 +3328,32 @@ const EVENTOS = [
         "lng":  -15.443528
     },
     {
+        "titulo":  "Cine: El juego de Hollywood",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-02-26",
+        "fechaFin":  "2027-02-26",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/el-juego-de-hollywood/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
+        "titulo":  "Que no te escuche la sombra",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-02-26",
+        "fechaFin":  "2027-02-26",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/que-no-te-escuche-la-sombra/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Urban Baires Show – Libero \u0026 Gaby",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3182,6 +3394,20 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Que no te escuche la sombra",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-02-27",
+        "fechaFin":  "2027-02-27",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/que-no-te-escuche-la-sombra/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Carnaval Internacional de Maspalomas",
@@ -3226,6 +3452,18 @@ const EVENTOS = [
         "lng":  -15.416606
     },
     {
+        "titulo":  "Cine: El último show",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-03-05",
+        "fechaFin":  "2027-03-05",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/el-ultimo-show/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "El Chojín",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3236,6 +3474,20 @@ const EVENTOS = [
         "precio":  "Desde 25.45 €",
         "enlace":  "https://conciertos.club/las-palmas/conciertos/121548-el-chojin",
         "fuente":  "https://conciertos.club/las-palmas"
+    },
+    {
+        "titulo":  "El show de Borja y Josemari – Un espectáculo de Adri y Rod",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-03-05",
+        "fechaFin":  "2027-03-05",
+        "hora":  "20:30",
+        "precio":  "18 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/el-show-de-borja-y-josemari-un-espectaculo-de-adri-y-rod/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
     },
     {
         "titulo":  "Feria Europea del Queso",
@@ -3262,6 +3514,20 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Documental de Fermín Muguruza ”Muguruza Fm 40 Tour”",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-03-06",
+        "fechaFin":  "2027-03-06",
+        "hora":  "19:00",
+        "precio":  "5 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/documental-de-fermin-muguruza-muguruza-fm-40-tour/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
     },
     {
         "titulo":  "Baloncesto: Cajasiete Gran Canaria - Grupo Ureta Tizona Burgos",
@@ -3334,6 +3600,32 @@ const EVENTOS = [
         "lng":  -15.440212
     },
     {
+        "titulo":  "Cine: Al azar, Baltasar",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-03-12",
+        "fechaFin":  "2027-03-12",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/al-azar-baltasar/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
+        "titulo":  "Richard Mascherin",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-03-12",
+        "fechaFin":  "2027-03-12",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/richard-mascherin/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Tributo a Hans Zimmer. Candlelight",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3386,6 +3678,20 @@ const EVENTOS = [
         "fuente":  "https://entrees.es",
         "lat":  28.102259,
         "lng":  -15.416372
+    },
+    {
+        "titulo":  "Richard Mascherin",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-03-13",
+        "fechaFin":  "2027-03-13",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/richard-mascherin/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Tentativo",
@@ -3444,6 +3750,32 @@ const EVENTOS = [
         "lng":  -15.443528
     },
     {
+        "titulo":  "Cine: Mouchette",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-03-19",
+        "fechaFin":  "2027-03-19",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/mouchette/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
+        "titulo":  "Aquí seguimos",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-03-19",
+        "fechaFin":  "2027-03-19",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/aqui-seguimos/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Yerma",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3456,6 +3788,20 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Aquí seguimos",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-03-20",
+        "fechaFin":  "2027-03-20",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/aqui-seguimos/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Yerma",
@@ -3528,6 +3874,32 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
+        "titulo":  "Mujeres 360: Danza, Poesía, Música",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-03-27",
+        "fechaFin":  "2027-03-27",
+        "hora":  "20:00",
+        "precio":  "Gratis",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/mujeres-360-danza-poesia-musica/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
+    },
+    {
+        "titulo":  "Cine: Una mujer dulce",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-04-02",
+        "fechaFin":  "2027-04-02",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/una-mujer-dulce/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "Nito Serrano y Lapurasangre",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3556,10 +3928,24 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
+        "titulo":  "Cristito y Lala – Kilómetro Cero",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-04-02",
+        "fechaFin":  "2027-04-02",
+        "hora":  "20:30",
+        "precio":  "18 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/cristito-y-lala-kilometro-cero/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
+    },
+    {
         "titulo":  "Xoel López",
         "tipo":  "musica",
         "municipio":  "Telde",
-        "lugar":  "",
+        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
         "fecha":  "2027-04-02",
         "fechaFin":  "2027-04-02",
         "hora":  "20:30",
@@ -3610,6 +3996,18 @@ const EVENTOS = [
         "lng":  -15.548537
     },
     {
+        "titulo":  "Cine: Cuatro noches de un soñador",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-04-09",
+        "fechaFin":  "2027-04-09",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/cuatro-noches-de-un-sonador/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "Casting Lear",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3622,6 +4020,20 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Nora y las abejas",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-04-09",
+        "fechaFin":  "2027-04-09",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/nora-y-las-abejas/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Solo palique",
@@ -3666,6 +4078,20 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
+        "titulo":  "Nora y las abejas",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-04-10",
+        "fechaFin":  "2027-04-10",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/nora-y-las-abejas/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Animal de compañía, ¿Y tú, hablas con tu perro? - Un espectáculo de Jorge Bolaños",
         "tipo":  "teatro",
         "municipio":  "San Bartolomé de Tirajana",
@@ -3704,6 +4130,34 @@ const EVENTOS = [
         "fuente":  "https://cbgrancanaria.net/partidos/",
         "lat":  28.103008,
         "lng":  -15.456938
+    },
+    {
+        "titulo":  "Encrucijadas",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-04-17",
+        "fechaFin":  "2027-04-17",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/encrucijadas/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Un viaje a tu Interior (No es Terapia, Pero te Hace Clic)",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-04-18",
+        "fechaFin":  "2027-04-18",
+        "hora":  "19:00",
+        "precio":  "29,90 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/un-viaje-a-tu-interior-no-es-terapia-pero-te-hace-clic/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
     },
     {
         "titulo":  "\u0027El arte de edificarse\u0027: taller de desarrollo personal",
@@ -3762,6 +4216,20 @@ const EVENTOS = [
         "lng":  -15.657544
     },
     {
+        "titulo":  "60 minutos en blanco",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-04-24",
+        "fechaFin":  "2027-04-24",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/60-minutos-en-blanco/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Téllez",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3788,6 +4256,18 @@ const EVENTOS = [
         "fuente":  "https://entrees.es",
         "lat":  27.91746,
         "lng":  -15.443528
+    },
+    {
+        "titulo":  "Cine: Lancelot du Lac",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-04-30",
+        "fechaFin":  "2027-04-30",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/lancelot-du-lac/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Pignoise",
@@ -3828,6 +4308,20 @@ const EVENTOS = [
         "fuente":  "https://cbgrancanaria.net/partidos/",
         "lat":  28.103008,
         "lng":  -15.456938
+    },
+    {
+        "titulo":  "Macarrones con queso",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-05-01",
+        "fechaFin":  "2027-05-01",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/macarrones-con-queso/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
     },
     {
         "titulo":  "Gool, un espectáculo de Yllana",
@@ -3898,6 +4392,18 @@ const EVENTOS = [
         "lng":  -15.44477
     },
     {
+        "titulo":  "Cine: El diablo probablemente",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-05-07",
+        "fechaFin":  "2027-05-07",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/el-diablo-probablemente/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "Elara, un viaje a las estrellas",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3910,6 +4416,32 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "La única función",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-05-08",
+        "fechaFin":  "2027-05-08",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/la-unica-funcion/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Cine: El dinero",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-05-14",
+        "fechaFin":  "2027-05-14",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/el-dinero/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Compañía de danza Nacho Duato",
@@ -3940,6 +4472,20 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
+        "titulo":  "Fiesta Improsit",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-05-15",
+        "fechaFin":  "2027-05-15",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/fiesta-improsit/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "\u0027El arte de edificarse\u0027: taller de desarrollo personal",
         "tipo":  "talleres",
         "municipio":  "Teror",
@@ -3952,6 +4498,18 @@ const EVENTOS = [
         "fuente":  "https://teror.es",
         "lat":  28.05937,
         "lng":  -15.548537
+    },
+    {
+        "titulo":  "Cine: Amanecer",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-05-21",
+        "fechaFin":  "2027-05-21",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/amanecer/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Las gratitudes",
@@ -3968,6 +4526,20 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
+        "titulo":  "XII Muestra de Teatro Popular",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-05-21",
+        "fechaFin":  "2027-05-21",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/xii-muestra-de-teatro-popular/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Las gratitudes",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -3980,6 +4552,32 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "XII Muestra de Teatro Popular",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-05-22",
+        "fechaFin":  "2027-05-22",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/xii-muestra-de-teatro-popular/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Cine: Ser o no ser",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-05-28",
+        "fechaFin":  "2027-05-28",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/ser-o-no-ser/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Los días perfectos",
@@ -3996,6 +4594,20 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
+        "titulo":  "XII Muestra de Teatro Popular",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-05-28",
+        "fechaFin":  "2027-05-28",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/xii-muestra-de-teatro-popular/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Los días perfectos",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -4008,6 +4620,32 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "XII Muestra de Teatro Popular",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-05-29",
+        "fechaFin":  "2027-05-29",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/xii-muestra-de-teatro-popular/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
+        "titulo":  "Cine: Nadie puede vencerme",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-06-04",
+        "fechaFin":  "2027-06-04",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/nadie-puede-vencerme/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Tao Dance Theatre",
@@ -4036,6 +4674,18 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Cine: El demonio de las armas",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-06-11",
+        "fechaFin":  "2027-06-11",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/el-demonio-de-las-armas/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "7 minutos",
@@ -4094,6 +4744,18 @@ const EVENTOS = [
         "lng":  -15.412634
     },
     {
+        "titulo":  "Cine: Surcos",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-06-18",
+        "fechaFin":  "2027-06-18",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/surcos/",
+        "fuente":  "https://auladecine.ulpgc.es"
+    },
+    {
         "titulo":  "Libro de buen amor",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -4122,6 +4784,20 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
+        "titulo":  "Enredadera",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Sala Insular de Teatro",
+        "fecha":  "2027-06-19",
+        "fechaFin":  "2027-06-19",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://salainsulardeteatro.com/espectaculo/enredadera/",
+        "fuente":  "https://salainsulardeteatro.com/programacion/",
+        "lat":  28.107312,
+        "lng":  -15.420745
+    },
+    {
         "titulo":  "Libro de buen amor",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -4134,6 +4810,18 @@ const EVENTOS = [
         "fuente":  "https://teatrocuyas.com/programacion/",
         "lat":  28.10646,
         "lng":  -15.418301
+    },
+    {
+        "titulo":  "Cine: Ordet (La palabra)",
+        "tipo":  "cultura",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
+        "fecha":  "2027-06-25",
+        "fechaFin":  "2027-06-25",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://auladecine.ulpgc.es/peliculas/ordet-la-palabra/",
+        "fuente":  "https://auladecine.ulpgc.es"
     },
     {
         "titulo":  "Melendi",
@@ -4192,6 +4880,20 @@ const EVENTOS = [
         "lng":  -15.456725
     },
     {
+        "titulo":  "PULSO, el ritmo que nos une.",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-07-04",
+        "fechaFin":  "2027-07-05",
+        "hora":  "17:30",
+        "precio":  "15 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/pulso-el-ritmo-que-nos-une/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
+    },
+    {
         "titulo":  "Camilo",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -4248,6 +4950,20 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
+        "titulo":  "”El abanico y Los tres encuentros”",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-10-01",
+        "fechaFin":  "2027-10-01",
+        "hora":  "20:00",
+        "precio":  "20 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/el-abanico-y-los-tres-encuentros/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
+    },
+    {
         "titulo":  "Gran Canaria Walking Festival",
         "tipo":  "deporte",
         "municipio":  "Varios municipios",
@@ -4258,6 +4974,20 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=10350\u0026id=4066\u0026L=0",
         "fuente":  "https://www.grancanaria.com/turismo/es/agenda/agenda/"
+    },
+    {
+        "titulo":  "Festival Mujeres Infinitas 2026",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-10-16",
+        "fechaFin":  "2027-10-16",
+        "hora":  "20:00",
+        "precio":  "Gratis",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/festival-mujeres-infinitas-2026/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
     },
     {
         "titulo":  "La Oreja de Van Gogh",
@@ -4284,5 +5014,19 @@ const EVENTOS = [
         "precio":  "Desde 27.5 €",
         "enlace":  "https://conciertos.club/las-palmas/conciertos/127502-al-safir",
         "fuente":  "https://conciertos.club/las-palmas"
+    },
+    {
+        "titulo":  "Conejero, un espectáculo de Kike Pérez",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-11-27",
+        "fechaFin":  "2027-11-27",
+        "hora":  "20:30",
+        "precio":  "18 €",
+        "enlace":  "https://www.fundacionlacajadecanarias.es/conejero-un-espectaculo-de-kike-perez/",
+        "fuente":  "https://www.fundacionlacajadecanarias.es",
+        "lat":  28.102259,
+        "lng":  -15.416372
     }
 ];

@@ -20,7 +20,7 @@
   { "municipio": "Moya", "web": "https://www.villademoya.es", "lector": "pendiente" },
   { "municipio": "San Bartolomé de Tirajana", "web": "https://www.maspalomas.com", "lector": "pendiente" },
   { "municipio": "Tejeda", "web": "", "lector": "pendiente" },
-  { "municipio": "Valleseco", "web": "https://www.valleseco.es", "lector": "pendiente" },
+  { "municipio": "Valleseco", "web": "https://valleseco.es/valleseco", "lector": "wordpress", "tipo": "ajde_events" },
   { "municipio": "Valsequillo", "web": "https://www.valsequillogc.es/ayto3/calendario-de-eventos/", "lector": "ical", "ical": "https://calendar.google.com/calendar/ical/valsequillogc.net_rlgn69gj2d455ot3m9p5v24tas%40group.calendar.google.com/public/basic.ics" },
   { "municipio": "Vega de San Mateo", "web": "https://www.vegadesanmateo.es/agenda", "lector": "pendiente" },
   { "municipio": "Las Palmas de Gran Canaria", "web": "https://teatroperezgaldos.es/programacion", "lector": "teatro", "lugar": "Teatro Pérez Galdós", "tipo": "cultura" },
@@ -31,5 +31,10 @@
   { "municipio": "Cine", "web": "https://www.sensacine.com/peliculas/estrenos/", "lector": "cine" },
   { "municipio": "Las Palmas de Gran Canaria", "web": "https://teatrocuyas.com/programacion/", "lector": "cuyas", "lugar": "Teatro Cuyás" },
   { "municipio": "Las Palmas de Gran Canaria", "web": "https://www.buenosairesjazzcafe.com/eventos", "lector": "jazzcafe", "lugar": "Buenos Aires Jazz Café" },
+  { "municipio": "Las Palmas de Gran Canaria", "web": "https://salainsulardeteatro.com/programacion/", "lector": "cuyas", "lugar": "Sala Insular de Teatro" },
+  { "municipio": "Las Palmas de Gran Canaria", "web": "https://www3.gobiernodecanarias.org/cultura/ocio/teatroguiniguada", "lector": "wordpress", "tipo": "mec-events", "lugar": "Teatro Guiniguada" },
+  { "municipio": "Las Palmas de Gran Canaria", "web": "https://www.fundacionlacajadecanarias.es", "lector": "cicca", "lugar": "Centro Cultural Cicca" },
+  { "municipio": "Las Palmas de Gran Canaria", "web": "https://auladecine.ulpgc.es", "lector": "aulacine", "lugar": "Aula de Cine ULPGC (Edificio de Humanidades)" },
+  { "municipio": "Las Palmas de Gran Canaria", "web": "https://www.elaparte.com/programacion/", "lector": "aparte", "lugar": "El Aparte Espacio Creativo" },
   { "municipio": "Salas (entradas)", "web": "https://entrees.es", "lector": "entrees" }
 ]
