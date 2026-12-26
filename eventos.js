@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2026-12-25. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-26. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
@@ -283,104 +283,6 @@ const EVENTOS = [
         "horario":  "Podrás visitar la Ciudad de la Navidad: Del 25 de diciembre al 4 de enero. De 11:00 a 14:00 h y de 17:00 a 20:00 h."
     },
     {
-        "titulo":  "Estreno: Año cero: El nacimiento de Cristo",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000015051/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Detective Conan: El caso especial número 30",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000052410/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Jumanji: Mundo abierto",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-274111/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Oca",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000028061/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Puedes verlo todo",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000051707/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "Estreno: Sucederá esta noche",
-        "tipo":  "cultura",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000026193/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
-    },
-    {
-        "titulo":  "XXXV Recital de Villancicos con Coros y Danzas de Ingenio",
-        "tipo":  "musica",
-        "municipio":  "Ingenio",
-        "lugar":  "Parroquia Ntra. Sra. de La Candelaria",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://ingenio.es/events/xxxv-recital-de-villancicos-con-coros-y-danzas-de-ingenio/",
-        "fuente":  "https://ingenio.es"
-    },
-    {
-        "titulo":  "DJ Santy Alonso | Aseres",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-25",
-        "fechaFin":  "2026-12-25",
-        "hora":  "19:00",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/dj-santy-alonso-aseres",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887
-    },
-    {
         "titulo":  "Campeonato de Canarias individual federado de tenis de mesa 2026",
         "tipo":  "deporte",
         "municipio":  "Arucas",
@@ -403,18 +305,6 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "https://entrees.es/evento/ext/gerson-galvan-en-concierto-vip-en-canarias-en-vivo-las-palmas-de-gran-canaria-en-palmas-las-entradas",
         "fuente":  "https://entrees.es"
-    },
-    {
-        "titulo":  "La Fábrica de sonidos - Tradicional concierto de Navidad",
-        "tipo":  "musica",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09Uaz0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos"
     },
     {
         "titulo":  "Lleides Freestyle Zombies Show",
@@ -890,6 +780,34 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "https://teldecultura.org/events/teldespide/",
         "fuente":  "https://teldecultura.org"
+    },
+    {
+        "titulo":  "Fiesta de Nochevieja",
+        "tipo":  "fiestas",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2027-01-01",
+        "hora":  "22:00",
+        "precio":  "",
+        "enlace":  "https://www.lpacultura.com/events/fiesta-de-nochevieja",
+        "fuente":  "https://www.lpacultura.com/events",
+        "lat":  28.139845,
+        "lng":  -15.428887
+    },
+    {
+        "titulo":  "Campanadas Fin de año",
+        "tipo":  "fiestas",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Plaza de Santa Ana",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2027-01-01",
+        "hora":  "23:59",
+        "precio":  "",
+        "enlace":  "https://www.lpacultura.com/events/campanadas-fin-de-ano",
+        "fuente":  "https://www.lpacultura.com/events",
+        "lat":  28.100634,
+        "lng":  -15.415439
     },
     {
         "titulo":  "Concierto de Año Nuevo - Olga Cerpa y Mestisay",
@@ -2463,6 +2381,18 @@ const EVENTOS = [
         "hora":  "",
         "precio":  "",
         "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000057299/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Estreno: Look Back",
+        "tipo":  "cultura",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000036658/",
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
     },
     {
