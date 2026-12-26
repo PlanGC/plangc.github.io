@@ -457,24 +457,71 @@ function buscar(frase) {
 formAsistente.addEventListener("submit", (ev) => { ev.preventDefault(); pregunta.blur(); buscar(pregunta.value); });
 
 // Dictado con el reconocimiento de voz del navegador, donde exista.
+// El navegador corta en cuanto hay una pausa corta, así que la espera la controlamos aquí:
+// se sigue escuchando hasta que pasan unos segundos de silencio (o se vuelve a pulsar el micrófono).
+const PAUSA = 3500;          // silencio que da la frase por terminada
+const ESPERA_INICIAL = 8000; // margen para empezar a hablar
 const Voz = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (Voz) {
   const boton = $("#btn-voz");
   const oido = new Voz();
-  let escuchando = false;
   oido.lang = "es-ES";
   oido.interimResults = true;
+  oido.continuous = true;
   boton.hidden = false;
-  boton.onclick = () => { if (escuchando) return oido.stop(); decir("Te escucho…"); try { oido.start(); } catch { decir(""); } };
-  oido.onstart = () => { escuchando = true; boton.classList.add("escuchando"); };
-  oido.onresult = (ev) => {
-    pregunta.value = [...ev.results].map((x) => x[0].transcript).join(" ");
-    if (ev.results[ev.results.length - 1].isFinal) buscar(pregunta.value);
-  };
-  oido.onerror = (ev) => decir(ev.error === "not-allowed" ? "No tengo permiso para usar el micrófono." : "No te he oído bien. Inténtalo otra vez o escríbelo.");
-  oido.onend = () => { escuchando = false; boton.classList.remove("escuchando"); if (respuesta.textContent === "Te escucho…") decir(""); };
-}
 
+  let escuchando = false, anterior = "", actual = "", reloj;
+  // Algunos móviles repiten lo ya dicho en cada resultado: no se duplica.
+  const unir = (a, b) => {
+    a = a.trim(); b = b.trim();
+    if (!a || b.toLowerCase().startsWith(a.toLowerCase())) return b;
+    if (!b || a.toLowerCase().endsWith(b.toLowerCase())) return a;
+    return `${a} ${b}`;
+  };
+  const terminar = () => {
+    if (!escuchando) return;
+    escuchando = false;
+    clearTimeout(reloj);
+    boton.classList.remove("escuchando");
+    oido.abort();
+    const frase = unir(anterior, actual);
+    if (frase) { pregunta.value = frase; buscar(frase); }
+    else decir("No te he oído bien. Inténtalo otra vez o escríbelo.");
+  };
+  const esperar = (ms) => { clearTimeout(reloj); reloj = setTimeout(terminar, ms); };
+
+  boton.onclick = () => {
+    if (escuchando) return terminar();
+    anterior = actual = "";
+    pregunta.value = "";
+    try { oido.start(); } catch { return; }
+    escuchando = true;
+    boton.classList.add("escuchando");
+    decir("Te escucho… Cuando acabes, espera un momento o pulsa otra vez el micrófono.");
+    esperar(ESPERA_INICIAL);
+  };
+  oido.onresult = (ev) => {
+    if (!escuchando) return;
+    actual = [...ev.results].reduce((t, x) => unir(t, x[0].transcript), "");
+    pregunta.value = unir(anterior, actual);
+    esperar(PAUSA);
+  };
+  oido.onerror = (ev) => {
+    // El silencio no es un error: manda nuestro reloj.
+    if (!escuchando || ev.error === "no-speech" || ev.error === "aborted") return;
+    escuchando = false;
+    clearTimeout(reloj);
+    boton.classList.remove("escuchando");
+    decir(ev.error === "not-allowed" ? "No tengo permiso para usar el micrófono." : "El micrófono no está disponible ahora. Puedes escribirlo.");
+  };
+  // Si el navegador corta por su cuenta antes de tiempo, se vuelve a abrir sin perder lo dicho.
+  oido.onend = () => {
+    if (!escuchando) return;
+    anterior = unir(anterior, actual);
+    actual = "";
+    try { oido.start(); } catch { terminar(); }
+  };
+}
 filtros.addEventListener("input", (ev) => {
   // Si se cambia un filtro a mano, manda el filtro.
   if (pedido) {
