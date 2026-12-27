@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2026-12-26. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-27. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
@@ -285,56 +285,6 @@ const EVENTOS = [
         "horario":  "Podrás visitar la Ciudad de la Navidad: Del 25 de diciembre al 4 de enero. De 11:00 a 14:00 h y de 17:00 a 20:00 h."
     },
     {
-        "titulo":  "Campeonato de Canarias individual federado de tenis de mesa 2026",
-        "tipo":  "deporte",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-27",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09UQT0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos"
-    },
-    {
-        "titulo":  "Gerson Galván en concierto VIP en Canarias en Vivo",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Canarias en Vivo",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://entrees.es/evento/ext/gerson-galvan-en-concierto-vip-en-canarias-en-vivo-las-palmas-de-gran-canaria-en-palmas-las-entradas",
-        "fuente":  "https://entrees.es"
-    },
-    {
-        "titulo":  "Lleides Freestyle Zombies Show",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Gran Canaria Arena",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://entrees.es/evento/ext/lleides-freestyle-zombies-show-en-gran-canaria-entradas",
-        "fuente":  "https://entrees.es",
-        "lat":  28.103008,
-        "lng":  -15.456938
-    },
-    {
-        "titulo":  "Visita al Parque Sur de Maspalomas · San Bartolomé de Tirajana",
-        "tipo":  "otros",
-        "municipio":  "Ingenio",
-        "lugar":  "",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://ingenio.es/events/visita-al-parque-sur-de-maspalomas-%c2%b7-san-bartolome-de-tirajana/",
-        "fuente":  "https://ingenio.es"
-    },
-    {
         "titulo":  "XV Concierto Popular de Año Nuevo",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -362,18 +312,6 @@ const EVENTOS = [
         "horario":  "Domingo 27, el lunes 28 y el martes 29: de 10:00 a 13:00 horas y de 16:00 a 20:00 horas.\nSábado 26: de 16:00 a 20:00 horas."
     },
     {
-        "titulo":  "Cantilandia. ¿Cómo están ustedes?",
-        "tipo":  "teatro",
-        "municipio":  "Telde",
-        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "12:00",
-        "precio":  "",
-        "enlace":  "https://teldecultura.org/events/cantilandia-como-estan-ustedes/",
-        "fuente":  "https://teldecultura.org"
-    },
-    {
         "titulo":  "Zenicienta by Zalakadula",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -388,60 +326,16 @@ const EVENTOS = [
         "lng":  -15.414094
     },
     {
-        "titulo":  "Taller infantil: Figuras de arcilla de colores",
-        "tipo":  "talleres",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "17:30",
+        "titulo":  "Disparate - Un espectáculo de Omayra Cazorla",
+        "tipo":  "teatro",
+        "municipio":  "Arucas",
+        "lugar":  "Nuevo Teatro Viejo",
+        "fecha":  "2026-12-27",
+        "fechaFin":  "2026-12-27",
+        "hora":  "",
         "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/taller-infantil-figuras-de-arcilla-de-colores",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887
-    },
-    {
-        "titulo":  "DJ Ruymán Melián | Rayando el sol, tributo a Maná",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "19:30",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/dj-ruyman-melian-rayando-el-sol-tributo-a-mana",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887
-    },
-    {
-        "titulo":  "Cover Me",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Buenos Aires Jazz Café",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "21:00",
-        "precio":  "6 €",
-        "enlace":  "https://www.buenosairesjazzcafe.com/eventos/cover-me-6/",
-        "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
-        "lat":  28.101315,
-        "lng":  -15.412634
-    },
-    {
-        "titulo":  "Demian Domínguez",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Buenos Aires Jazz Café",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "23:00",
-        "precio":  "6 €",
-        "enlace":  "https://www.buenosairesjazzcafe.com/eventos/demian-dominguez-9/",
-        "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
-        "lat":  28.101315,
-        "lng":  -15.412634
+        "enlace":  "https://entrees.es/evento/ext/disparate-un-espectaculo-de-omayra-cazorla-en-gran-canaria-entradas",
+        "fuente":  "https://entrees.es"
     },
     {
         "titulo":  "Gran Canaria O-Meeting",
@@ -454,18 +348,6 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=10324\u0026id=4066\u0026L=0",
         "fuente":  "https://www.grancanaria.com/turismo/es/agenda/agenda/"
-    },
-    {
-        "titulo":  "Omayra Cazorla - Disparate",
-        "tipo":  "teatro",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2026-12-27",
-        "fechaFin":  "2026-12-27",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1EQT0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos"
     },
     {
         "titulo":  "XXX torneo internacional LaLiga FC Futures en Gran Canaria 2026",
