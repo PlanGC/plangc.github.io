@@ -251,3 +251,12 @@ button.hora { border-color: transparent; }
 .ficha-peli .caratula { width: 120px; margin: 0 14px 10px 0; }
 .ficha-peli .sesion, .ficha-peli .acciones { clear: both; }
 .peliculas .mini { width: 38px; aspect-ratio: 2 / 3; margin-right: 10px; object-fit: cover; vertical-align: middle; border-radius: 5px; background: var(--campo); }
+.abre-ficha { cursor: pointer; }
+.abre-ficha .fila-horas { cursor: default; }
+.nombre-peli { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: var(--acento); }
+
+/* Actividades canceladas o cambiadas desde que se publicaron. */
+.cancelado { background: #b3261e; color: #fff; }
+.cambiado { background: #fff0c9; color: #7a5200; }
+.tarjeta.anulada h3, .marca.anulada { text-decoration: line-through; }
+.tarjeta .antes { color: #7a5200; }

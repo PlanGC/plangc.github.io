@@ -3,8 +3,8 @@
 $MesesC = 'ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'
 $MesesL = 'enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'
 
-function New-Ev($nombre, $inicio, $fin, $lugar, $url, $tipo, $precio) {
-  [pscustomobject]@{ name = $nombre; startDate = $inicio; endDate = $fin; location = [pscustomobject]@{ name = $lugar }; url = $url; tipo = $tipo; precio = $precio }
+function New-Ev($nombre, $inicio, $fin, $lugar, $url, $tipo, $precio, $situacion) {
+  [pscustomobject]@{ name = $nombre; startDate = $inicio; endDate = $fin; location = [pscustomobject]@{ name = $lugar }; url = $url; tipo = $tipo; precio = $precio; eventStatus = $situacion }
 }
 function Add-Municipio($nombre) { [pscustomobject]@{ municipio = $nombre } }
 
@@ -100,13 +100,13 @@ function Get-EventosConciertos($fuente) {
     if (-not $ev) { continue }
     $pueblo = ([string]$ev.location.address.addressLocality).Trim()
     $sala = ConvertTo-Limpio $ev.location.name
-    if (-not $municipios[$pueblo] -or $ev.eventStatus -match 'Cancelled|Postponed') { continue }
+    if (-not $municipios[$pueblo]) { continue }
     if (-not $sala -or $sala -match '(?i)por confirmar' -or [string]$ev.startDate -notmatch 'T\d\d:\d\d') { continue }
     # El nombre viene como "Artista en Sala (Ciudad, Provincia)".
     $titulo = ([string]$ev.name) -replace ' en [^()]+\([^()]*\)\s*$', ''
     $precio = [string]$ev.offers.price
     if ($precio -match '^\d' -and [double]($precio -replace ',', '.') -gt 0) { $precio = "Desde $precio $([char]0x20AC)" } else { $precio = '' }
-    ConvertTo-Evento (New-Ev $titulo $ev.startDate $ev.startDate $sala $url 'musica' $precio) (Add-Municipio $pueblo) $url
+    ConvertTo-Evento (New-Ev $titulo $ev.startDate $ev.startDate $sala $url 'musica' $precio $ev.eventStatus) (Add-Municipio $pueblo) $url
   }
 }
 # Estrenos de cine en Espana, semana actual y las cinco siguientes.

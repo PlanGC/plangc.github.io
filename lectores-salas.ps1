@@ -66,7 +66,7 @@ function Get-EventosTelde($fuente) {
     } catch { continue }
     $fechas = @($ficha.fechas)
     $titulo = ConvertTo-Limpio $item.title.rendered
-    if (-not $fechas -or $titulo -match '(?i)aplazad|cancelad|suspendid') { continue }
+    if (-not $fechas) { continue }
     $hora = $ficha.hora
     $inicio = $fechas[0]
     if ($hora -and $hora -ne '00:00') { $inicio = "${inicio}T$($hora.PadLeft(5, '0'))" }
@@ -142,7 +142,7 @@ function Get-EventosEntrees($fuente) {
   $hoyT = (Get-Date).ToString('yyyy-MM-dd')
   foreach ($url in @($urls | Select-Object -Unique)) {
     try { $ev = Get-Ficha $url { param($html) Select-DatosEvento (@(Get-EventoJsonLd $html)[0]) } } catch { continue }
-    if (-not $ev -or $ev.eventStatus -match 'Cancelled|Postponed') { continue }
+    if (-not $ev) { continue }
     $dia = ([string]$ev.endDate) -replace 'T.*$', ''
     # Fechas muy lejanas: entradas sin dia (visitas, bonos).
     if ($dia -lt $hoyT -or $dia -gt (Get-Date).AddMonths(14).ToString('yyyy-MM-dd')) { continue }
@@ -155,7 +155,7 @@ function Get-EventosEntrees($fuente) {
     if ($titulo -match '(?i)carrozas|reserva|bono|parking') { continue }
     $tipo = Get-Tipo $titulo
     if ($tipo -notin 'musica', 'teatro', 'cultura', 'talleres') { $tipo = $sala.tipo }
-    ConvertTo-Evento (New-Ev $titulo $dia $dia $sala.nombre $url $tipo '') (Add-Municipio $sala.municipio) $url
+    ConvertTo-Evento (New-Ev $titulo $dia $dia $sala.nombre $url $tipo '' $ev.eventStatus) (Add-Municipio $sala.municipio) $url
   }
 }
 $MesesEs = 'enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'

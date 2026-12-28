@@ -169,6 +169,8 @@ function tarjeta(e) {
   t.style.setProperty("--color", TIPOS[e.tipo].color);
   const etiquetas = el("div", "etiquetas");
   etiquetas.append(el("span", "tipo", TIPOS[e.tipo].nombre));
+  if (e.estado) { etiquetas.append(el("span", "cancelado", e.estado)); t.classList.add("anulada"); }
+  else if (e.cambio) etiquetas.append(el("span", "cambiado", "Ha cambiado"));
   if (e.propio) etiquetas.append(el("span", "mio", "Solo tú"));
   t.append(foto(e.imagen, "foto"), etiquetas, el("h3", "", e.titulo));
   const cuando = [
@@ -177,6 +179,10 @@ function tarjeta(e) {
   ].filter(Boolean).join(" · ");
   if (cuando) t.append(el("p", "", cuando));
   t.append(el("p", "lugar", [e.lugar, e.municipio].filter(Boolean).join(", ")));
+  if (e.cambio && !e.estado) {
+    const antes = [e.cambio.fecha && fechaLarga(e.cambio.fecha), e.cambio.hora, e.cambio.lugar].filter(Boolean).join(" · ");
+    t.append(el("p", "antes", `Antes: ${antes}`));
+  }
   if (e.horario) t.append(el("p", "horario", e.horario));
   else if (e.fechaFin !== e.fecha) t.append(el("p", "horario", "Días y horario por confirmar: consulta la web."));
 
@@ -316,7 +322,7 @@ function plegableEnCurso(titulo, eventos) {
     if (conEnlace) { ficha.href = e.enlace; ficha.target = "_blank"; ficha.rel = "noopener noreferrer"; }
     ficha.style.setProperty("--color", TIPOS[e.tipo].color);
     ficha.title = [e.titulo, e.lugar, e.horario].filter(Boolean).join("\n");
-    ficha.append(el("strong", "", e.titulo), el("span", "", `hasta el ${fechaCorta(e.fechaFin)} · ${e.municipio}`));
+    ficha.append(el("strong", "", e.estado ? `${e.estado}: ${e.titulo}` : e.titulo), el("span", "", `hasta el ${fechaCorta(e.fechaFin)} · ${e.municipio}`));
     fichas.append(ficha);
   }
   bloque.append(fichas);
@@ -356,7 +362,7 @@ function pintarCalendario(eventos) {
     celda.append(el("span", "num", d));
     const marcas = el("span", "marcas");
     for (const e of lista.slice(0, 3)) {
-      const m = el("span", "marca", e.titulo);
+      const m = el("span", e.estado ? "marca anulada" : "marca", e.titulo);
       m.style.background = TIPOS[e.tipo].color;
       marcas.append(m);
     }

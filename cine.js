@@ -80,16 +80,25 @@ const Cine = (() => {
   }
 
   // Una línea por cine (o por película): el nombre a la izquierda y las horas al lado.
-  function fila(nombre, caja) {
+  function fila(nombre, caja, alPulsar) {
     const f = el("div", "fila-horas");
-    f.append(el("h4", "", nombre), caja);
+    const titulo = el("h4", "", alPulsar ? undefined : nombre);
+    if (alPulsar) {
+      const b = el("button", "nombre-peli", nombre);
+      b.type = "button";
+      b.onclick = alPulsar;
+      titulo.append(b);
+    }
+    f.append(titulo, caja);
     return f;
   }
 
   const detalles = (p) => [p.genero, p.duracion && `${p.duracion} min`].filter(Boolean).join(" · ");
 
   function tarjetaPelicula(p) {
-    const t = el("article", "tarjeta peli");
+    const t = el("article", "tarjeta peli abre-ficha");
+    // Todo el cuadro abre la ficha, menos la zona de los horarios.
+    t.onclick = (ev) => { if (!ev.target.closest(".fila-horas, button")) abrirFicha(p); };
     t.append(foto(p.imagen, "caratula"), el("h3", "", p.titulo), el("p", "lugar", detalles(p)));
     if (p.sinopsis) {
       const b = el("button", "ver-sinopsis", "Sinopsis");
@@ -109,7 +118,7 @@ const Cine = (() => {
     t.append(el("h3", "", c.nombre), el("p", "lugar", `${c.direccion}, ${c.municipio}`), enlace("Web del cine y entradas", c.web, "web-cine"));
     for (const p of peliculas) {
       const suyas = p.sesiones.filter((s) => s.c === c.id);
-      if (suyas.length) t.append(fila(p.titulo, horas(suyas, c, p)));
+      if (suyas.length) t.append(fila(p.titulo, horas(suyas, c, p), () => abrirFicha(p)));
     }
     return t;
   }
@@ -180,7 +189,7 @@ const Cine = (() => {
     else rejilla.append(...peliculas.map(tarjetaPelicula));
 
     cont.append(mandos, el("p", "aviso",
-      `Horarios leídos el ${fechaCorta(datos.leido)}. Pueden cambiar: pulsa una hora para ver la sinopsis y comprar entradas. Los cines publican los próximos días poco a poco.`), rejilla);
+      `Horarios leídos el ${fechaCorta(datos.leido)}. Pueden cambiar.`), rejilla);
     const n = peliculas.length;
     return `${n} ${n === 1 ? "película" : "películas"} en ${salas.length} ${salas.length === 1 ? "cine" : "cines"} · ${fechaLarga(estado.dia)}`;
   }

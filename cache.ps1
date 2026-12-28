@@ -14,9 +14,10 @@ function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)', $codifica
   Start-Sleep -Milliseconds 250   # para no saturar las webs
   $tmp = [IO.Path]::GetTempFileName()
   try {
-    & curl.exe -s -f -L --retry 1 --retry-delay 3 --connect-timeout 15 --max-time 40 -A $agente -o $tmp $url
+    $http = & curl.exe -s -f -L -w '%{http_code}' --retry 1 --retry-delay 3 --connect-timeout 15 --max-time 40 -A $agente -o $tmp $url
     $codigo = $LASTEXITCODE
     # 22 es que la web responde con un error (por ejemplo, la pagina ya no existe).
+    if ($codigo -eq 22 -and $http -match '^(404|410)$') { $script:FallosWeb[$web] = 0; throw 'PAGINA BORRADA' }
     if ($codigo -eq 22) { $script:FallosWeb[$web] = 0; throw "No se pudo descargar (curl $codigo)" }
     if ($codigo -ne 0) {
       $script:FallosWeb[$web] = 1 + $script:FallosWeb[$web]
@@ -45,9 +46,9 @@ function Test-Vigente($entrada, $clave) {
   if ($null -eq $entrada.datos) { return $edad -lt (14 + $reparto % 7) }
   $fechas = @([regex]::Matches((ConvertTo-Json $entrada.datos -Depth 5 -Compress), '20\d\d-\d\d-\d\d') | ForEach-Object { $_.Value })
   if ($fechas) {
-    $desde = $hoyD.ToString('yyyy-MM-dd'); $hasta = $hoyD.AddDays(3).ToString('yyyy-MM-dd')
-    # Lo que ocurre en los proximos dias se comprueba siempre, por si se cancela o cambia.
-    if ($fechas | Where-Object { $_ -ge $desde -and $_ -le $hasta }) { return $false }
+    # Lo que aun no ha pasado se comprueba cada dia, por si se cancela o cambia.
+    $desde = $hoyD.ToString('yyyy-MM-dd')
+    if ($clave -notlike 'imagen|*') { if ($fechas | Where-Object { $_ -ge $desde }) { return $false } }
     if (-not ($fechas | Where-Object { $_ -ge $desde })) { return $edad -lt (30 + $reparto % 15) }
   }
   $edad -lt (6 + $reparto % 5)
@@ -64,6 +65,8 @@ function Get-Ficha($url, [scriptblock]$extraer, $agente = 'Mozilla/5.0 (compatib
   $incompletaAntes = $script:Incompleta
   try { $html = Get-Texto $url $agente $codificacion }
   catch {
+    # Si la pagina ya no existe, el evento se ha retirado.
+    if ($_.Exception.Message -eq 'PAGINA BORRADA') { $script:Cache.Remove($clave); throw }
     # Si no se puede releer, vale lo que se leyo la ultima vez.
     if ($entrada) { $script:Incompleta = $incompletaAntes; return $entrada.datos }
     throw

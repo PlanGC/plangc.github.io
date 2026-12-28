@@ -19,6 +19,7 @@ $energia::SetThreadExecutionState([uint32]'0x80000001') | Out-Null
 . "$PSScriptRoot\lectores-salas.ps1"
 . "$PSScriptRoot\cartelera.ps1"
 . "$PSScriptRoot\imagenes.ps1"
+. "$PSScriptRoot\cambios.ps1"
 # -SoloCartelera: actualiza solo la cartelera de cine.
 if ($SoloCartelera) { Update-Cartelera; exit 0 }
 
@@ -259,6 +260,8 @@ function ConvertTo-Evento($ev, $fuente, $enlace) {
   if ($fin -lt $inicio) { $fin = $inicio }
   if ($fin -lt $hoy) { return }
   $titulo = ConvertTo-Limpio $ev.name
+  $estado = Get-Estado $titulo $ev.eventStatus
+  if ($estado) { $titulo = Remove-Estado $titulo }
   # Las agendas de cargos publicos no son actividades.
   if (-not $titulo -or $titulo -match '(?i)^agenda (del|de la) (alcalde|alcaldesa)|^agenda institucional') { return }
   $lugar = ConvertTo-Limpio (@($ev.location)[0].name)
@@ -266,10 +269,12 @@ function ConvertTo-Evento($ev, $fuente, $enlace) {
   if ($ev.url) { $enlace = [string]$ev.url }
   $tipo = Get-Correccion $titulo
   if (-not $tipo) { $tipo = if ($ev.tipo) { $ev.tipo } else { Get-Tipo $titulo } }
-  [pscustomobject]@{
+  $e = [pscustomobject]@{
     titulo = $titulo; tipo = $tipo; municipio = $fuente.municipio; lugar = $lugar
     fecha = $inicio; fechaFin = $fin; hora = $hora; precio = [string]$ev.precio; enlace = $enlace
   }
+  if ($estado) { $e | Add-Member -NotePropertyName estado -NotePropertyValue $estado }
+  $e
 }
 
 $fuentes = Get-Content "$PSScriptRoot\fuentes.json" -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -394,7 +399,6 @@ $script:LimiteFuente = $script:LimiteTotal
 $script:FallosWeb = @{}
 $unicos = @(Add-Imagenes $unicos $imagenes)
 Write-Output "$(Get-Date -Format HH:mm:ss) imagenes: $(@($unicos | Where-Object { $_.imagen }).Count) de $($unicos.Count)"
-$unicos = @(@($pasados) + $unicos | Sort-Object fecha, hora, titulo)
 Save-Cache
 # Los eventos conservados de antes pueden traer un tipo que ya no existe, o faltarles una correccion.
 foreach ($e in $unicos) {
@@ -402,6 +406,8 @@ foreach ($e in $unicos) {
   if ($corregido) { $e.tipo = $corregido } elseif ($e.tipo -notin $TiposValidos) { $e.tipo = Get-Tipo $e.titulo }
 }
 foreach ($e in $unicos) { $e.titulo = Format-Titulo $e.titulo }
+$unicos = @(Set-Cambios $unicos $anteriores)
+$unicos = @(@($pasados) + $unicos | Sort-Object fecha, hora, titulo)
 $js = "// Generado por actualizar.ps1 el $hoy. No editar a mano.`nconst EVENTOS = " + (ConvertTo-Json $unicos -Depth 4) + ";`n"
 [IO.File]::WriteAllText("$PSScriptRoot\eventos.js", $js, (New-Object Text.UTF8Encoding $false))
 Write-Output "Total: $($unicos.Count) eventos guardados en eventos.js"
