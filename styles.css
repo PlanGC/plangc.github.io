@@ -238,3 +238,7 @@ button.hora { border-color: transparent; }
 .ficha-peli .acciones { margin-top: 18px; flex-wrap: wrap; }
 .comprar { display: grid; place-items: center; flex: 1; min-height: 46px; padding: 8px 20px; background: var(--acento); color: #fff; border-radius: 12px; font-weight: 700; text-decoration: none; }
 .ficha-peli .nota { margin-top: 10px; }
+
+/* Mostrar pasados: en su propia fila, debajo de los demas filtros. */
+.filtros .casilla { flex: 1 0 100%; min-height: 32px; font-size: .9rem; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.solo-fecha[hidden] + button[type="reset"] { margin-top: 0; }

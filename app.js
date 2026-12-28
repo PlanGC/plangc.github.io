@@ -50,10 +50,25 @@ function activoEn(e, f) {
   return !e.dias || e.dias.includes(deIso(f).getDay());
 }
 
+// Las webs no publican la hora de fin: un acto se da por terminado unas horas después de empezar.
+const HORAS_DE_MARGEN = 3;
+function haPasado(e, f) {
+  const hoy = enDias(0);
+  if (f !== hoy) return f < hoy;
+  // Sin hora, o si dura varios días (la hora es la de apertura), vale hasta que acaba el día.
+  if (!/^\d{2}:\d{2}$/.test(e.hora || "") || e.horario || e.fechaFin !== e.fecha) return false;
+  const [h, m] = e.hora.split(":").map(Number);
+  const fin = deIso(f);
+  fin.setHours(h + HORAS_DE_MARGEN, m);
+  return new Date() >= fin;
+}
+// ¿Se muestra ese día? Lo pasado solo si se pide en los filtros.
+const visibleEn = (e, f) => activoEn(e, f) && (filtros.pasados.checked || !haPasado(e, f));
+
 function activoEntre(e, desde, hasta) {
   const fin = e.fechaFin < hasta ? e.fechaFin : hasta;
   for (let f = e.fecha > desde ? e.fecha : desde; f <= fin;) {
-    if (activoEn(e, f)) return true;
+    if (visibleEn(e, f)) return true;
     const d = deIso(f);
     d.setDate(d.getDate() + 1);
     f = iso(d);
@@ -75,7 +90,7 @@ function rangoFechas() {
       return dia === 0 ? [hoy, hoy] : [enDias(6 - dia), enDias(7 - dia)];
     }
     case "rango": return [filtros.desde.value || "0000", filtros.hasta.value || "9999"];
-    default: return [hoy, "9999"];
+    default: return [filtros.pasados.checked ? "0000" : hoy, "9999"];
   }
 }
 
@@ -318,7 +333,7 @@ function pintarCalendario(eventos) {
   const huecos = (mes.getDay() + 6) % 7; // la semana empieza en lunes
   for (let i = 0; i < huecos; i++) rejilla.append(el("span"));
   const total = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
-  const delDia = (f) => eventos.filter((e) => !esLargo(e) && activoEn(e, f));
+  const delDia = (f) => eventos.filter((e) => !esLargo(e) && visibleEn(e, f));
   for (let d = 1; d <= total; d++) {
     const f = iso(new Date(mes.getFullYear(), mes.getMonth(), d));
     const lista = delDia(f);
@@ -342,9 +357,10 @@ function pintarCalendario(eventos) {
 
   const lista = delDia(diaElegido);
   const detalle = el("div", "rejilla");
-  detalle.append(...(lista.length ? lista.map(tarjeta) : [vacio("No hay eventos este día.")]));
+  detalle.append(...(lista.length ? lista.map(tarjeta) : [vacio(diaElegido < enDias(0) && !filtros.pasados.checked
+    ? "Este día ya ha pasado. Marca «Mostrar pasados» para ver sus eventos." : "No hay eventos este día.")]));
   cont.append(barra, rejilla, el("h2", "dia", fechaLarga(diaElegido)), detalle);
-  const abiertos = eventos.filter((e) => esLargo(e) && activoEn(e, diaElegido));
+  const abiertos = eventos.filter((e) => esLargo(e) && visibleEn(e, diaElegido));
   if (abiertos.length) cont.append(plegableEnCurso("De larga duración abiertas ese día", abiertos));
 }
 // ---------- Coordinación ----------
@@ -368,8 +384,8 @@ function pintar() {
   let eventos = agruparEstrenos(filtrar(!enCalendario));
   ({ lista: pintarLista, mapa: pintarMapa, calendario: pintarCalendario })[vista](eventos);
   if (enCalendario) {
-    const m = iso(mes).slice(0, 7);
-    eventos = eventos.filter((e) => e.fecha.slice(0, 7) <= m && e.fechaFin.slice(0, 7) >= m);
+    const ultimo = iso(new Date(mes.getFullYear(), mes.getMonth() + 1, 0));
+    eventos = eventos.filter((e) => activoEntre(e, iso(mes), ultimo));
   }
   $("#contador").textContent =
     `${eventos.length} ${eventos.length === 1 ? "evento" : "eventos"}${enCalendario ? " este mes" : ""}`;
@@ -579,6 +595,17 @@ $("#filtros button[type=reset]").addEventListener("click", () => {
   decir("");
   pintarEntendido();
   setTimeout(pintar); // tras vaciarse los campos
+});
+
+// Al volver a la página pasado un rato, se quita lo que haya terminado mientras tanto.
+const tramo = () => Math.floor(Date.now() / 18e5); // medias horas
+let tramoPintado = tramo(), diaPintado = enDias(0);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || tramo() === tramoPintado) return;
+  if (diaElegido === diaPintado) diaElegido = enDias(0);
+  tramoPintado = tramo();
+  diaPintado = enDias(0);
+  pintar();
 });
 
 pintar();
