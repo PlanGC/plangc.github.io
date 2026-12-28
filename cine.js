@@ -79,6 +79,13 @@ const Cine = (() => {
     return caja;
   }
 
+  // Una línea por cine (o por película): el nombre a la izquierda y las horas al lado.
+  function fila(nombre, caja) {
+    const f = el("div", "fila-horas");
+    f.append(el("h4", "", nombre), caja);
+    return f;
+  }
+
   const detalles = (p) => [p.genero, p.duracion && `${p.duracion} min`].filter(Boolean).join(" · ");
 
   function tarjetaPelicula(p) {
@@ -92,7 +99,7 @@ const Cine = (() => {
     }
     for (const c of datos.cines) {
       const suyas = p.sesiones.filter((s) => s.c === c.id);
-      if (suyas.length) t.append(el("h4", "", c.nombre), horas(suyas, c, p));
+      if (suyas.length) t.append(fila(c.nombre, horas(suyas, c, p)));
     }
     return t;
   }
@@ -102,7 +109,7 @@ const Cine = (() => {
     t.append(el("h3", "", c.nombre), el("p", "lugar", `${c.direccion}, ${c.municipio}`), enlace("Web del cine y entradas", c.web, "web-cine"));
     for (const p of peliculas) {
       const suyas = p.sesiones.filter((s) => s.c === c.id);
-      if (suyas.length) t.append(el("h4", "", p.titulo), horas(suyas, c, p));
+      if (suyas.length) t.append(fila(p.titulo, horas(suyas, c, p)));
     }
     return t;
   }
