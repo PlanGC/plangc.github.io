@@ -2,6 +2,7 @@
 # Sin tildes a proposito (Windows PowerShell 5.1).
 
 $script:FallosWeb = @{}                 # fallos de red seguidos de cada web
+$script:EsperaWeb = @{}                 # segundos perdidos en cada web en toda la actualizacion
 $script:Incompleta = $false             # alguna pagina de la fuente actual no se pudo leer
 $script:LimiteFuente = [datetime]::MaxValue
 $script:LimiteTotal = [datetime]::MaxValue
@@ -9,6 +10,8 @@ $script:LimiteTotal = [datetime]::MaxValue
 function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)', $codificacion = [Text.Encoding]::UTF8) {
   $web = ([uri]$url).Host
   if ($script:FallosWeb[$web] -ge 3) { $script:Incompleta = $true; throw "$web no responde: se deja para manana" }
+  # Algunas webs dejan colgadas las peticiones si reciben muchas: no se insiste mas de minuto y medio.
+  if ($script:EsperaWeb[$web] -ge 90) { $script:Incompleta = $true; throw "$web va muy lenta: se deja para manana" }
   $ahora = Get-Date
   if ($ahora -gt $script:LimiteFuente -or $ahora -gt $script:LimiteTotal) { $script:Incompleta = $true; throw 'sin tiempo: se deja para manana' }
   Start-Sleep -Milliseconds 250   # para no saturar las webs
@@ -16,6 +19,8 @@ function Get-Texto($url, $agente = 'Mozilla/5.0 (compatible; PlanGC)', $codifica
   try {
     $http = & curl.exe -s -f -L -w '%{http_code}' --retry 1 --retry-delay 3 --connect-timeout 15 --max-time 40 -A $agente -o $tmp $url
     $codigo = $LASTEXITCODE
+    $segundos = ((Get-Date) - $ahora).TotalSeconds
+    if ($segundos -gt 15) { $script:EsperaWeb[$web] = $segundos + $script:EsperaWeb[$web] }
     # 22 es que la web responde con un error (por ejemplo, la pagina ya no existe).
     if ($codigo -eq 22 -and $http -match '^(404|410)$') { $script:FallosWeb[$web] = 0; throw 'PAGINA BORRADA' }
     if ($codigo -eq 22) { $script:FallosWeb[$web] = 0; throw "No se pudo descargar (curl $codigo)" }
@@ -46,9 +51,12 @@ function Test-Vigente($entrada, $clave) {
   if ($null -eq $entrada.datos) { return $edad -lt (14 + $reparto % 7) }
   $fechas = @([regex]::Matches((ConvertTo-Json $entrada.datos -Depth 5 -Compress), '20\d\d-\d\d-\d\d') | ForEach-Object { $_.Value })
   if ($fechas) {
-    # Lo que aun no ha pasado se comprueba cada dia, por si se cancela o cambia.
-    $desde = $hoyD.ToString('yyyy-MM-dd')
-    if ($clave -notlike 'imagen|*') { if ($fechas | Where-Object { $_ -ge $desde }) { return $false } }
+    # Por si se cancela o cambia: lo de las dos proximas semanas se comprueba cada dia y lo demas, cada tres.
+    $desde = $hoyD.ToString('yyyy-MM-dd'); $hasta = $hoyD.AddDays(14).ToString('yyyy-MM-dd')
+    if ($clave -notlike 'imagen|*') {
+      if ($fechas | Where-Object { $_ -ge $desde -and $_ -le $hasta }) { return $false }
+      if ($fechas | Where-Object { $_ -ge $desde }) { return $edad -lt 3 }
+    }
     if (-not ($fechas | Where-Object { $_ -ge $desde })) { return $edad -lt (30 + $reparto % 15) }
   }
   $edad -lt (6 + $reparto % 5)
