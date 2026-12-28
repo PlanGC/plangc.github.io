@@ -1,4 +1,5 @@
-﻿# Lee las webs de fuentes.json y genera eventos.js con los eventos de hoy en adelante.
+﻿# Lee las webs de fuentes.json y genera eventos.js con los eventos de hoy en adelante
+# y los de la ultima semana.
 # Este archivo se mantiene sin tildes a proposito (Windows PowerShell 5.1).
 # Con -Solo "municipio" se lee solo esa web y se conservan los demas eventos.
 param([int]$PorWeb = 80, [string]$Solo, [switch]$SoloHorarios, [switch]$SoloUbicaciones, [switch]$SoloCartelera)
@@ -17,6 +18,7 @@ $energia::SetThreadExecutionState([uint32]'0x80000001') | Out-Null
 . "$PSScriptRoot\ubicaciones.ps1"
 . "$PSScriptRoot\lectores-salas.ps1"
 . "$PSScriptRoot\cartelera.ps1"
+. "$PSScriptRoot\imagenes.ps1"
 # -SoloCartelera: actualiza solo la cartelera de cine.
 if ($SoloCartelera) { Update-Cartelera; exit 0 }
 
@@ -273,9 +275,14 @@ function ConvertTo-Evento($ev, $fuente, $enlace) {
 $fuentes = Get-Content "$PSScriptRoot\fuentes.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $todos = @()
 $anteriores = @()
+# Se conservan los eventos ya pasados durante una semana: cada dia sale lo de hace siete dias.
+$pasados = @()
+$semana = (Get-Date).AddDays(-7).ToString('yyyy-MM-dd')
 if (Test-Path "$PSScriptRoot\eventos.js") {
   $previoJs = (Get-Content "$PSScriptRoot\eventos.js" -Raw -Encoding UTF8) -replace '(?s)^.*?const EVENTOS = ', '' -replace ';\s*$', ''
-  $anteriores = @($previoJs | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.fechaFin -ge $hoy })
+  $guardadosJs = @($previoJs | ConvertFrom-Json | ForEach-Object { $_ })
+  $anteriores = @($guardadosJs | Where-Object { $_.fechaFin -ge $hoy })
+  $pasados = @($guardadosJs | Where-Object { $_.fechaFin -lt $hoy -and $_.fechaFin -gt $semana })
 }
 $activas = @($fuentes | Where-Object { $_.lector -ne 'pendiente' })
 if ($Solo) {
@@ -288,7 +295,7 @@ if ($Solo) {
 if ($SoloHorarios -or $SoloUbicaciones) {
   $activas = @()
   $previo = (Get-Content "$PSScriptRoot\eventos.js" -Raw -Encoding UTF8) -replace '(?s)^.*?const EVENTOS = ', '' -replace ';\s*$', ''
-  $todos = @($previo | ConvertFrom-Json | ForEach-Object { $_ })
+  $todos = @($previo | ConvertFrom-Json | ForEach-Object { $_ } | Where-Object { $_.fechaFin -ge $hoy })
 }
 # Para que siempre termine: tope total para las fuentes y tope por fuente.
 $script:LimiteTotal = (Get-Date).AddMinutes(90)
@@ -377,6 +384,12 @@ if (-not $todos.Count) { Write-Output 'No se ha obtenido ningun evento; eventos.
 $unicos = @(Remove-Duplicados $todos | Where-Object { $_.municipio -ne 'Fuera de la isla' } | Sort-Object fecha, hora, titulo)
 if (-not $SoloUbicaciones) { $unicos = @(Add-Horarios $unicos) }
 $unicos = @(Add-Ubicaciones $unicos)
+$unicos = @(Set-EnlacesBuenos $unicos)
+$script:LimiteTotal = (Get-Date).AddMinutes(20)
+$script:LimiteFuente = $script:LimiteTotal
+$script:FallosWeb = @{}
+$unicos = @(Add-Imagenes $unicos)
+$unicos = @(@($pasados) + $unicos | Sort-Object fecha, hora, titulo)
 Save-Cache
 # Los eventos conservados de antes pueden traer un tipo que ya no existe, o faltarles una correccion.
 foreach ($e in $unicos) {

@@ -124,7 +124,7 @@ function Set-FechasDelTexto($evento, $html) {
 # Anade los datos de horario a cada evento de varios dias.
 function Add-Horarios($eventos) {
   foreach ($e in $eventos) {
-    if ($e.fechaFin -gt $e.fecha -and $e.enlace -notmatch 'grancanaria\.com/turismo|calendario-de-eventos') {
+    if ($e.fechaFin -gt $e.fecha -and "$($e.enlace) $($e.fuente)" -notmatch 'grancanaria\.com/turismo|calendario-de-eventos') {
       try {
         $h = Get-Ficha $e.enlace -clave "horario|$($e.enlace)|$($e.fecha)|$($e.fechaFin)" -extraer {
           param($html)

@@ -238,7 +238,13 @@ button.hora { border-color: transparent; }
 .ficha-peli .acciones { margin-top: 18px; flex-wrap: wrap; }
 .comprar { display: grid; place-items: center; flex: 1; min-height: 46px; padding: 8px 20px; background: var(--acento); color: #fff; border-radius: 12px; font-weight: 700; text-decoration: none; }
 .ficha-peli .nota { margin-top: 10px; }
-
-/* Mostrar pasados: en su propia fila, debajo de los demas filtros. */
-.filtros .casilla { flex: 1 0 100%; min-height: 32px; font-size: .9rem; font-weight: 400; letter-spacing: normal; text-transform: none; }
 .solo-fecha[hidden] + button[type="reset"] { margin-top: 0; }
+
+/* Imagenes: arriba en los eventos, carátula a un lado en las peliculas. */
+.foto { display: block; width: calc(100% + 40px); max-width: none; height: 180px; margin: -18px -18px 14px -22px; object-fit: cover; object-position: center 25%; background: var(--campo); }
+.globo .foto { display: none; }
+.caratula { float: left; width: 92px; aspect-ratio: 2 / 3; margin: 0 14px 10px 0; object-fit: cover; border-radius: 10px; background: var(--campo); }
+.peli h4 { clear: both; }
+.ficha-peli .caratula { width: 120px; }
+.ficha-peli .sesion, .ficha-peli .acciones { clear: both; }
+.peliculas .mini { width: 38px; aspect-ratio: 2 / 3; margin-right: 10px; object-fit: cover; vertical-align: middle; border-radius: 5px; background: var(--campo); }

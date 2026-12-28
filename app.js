@@ -50,25 +50,25 @@ function activoEn(e, f) {
   return !e.dias || e.dias.includes(deIso(f).getDay());
 }
 
-// Las webs no publican la hora de fin: un acto se da por terminado unas horas después de empezar.
+// Se conserva la última semana: cada día desaparece lo de hace siete días.
+const DIAS_GUARDADOS = 7;
+// Las webs no publican la hora de fin: un acto de hoy se da por terminado unas horas después de empezar.
 const HORAS_DE_MARGEN = 3;
-function haPasado(e, f) {
-  const hoy = enDias(0);
-  if (f !== hoy) return f < hoy;
+function terminado(e, f) {
   // Sin hora, o si dura varios días (la hora es la de apertura), vale hasta que acaba el día.
-  if (!/^\d{2}:\d{2}$/.test(e.hora || "") || e.horario || e.fechaFin !== e.fecha) return false;
+  if (f !== enDias(0) || !/^\d{2}:\d{2}$/.test(e.hora || "") || e.horario || e.fechaFin !== e.fecha) return false;
   const [h, m] = e.hora.split(":").map(Number);
   const fin = deIso(f);
   fin.setHours(h + HORAS_DE_MARGEN, m);
   return new Date() >= fin;
 }
-// ¿Se muestra ese día? Lo pasado solo si se pide en los filtros.
-const visibleEn = (e, f) => activoEn(e, f) && (filtros.pasados.checked || !haPasado(e, f));
+const visibleEn = (e, f) => f > enDias(-DIAS_GUARDADOS) && activoEn(e, f);
 
-function activoEntre(e, desde, hasta) {
+// Al mirar de hoy en adelante no se cuenta lo que ya ha terminado.
+function activoEntre(e, desde, hasta, conTerminados = desde < enDias(0)) {
   const fin = e.fechaFin < hasta ? e.fechaFin : hasta;
   for (let f = e.fecha > desde ? e.fecha : desde; f <= fin;) {
-    if (visibleEn(e, f)) return true;
+    if (visibleEn(e, f) && (conTerminados || !terminado(e, f))) return true;
     const d = deIso(f);
     d.setDate(d.getDate() + 1);
     f = iso(d);
@@ -90,7 +90,7 @@ function rangoFechas() {
       return dia === 0 ? [hoy, hoy] : [enDias(6 - dia), enDias(7 - dia)];
     }
     case "rango": return [filtros.desde.value || "0000", filtros.hasta.value || "9999"];
-    default: return [filtros.pasados.checked ? "0000" : hoy, "9999"];
+    default: return [hoy, "9999"];
   }
 }
 
@@ -136,6 +136,16 @@ function el(tag, clase, texto) {
   return n;
 }
 
+// Imagen de fuera: se carga al acercarse y, si falla, desaparece.
+function foto(url, clase) {
+  if (!/^https:\/\//i.test(url || "")) return "";
+  const i = el("img", clase);
+  i.loading = "lazy"; i.decoding = "async"; i.alt = ""; i.referrerPolicy = "no-referrer";
+  i.onerror = () => i.remove();
+  i.src = url;
+  return i;
+}
+
 // Los estrenos de cine de un mismo día se muestran juntos en una sola tarjeta.
 function agruparEstrenos(eventos) {
   const porDia = new Map();
@@ -144,11 +154,11 @@ function agruparEstrenos(eventos) {
     if (e.lugar !== "En cines" || e.propio) { salida.push(e); continue; }
     let grupo = porDia.get(e.fecha);
     if (!grupo) {
-      grupo = { ...e, enlace: "", peliculas: [] };
+      grupo = { ...e, enlace: "", imagen: "", peliculas: [] };
       porDia.set(e.fecha, grupo);
       salida.push(grupo);
     }
-    grupo.peliculas.push({ titulo: e.titulo.replace(/^Estreno:\s*/, ""), enlace: e.enlace });
+    grupo.peliculas.push({ titulo: e.titulo.replace(/^Estreno:\s*/, ""), enlace: e.enlace, imagen: e.imagen });
     grupo.titulo = grupo.peliculas.length === 1 ? "Estreno de cine" : `Estrenos de cine (${grupo.peliculas.length})`;
   }
   return salida;
@@ -160,7 +170,7 @@ function tarjeta(e) {
   const etiquetas = el("div", "etiquetas");
   etiquetas.append(el("span", "tipo", TIPOS[e.tipo].nombre));
   if (e.propio) etiquetas.append(el("span", "mio", "Solo tú"));
-  t.append(etiquetas, el("h3", "", e.titulo));
+  t.append(foto(e.imagen, "foto"), etiquetas, el("h3", "", e.titulo));
   const cuando = [
     e.fechaFin !== e.fecha ? `Del ${fechaCorta(e.fecha)} al ${fechaCorta(e.fechaFin)}` : "",
     e.horario ? "" : e.hora, e.precio,
@@ -179,6 +189,7 @@ function tarjeta(e) {
         a.href = p.enlace; a.target = "_blank"; a.rel = "noopener noreferrer";
         li.append(a);
       } else li.textContent = p.titulo;
+      li.prepend(foto(p.imagen, "mini"));
       lista.append(li);
     }
     t.append(lista);
@@ -186,7 +197,7 @@ function tarjeta(e) {
 
   const pie = el("div", "pie");
   if (/^https?:\/\//i.test(e.enlace || "")) {
-    const a = el("a", "principal", "Más información");
+    const a = el("a", "principal", /^https:\/\/www\.google\.com\/search/.test(e.enlace) ? "Buscar información" : "Más información");
     a.href = e.enlace; a.target = "_blank"; a.rel = "noopener noreferrer";
     pie.append(a);
   }
@@ -357,8 +368,8 @@ function pintarCalendario(eventos) {
 
   const lista = delDia(diaElegido);
   const detalle = el("div", "rejilla");
-  detalle.append(...(lista.length ? lista.map(tarjeta) : [vacio(diaElegido < enDias(0) && !filtros.pasados.checked
-    ? "Este día ya ha pasado. Marca «Mostrar pasados» para ver sus eventos." : "No hay eventos este día.")]));
+  detalle.append(...(lista.length ? lista.map(tarjeta) : [vacio(diaElegido <= enDias(-DIAS_GUARDADOS)
+    ? "Solo se guardan los eventos de la última semana." : "No hay eventos este día.")]));
   cont.append(barra, rejilla, el("h2", "dia", fechaLarga(diaElegido)), detalle);
   const abiertos = eventos.filter((e) => esLargo(e) && visibleEn(e, diaElegido));
   if (abiertos.length) cont.append(plegableEnCurso("De larga duración abiertas ese día", abiertos));
@@ -385,7 +396,7 @@ function pintar() {
   ({ lista: pintarLista, mapa: pintarMapa, calendario: pintarCalendario })[vista](eventos);
   if (enCalendario) {
     const ultimo = iso(new Date(mes.getFullYear(), mes.getMonth() + 1, 0));
-    eventos = eventos.filter((e) => activoEntre(e, iso(mes), ultimo));
+    eventos = eventos.filter((e) => activoEntre(e, iso(mes), ultimo, true));
   }
   $("#contador").textContent =
     `${eventos.length} ${eventos.length === 1 ? "evento" : "eventos"}${enCalendario ? " este mes" : ""}`;

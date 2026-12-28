@@ -48,7 +48,7 @@ const Cine = (() => {
       document.body.append(ventana);
     }
     const cuerpo = el("div");
-    cuerpo.append(el("h3", "", p.titulo), el("p", "lugar", detalles(p)));
+    cuerpo.append(foto(p.imagen, "caratula"), el("h3", "", p.titulo), el("p", "lugar", detalles(p)));
     if (s) cuerpo.append(el("p", "sesion", [cine.nombre, fechaLarga(s.f), s.h, s.v].filter(Boolean).join(" · ")));
     cuerpo.append(el("p", "sinopsis", p.sinopsis || "Sin sinopsis publicada."));
     const botones = el("div", "acciones");
@@ -83,7 +83,7 @@ const Cine = (() => {
 
   function tarjetaPelicula(p) {
     const t = el("article", "tarjeta peli");
-    t.append(el("h3", "", p.titulo), el("p", "lugar", detalles(p)));
+    t.append(foto(p.imagen, "caratula"), el("h3", "", p.titulo), el("p", "lugar", detalles(p)));
     if (p.sinopsis) {
       const b = el("button", "ver-sinopsis", "Sinopsis");
       b.type = "button";
