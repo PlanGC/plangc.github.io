@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2026-12-27. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-28. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
@@ -326,18 +326,6 @@ const EVENTOS = [
         "lng":  -15.414094
     },
     {
-        "titulo":  "Disparate - Un espectáculo de Omayra Cazorla",
-        "tipo":  "teatro",
-        "municipio":  "Arucas",
-        "lugar":  "Nuevo Teatro Viejo",
-        "fecha":  "2026-12-27",
-        "fechaFin":  "2026-12-27",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://entrees.es/evento/ext/disparate-un-espectaculo-de-omayra-cazorla-en-gran-canaria-entradas",
-        "fuente":  "https://entrees.es"
-    },
-    {
         "titulo":  "Gran Canaria O-Meeting",
         "tipo":  "deporte",
         "municipio":  "Varios municipios",
@@ -360,72 +348,6 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "http://www.grancanaria.com/turismo/es/agenda/agenda/?r=event%2Fview\u0026event=11678\u0026id=4066\u0026L=0",
         "fuente":  "https://www.grancanaria.com/turismo/es/agenda/agenda/"
-    },
-    {
-        "titulo":  "Mercado Agrícola",
-        "tipo":  "ferias",
-        "municipio":  "Gáldar",
-        "lugar":  "Plaza de Santiago",
-        "fecha":  "2026-12-27",
-        "fechaFin":  "2026-12-27",
-        "hora":  "09:00",
-        "precio":  "",
-        "enlace":  "https://www.galdar.es/events/mercado-agricola-27dic26/",
-        "fuente":  "https://www.galdar.es",
-        "lat":  28.145007,
-        "lng":  -15.655445
-    },
-    {
-        "titulo":  "Taller infantil: Diario de deseos",
-        "tipo":  "talleres",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-27",
-        "fechaFin":  "2026-12-27",
-        "hora":  "11:00",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/taller-infantil-diario-de-deseos",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887
-    },
-    {
-        "titulo":  "Blancanieves, más allá del espejo",
-        "tipo":  "teatro",
-        "municipio":  "Telde",
-        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
-        "fecha":  "2026-12-27",
-        "fechaFin":  "2026-12-27",
-        "hora":  "12:00",
-        "precio":  "",
-        "enlace":  "https://teldecultura.org/events/blancanieves-mas-alla-del-espejo/",
-        "fuente":  "https://teldecultura.org"
-    },
-    {
-        "titulo":  "DJ Aarón Álamo | Los Salvapantallas",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-27",
-        "fechaFin":  "2026-12-27",
-        "hora":  "12:00",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/dj-aaron-alamo-los-salvapantallas",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887
-    },
-    {
-        "titulo":  "Swingstar en Telde",
-        "tipo":  "musica",
-        "municipio":  "Telde",
-        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
-        "fecha":  "2026-12-27",
-        "fechaFin":  "2026-12-27",
-        "hora":  "19:00",
-        "precio":  "",
-        "enlace":  "https://teldecultura.org/events/swingstar-en-telde/",
-        "fuente":  "https://teldecultura.org"
     },
     {
         "titulo":  "Blancanieves más allá del espejo",
@@ -482,6 +404,20 @@ const EVENTOS = [
         "lng":  -15.478644
     },
     {
+        "titulo":  "Chiquiplan en Navidad - La banda",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "Plaza de La Banda",
+        "fecha":  "2026-12-28",
+        "fechaFin":  "2026-12-28",
+        "hora":  "17:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/chiquiplan-en-navidad-la-banda/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.908542,
+        "lng":  -15.415764
+    },
+    {
         "titulo":  "Invierno",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -520,6 +456,20 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000054151/",
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/"
+    },
+    {
+        "titulo":  "Chiquiplan en Navidad - Vargas",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "Local Social de El Edén - Vargas",
+        "fecha":  "2026-12-29",
+        "fechaFin":  "2026-12-29",
+        "hora":  "11:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/chiquiplan-en-navidad-vargas/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.891797,
+        "lng":  -15.399354
     },
     {
         "titulo":  "Navidad circense",
@@ -618,6 +568,20 @@ const EVENTOS = [
         "fuente":  "https://salainsulardeteatro.com/programacion/",
         "lat":  28.107312,
         "lng":  -15.420745
+    },
+    {
+        "titulo":  "Chiquiplan en Navidad - Poligono de Arinaga",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "Plaza Polígono Residencial de Arinaga",
+        "fecha":  "2026-12-30",
+        "fechaFin":  "2026-12-30",
+        "hora":  "17:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/chiquiplan-en-navidad-poligono-de-arinaga/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.872574,
+        "lng":  -15.422842
     },
     {
         "titulo":  "Los viajes de Flip",
@@ -750,6 +714,46 @@ const EVENTOS = [
         "fuente":  "https://teldecultura.org"
     },
     {
+        "titulo":  "Fiesta de Año Nuevo - Recinto Ferial",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2026-12-31",
+        "hora":  "00:30",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/fiesta-de-ano-nuevo-recinto-ferial/",
+        "fuente":  "https://aguimes.es"
+    },
+    {
+        "titulo":  "Chiquiplan en Navidad - Arinaga",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "Avenida Polizón",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2026-12-31",
+        "hora":  "10:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/chiquiplan-en-navidad-arinaga/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.857231,
+        "lng":  -15.394164
+    },
+    {
+        "titulo":  "Último Tardeo del año",
+        "tipo":  "otros",
+        "municipio":  "Agüimes",
+        "lugar":  "",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2026-12-31",
+        "hora":  "14:30",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/ultimo-tardeo-del-ano/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.855415,
+        "lng":  -15.394248
+    },
+    {
         "titulo":  "Fiesta de Nochevieja",
         "tipo":  "fiestas",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -762,6 +766,20 @@ const EVENTOS = [
         "fuente":  "https://www.lpacultura.com/events",
         "lat":  28.139845,
         "lng":  -15.428887
+    },
+    {
+        "titulo":  "Fiesta de fin de año - Agüimes",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "Plaza del Rosario",
+        "fecha":  "2026-12-31",
+        "fechaFin":  "2026-12-31",
+        "hora":  "23:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/fiesta-de-fin-de-ano-aguimes/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.906978,
+        "lng":  -15.44692
     },
     {
         "titulo":  "Campanadas Fin de año",
@@ -926,6 +944,20 @@ const EVENTOS = [
         "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos"
     },
     {
+        "titulo":  "Chiquiplan en Navidad - La Goleta",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "Plaza La Goleta",
+        "fecha":  "2027-01-02",
+        "fechaFin":  "2027-01-02",
+        "hora":  "10:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/chiquiplan-en-navidad-la-goleta/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.88385,
+        "lng":  -15.440651
+    },
+    {
         "titulo":  "Taller: Estampación textil",
         "tipo":  "talleres",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -1024,6 +1056,20 @@ const EVENTOS = [
         "lng":  -15.449014
     },
     {
+        "titulo":  "Chiquiplan en Navidad - Cruce de Arinaga",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "",
+        "fecha":  "2027-01-03",
+        "fechaFin":  "2027-01-03",
+        "hora":  "11:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/chiquiplan-en-navidad-cruce-de-arinaga/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.878609,
+        "lng":  -15.433725
+    },
+    {
         "titulo":  "Taller infantil: Los Reyes Magos",
         "tipo":  "talleres",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -1064,6 +1110,18 @@ const EVENTOS = [
         "fuente":  "https://www.udlaspalmas.es/partidos",
         "lat":  28.100234,
         "lng":  -15.456725
+    },
+    {
+        "titulo":  "Chiquiplan en Navidad - Arinaga",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "",
+        "fecha":  "2027-01-04",
+        "fechaFin":  "2027-01-04",
+        "hora":  "10:00",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/chiquiplan-en-navidad-arinaga-2/",
+        "fuente":  "https://aguimes.es"
     },
     {
         "titulo":  "Bricomagia navideña",
@@ -1108,6 +1166,20 @@ const EVENTOS = [
         "lng":  -15.428737
     },
     {
+        "titulo":  "Llegada de los Reyes Magos.",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "",
+        "fecha":  "2027-01-05",
+        "fechaFin":  "2027-01-05",
+        "hora":  "14:30",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/llegada-de-los-reyes-magos-2/",
+        "fuente":  "https://aguimes.es",
+        "lat":  27.855415,
+        "lng":  -15.394248
+    },
+    {
         "titulo":  "Gran Cabalgata SSMM Reyes Magos de Oriente",
         "tipo":  "fiestas",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -1118,6 +1190,18 @@ const EVENTOS = [
         "precio":  "",
         "enlace":  "https://www.lpacultura.com/events/2422-gran-cabalgata-ssmm-reyes-magos-de-oriente",
         "fuente":  "https://www.lpacultura.com/events"
+    },
+    {
+        "titulo":  "Magna cabalgata de reyes",
+        "tipo":  "fiestas",
+        "municipio":  "Agüimes",
+        "lugar":  "",
+        "fecha":  "2027-01-05",
+        "fechaFin":  "2027-01-05",
+        "hora":  "19:30",
+        "precio":  "",
+        "enlace":  "https://aguimes.es/events/magna-cabalgata-de-reyes/",
+        "fuente":  "https://aguimes.es"
     },
     {
         "titulo":  "Estreno: As augas",
@@ -2276,6 +2360,18 @@ const EVENTOS = [
         "lng":  -15.418301
     },
     {
+        "titulo":  "Con Tres Dedos de Frente",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "El Aparte Espacio Creativo",
+        "fecha":  "2027-01-23",
+        "fechaFin":  "2027-01-23",
+        "hora":  "20:00",
+        "precio":  "",
+        "enlace":  "https://www.elaparte.com/programacion/",
+        "fuente":  "https://www.elaparte.com/programacion/"
+    },
+    {
         "titulo":  "Conferencia ¿Qué futuro quieres para tus hijos?",
         "tipo":  "cultura",
         "municipio":  "Telde",
@@ -2372,6 +2468,20 @@ const EVENTOS = [
         "fuente":  "https://teror.es",
         "lat":  28.05937,
         "lng":  -15.548537
+    },
+    {
+        "titulo":  "Jam Session",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Buenos Aires Jazz Café",
+        "fecha":  "2027-01-28",
+        "fechaFin":  "2027-01-28",
+        "hora":  "21:00",
+        "precio":  "10 €",
+        "enlace":  "https://www.buenosairesjazzcafe.com/eventos/jam-session-8/",
+        "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
+        "lat":  28.101315,
+        "lng":  -15.412634
     },
     {
         "titulo":  "Estreno: Carlos Saura, ese niño de la fotografía",
@@ -2545,6 +2655,20 @@ const EVENTOS = [
         "hora":  "21:00",
         "precio":  "10 €",
         "enlace":  "https://www.buenosairesjazzcafe.com/eventos/fran-rodriguez/",
+        "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
+        "lat":  28.101315,
+        "lng":  -15.412634
+    },
+    {
+        "titulo":  "Lucho Guarnizo",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Buenos Aires Jazz Café",
+        "fecha":  "2027-01-29",
+        "fechaFin":  "2027-01-29",
+        "hora":  "23:00",
+        "precio":  "",
+        "enlace":  "https://www.buenosairesjazzcafe.com/eventos/lucho-guarnizo-4/",
         "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
         "lat":  28.101315,
         "lng":  -15.412634

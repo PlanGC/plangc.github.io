@@ -24,6 +24,11 @@
                                                                                     "lng":  null,
                                                                                     "visto":  "2026-12-26"
                                                                                 },
+    "Avenida Polizón|Agüimes":  {
+                                    "lat":  27.857231,
+                                    "lng":  -15.394164,
+                                    "origen":  "direccion"
+                                },
     "Base Naval|Las Palmas de Gran Canaria":  {
                                                   "lat":  28.135145,
                                                   "lng":  -15.428737,
@@ -199,6 +204,36 @@
                                                                                                                                                              "lng":  null,
                                                                                                                                                              "visto":  "2026-12-23"
                                                                                                                                                          },
+    "https://aguimes.es/events/chiquiplan-en-navidad-arinaga-2/|CHIQUIPLAN EN NAVIDAD - ARINAGA":  {
+                                                                                                       "lat":  null,
+                                                                                                       "lng":  null,
+                                                                                                       "visto":  "2026-12-28"
+                                                                                                   },
+    "https://aguimes.es/events/chiquiplan-en-navidad-cruce-de-arinaga/|CHIQUIPLAN EN NAVIDAD - CRUCE DE ARINAGA":  {
+                                                                                                                       "lat":  27.878609,
+                                                                                                                       "lng":  -15.433725,
+                                                                                                                       "origen":  "coordenadas"
+                                                                                                                   },
+    "https://aguimes.es/events/fiesta-de-ano-nuevo-recinto-ferial/|FIESTA DE AÑO NUEVO - RECINTO FERIAL":  {
+                                                                                                               "lat":  null,
+                                                                                                               "lng":  null,
+                                                                                                               "visto":  "2026-12-28"
+                                                                                                           },
+    "https://aguimes.es/events/llegada-de-los-reyes-magos-2/|LLEGADA DE LOS REYES MAGOS.":  {
+                                                                                                "lat":  27.855415,
+                                                                                                "lng":  -15.394248,
+                                                                                                "origen":  "coordenadas"
+                                                                                            },
+    "https://aguimes.es/events/magna-cabalgata-de-reyes/|MAGNA CABALGATA DE REYES":  {
+                                                                                         "lat":  null,
+                                                                                         "lng":  null,
+                                                                                         "visto":  "2026-12-28"
+                                                                                     },
+    "https://aguimes.es/events/ultimo-tardeo-del-ano/|ÚLTIMO TARDEO DEL AÑO":  {
+                                                                                   "lat":  27.855415,
+                                                                                   "lng":  -15.394248,
+                                                                                   "origen":  "coordenadas"
+                                                                               },
     "https://ingenio.es/events/visita-al-parque-sur-de-maspalomas-%c2%b7-san-bartolome-de-tirajana/|Visita al Parque Sur de Maspalomas · San Bartolomé de Tirajana":  {
                                                                                                                                                                           "lat":  null,
                                                                                                                                                                           "lng":  null,
@@ -324,6 +359,11 @@
                                                                                   "lng":  null,
                                                                                   "visto":  "2026-12-23"
                                                                               },
+    "Local Social de El Edén - Vargas|Agüimes":  {
+                                                     "lat":  27.891797,
+                                                     "lng":  -15.399354,
+                                                     "origen":  "coordenadas"
+                                                 },
     "Maspalomas|San Bartolomé de Tirajana":  {
                                                  "lat":  27.752773,
                                                  "lng":  -15.597083,
@@ -354,6 +394,11 @@
                                                                                             "lng":  -15.428887,
                                                                                             "origen":  "coordenadas"
                                                                                         },
+    "Plaza de La Banda|Agüimes":  {
+                                      "lat":  27.908542,
+                                      "lng":  -15.415764,
+                                      "origen":  "coordenadas"
+                                  },
     "Plaza de la Música|Las Palmas de Gran Canaria":  {
                                                           "lat":  28.129794,
                                                           "lng":  -15.449878,
@@ -374,6 +419,21 @@
                                      "lng":  -15.655445,
                                      "origen":  "coordenadas"
                                  },
+    "Plaza del Rosario|Agüimes":  {
+                                      "lat":  27.906978,
+                                      "lng":  -15.44692,
+                                      "origen":  "direccion"
+                                  },
+    "Plaza La Goleta|Agüimes":  {
+                                    "lat":  27.88385,
+                                    "lng":  -15.440651,
+                                    "origen":  "coordenadas"
+                                },
+    "Plaza Polígono Residencial de Arinaga|Agüimes":  {
+                                                          "lat":  27.872574,
+                                                          "lng":  -15.422842,
+                                                          "origen":  "coordenadas"
+                                                      },
     "Puerto Rico|Mogán":  {
                               "lat":  27.786597,
                               "lng":  -15.711777,
