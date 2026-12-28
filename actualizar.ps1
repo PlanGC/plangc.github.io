@@ -277,11 +277,13 @@ $todos = @()
 $anteriores = @()
 # Se conservan los eventos ya pasados durante una semana: cada dia sale lo de hace siete dias.
 $pasados = @()
+$imagenes = @{}
 $semana = (Get-Date).AddDays(-7).ToString('yyyy-MM-dd')
 if (Test-Path "$PSScriptRoot\eventos.js") {
   $previoJs = (Get-Content "$PSScriptRoot\eventos.js" -Raw -Encoding UTF8) -replace '(?s)^.*?const EVENTOS = ', '' -replace ';\s*$', ''
   $guardadosJs = @($previoJs | ConvertFrom-Json | ForEach-Object { $_ })
   $anteriores = @($guardadosJs | Where-Object { $_.fechaFin -ge $hoy })
+  foreach ($e in $guardadosJs) { if ($e.imagen) { $imagenes[$e.enlace] = $e.imagen } }
   $pasados = @($guardadosJs | Where-Object { $_.fechaFin -lt $hoy -and $_.fechaFin -gt $semana })
 }
 $activas = @($fuentes | Where-Object { $_.lector -ne 'pendiente' })
@@ -383,12 +385,15 @@ if (-not $todos.Count) { Write-Output 'No se ha obtenido ningun evento; eventos.
 # Los partidos que se juegan fuera de la isla no se muestran.
 $unicos = @(Remove-Duplicados $todos | Where-Object { $_.municipio -ne 'Fuera de la isla' } | Sort-Object fecha, hora, titulo)
 if (-not $SoloUbicaciones) { $unicos = @(Add-Horarios $unicos) }
+Write-Output "$(Get-Date -Format HH:mm:ss) horarios listos"
 $unicos = @(Add-Ubicaciones $unicos)
+Write-Output "$(Get-Date -Format HH:mm:ss) ubicaciones listas"
 $unicos = @(Set-EnlacesBuenos $unicos)
-$script:LimiteTotal = (Get-Date).AddMinutes(20)
+$script:LimiteTotal = (Get-Date).AddMinutes(8)
 $script:LimiteFuente = $script:LimiteTotal
 $script:FallosWeb = @{}
-$unicos = @(Add-Imagenes $unicos)
+$unicos = @(Add-Imagenes $unicos $imagenes)
+Write-Output "$(Get-Date -Format HH:mm:ss) imagenes: $(@($unicos | Where-Object { $_.imagen }).Count) de $($unicos.Count)"
 $unicos = @(@($pasados) + $unicos | Sort-Object fecha, hora, titulo)
 Save-Cache
 # Los eventos conservados de antes pueden traer un tipo que ya no existe, o faltarles una correccion.

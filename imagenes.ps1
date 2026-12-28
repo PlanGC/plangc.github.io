@@ -49,8 +49,13 @@ function Find-Imagen($html, $pagina) {
   $url
 }
 
-function Add-Imagenes($eventos) {
+# $previas: imagen ya conocida de cada enlace. Solo se abren las paginas de los eventos nuevos.
+function Add-Imagenes($eventos, $previas = @{}) {
   foreach ($e in $eventos) {
+    if ($e.enlace -and $previas[$e.enlace]) {
+      $e | Add-Member -NotePropertyName imagen -NotePropertyValue $previas[$e.enlace] -Force
+      continue
+    }
     # Las paginas comunes a muchos eventos no tienen la imagen de cada uno.
     if (-not $e.enlace -or $e.enlace -eq $e.fuente -or $e.enlace -match 'grancanaria\.com/turismo|google\.com/search|/partidos/|calendario-de-eventos') { continue }
     try {
