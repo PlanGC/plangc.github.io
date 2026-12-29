@@ -266,5 +266,5 @@ button.hora { border-color: transparent; }
 .ficha-cine .cuando-cine { color: var(--acento); font-weight: 700; font-size: .78rem; }
 .ficha-cine .lugar { color: var(--suave); font-size: .75rem; }
 .ficha-cine:hover strong { text-decoration: underline; }
-.saltos-cine { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.saltos-cine { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; flex: 1 1 100%; }
 .saltos-cine button { min-height: 34px; padding: 2px 12px; font-size: .85rem; color: var(--acento); }
