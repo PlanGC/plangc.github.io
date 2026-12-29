@@ -1,8 +1,8 @@
-// Generado por actualizar.ps1 el 2026-12-28. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-29. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Castillo de Mata",
         "fecha":  "2026-05-23",
@@ -83,7 +83,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "¡Abrimos plazas para el Club de lectura de Fantasía y Ciencia Ficción de las Bibliotecas Municipales de Telde!",
-        "tipo":  "cultura",
+        "tipo":  "talleres",
         "municipio":  "Telde",
         "lugar":  "",
         "fecha":  "2026-12-03",
@@ -237,7 +237,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Exposición Rincones y Paisaje vs un Mundo Oscuro",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Arucas",
         "lugar":  "",
         "fecha":  "2026-12-09",
@@ -263,7 +263,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "La Atalaya acoge la exposición ‘Gran Canaria, 21 luces’",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Santa Brígida",
         "lugar":  "Espacio Juan Sixto Muñoz",
         "fecha":  "2026-12-09",
@@ -303,7 +303,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Año cero: El nacimiento de Cristo",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-25",
@@ -316,7 +316,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Detective Conan: El caso especial número 30",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-25",
@@ -329,7 +329,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Jumanji: Mundo abierto",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-25",
@@ -342,7 +342,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Oca",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-25",
@@ -355,7 +355,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Puedes verlo todo",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-25",
@@ -368,7 +368,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Sucederá esta noche",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-25",
@@ -803,7 +803,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: BTS World Tour \u0027Arirang\u0027 In Jakarta: Live Viewing",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-29",
@@ -828,21 +828,6 @@ const EVENTOS = [
         "lat":  27.891797,
         "lng":  -15.399354,
         "imagen":  "https://aguimes.es/wp-content/uploads/2023/12/Paje-.webp"
-    },
-    {
-        "titulo":  "Navidad circense",
-        "tipo":  "teatro",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Biblioteca Municipal Josefina de La Torre",
-        "fecha":  "2026-12-29",
-        "fechaFin":  "2026-12-29",
-        "hora":  "11:00",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/2470-navidad-circense",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.132376,
-        "lng":  -15.442644,
-        "imagen":  "https://lpacultura.com/storage/events/j62dekYzq8NJi0Fn51I1m0u4wkCNlHIm7YSU3Jc8.jpg"
     },
     {
         "titulo":  "Los viajes de Flip",
@@ -1038,7 +1023,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Silvesterkonzert live im Kino - Berliner Philharmoniker",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2026-12-31",
@@ -1118,7 +1103,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Último Tardeo del año",
-        "tipo":  "otros",
+        "tipo":  "fiestas",
         "municipio":  "Agüimes",
         "lugar":  "",
         "fecha":  "2026-12-31",
@@ -1192,7 +1177,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Angry Birds 3: La película",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1205,7 +1190,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Cobarde",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1218,7 +1203,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: El mar",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1231,7 +1216,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Ink. El escándalo es noticia",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1244,7 +1229,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Noviembre 1963",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1257,7 +1242,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Perfectos conocidos",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1270,7 +1255,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Pinocho desatado",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1283,7 +1268,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Vaya tropa",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-01",
@@ -1321,6 +1306,33 @@ const EVENTOS = [
         "lat":  28.130213,
         "lng":  -15.449014,
         "imagen":  "https://api.auditorioteatrolaspalmasgc.es/storage/42717/conversions/fUgk6kG4QAp8TBtIKhkm-thumb.jpg"
+    },
+    {
+        "titulo":  "Fabiola Trujillo - 20 Aniversario",
+        "tipo":  "musica",
+        "municipio":  "Arucas",
+        "lugar":  "",
+        "fecha":  "2027-01-02",
+        "fechaFin":  "2027-01-02",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1UTT0=",
+        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
+        "imagen":  "https://www.arucas.org/documentos/980766481_2807610396354759_2301110221863434554_n.jfif"
+    },
+    {
+        "titulo":  "Mercadillo de reyes",
+        "tipo":  "ferias",
+        "municipio":  "Arucas",
+        "lugar":  "",
+        "fecha":  "2027-01-02",
+        "fechaFin":  "2027-01-03",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1UST0=",
+        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
+        "horario":  "Sábado 2 y domingo 3 de enero. - De 11:00 a 22:00 h. - Parque de las Flores.",
+        "imagen":  "https://www.arucas.org/documentos/981470980_4860201240881831_3610169380785742635_n.jfif"
     },
     {
         "titulo":  "Torneo solidario de tenis de mesa",
@@ -1614,7 +1626,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: As augas",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-06",
@@ -1627,7 +1639,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: La casa de mis abuelos",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-06",
@@ -1640,7 +1652,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: ¡Behemoth!",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-08",
@@ -1653,7 +1665,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Carta blanca",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-08",
@@ -1666,7 +1678,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Entrega al límite",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-08",
@@ -1679,7 +1691,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Licántropo",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-08",
@@ -1692,7 +1704,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Minotauro",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-08",
@@ -1705,7 +1717,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Spa Weekend",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-08",
@@ -2012,7 +2024,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Astérix: El reino de Nubia",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2025,7 +2037,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Boonie Bears: Salto al futuro",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2038,7 +2050,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Caro Nanni",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2051,7 +2063,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Everest: La otra cara",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2064,7 +2076,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Fjord",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2077,7 +2089,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Hijos de sangre y hueso",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2090,7 +2102,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: The Beekeeper 2",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2103,7 +2115,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Veo caer edificios como rayos",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2116,7 +2128,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Violette: Cambiar el agua de las flores",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-15",
@@ -2159,7 +2171,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Club de lectura Hypatia",
-        "tipo":  "cultura",
+        "tipo":  "talleres",
         "municipio":  "Valsequillo",
         "lugar":  "Biblioteca Municipal de Valsequillo de Gran Canaria \"Benito Pérez Galdós\", Pl. San Miguel, 8, 35217 Valsequillo, Las Palmas, España",
         "fecha":  "2027-01-15",
@@ -2173,7 +2185,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Aquel día frío en el parque",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-01-15",
@@ -2517,7 +2529,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: 5 minutos más",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2530,7 +2542,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Bajañí",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2543,7 +2555,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Elsinor",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2556,7 +2568,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Jupiter",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2569,7 +2581,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Monstruosa Mía",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2582,7 +2594,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: North",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2595,7 +2607,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Sacerdocio",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2608,7 +2620,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Txakun Txakür",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2621,7 +2633,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Yo soy Rocky",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-22",
@@ -2661,7 +2673,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: M.a.S.H.",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-01-22",
@@ -2861,7 +2873,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Conferencia ¿Qué futuro quieres para tus hijos?",
-        "tipo":  "cultura",
+        "tipo":  "talleres",
         "municipio":  "Telde",
         "lugar":  "Teatro Juan Ramón Jiménez",
         "fecha":  "2027-01-23",
@@ -2981,7 +2993,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Carlos Saura, ese niño de la fotografía",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -2994,7 +3006,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Cómo salvar el mundo",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3007,7 +3019,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: El confidente",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3020,7 +3032,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: El debut",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3033,7 +3045,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: El rescate",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3046,7 +3058,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: ETS, Itzal Argitan",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3059,7 +3071,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Look Back",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3072,7 +3084,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: Pequeña Casba. Nuestro verano de libertad",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3085,7 +3097,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Estreno: River",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Varios municipios",
         "lugar":  "En cines",
         "fecha":  "2027-01-29",
@@ -3113,7 +3125,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: El volar es para los pájaros",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-01-29",
@@ -3364,7 +3376,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Los vividores",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-02-05",
@@ -3584,7 +3596,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Un largo adios",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-02-12",
@@ -3731,7 +3743,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Tres mujeres",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-02-19",
@@ -3891,7 +3903,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: El juego de Hollywood",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-02-26",
@@ -4024,7 +4036,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: El último show",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-03-05",
@@ -4065,7 +4077,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Feria Europea del Queso",
-        "tipo":  "gastronomia",
+        "tipo":  "ferias",
         "municipio":  "Agaete",
         "lugar":  "Agaete",
         "fecha":  "2027-03-06",
@@ -4092,7 +4104,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Documental de Fermín Muguruza ”Muguruza Fm 40 Tour”",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Centro Cultural Cicca",
         "fecha":  "2027-03-06",
@@ -4181,7 +4193,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Al azar, Baltasar",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-03-12",
@@ -4341,7 +4353,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Mouchette",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-03-19",
@@ -4488,7 +4500,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Una mujer dulce",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-04-02",
@@ -4604,7 +4616,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Cuatro noches de un soñador",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-04-09",
@@ -4881,8 +4893,23 @@ const EVENTOS = [
         "imagen":  "https://media.entrees.es/f41171e63821e36f9fe6a64e5c6cc3b8.jpg?q=feb8c190bc657cf127d11a7463ce9720"
     },
     {
+        "titulo":  "Memorias de Trapo",
+        "tipo":  "teatro",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Teatro Pérez Galdós",
+        "fecha":  "2027-04-30",
+        "fechaFin":  "2027-04-30",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://teatroperezgaldos.es/evento/memorias-de-trapo",
+        "fuente":  "https://teatroperezgaldos.es/programacion",
+        "lat":  28.103958,
+        "lng":  -15.414094,
+        "imagen":  "https://api.auditorioteatrolaspalmasgc.es/storage/26484/conversions/eMkY1KF8lJCMLmKSxjAj-thumb.jpg"
+    },
+    {
         "titulo":  "Cine: Lancelot du Lac",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-04-30",
@@ -4982,7 +5009,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Gayarre",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-05-03",
@@ -4995,7 +5022,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: El vagabundo y la estrella",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-05-04",
@@ -5008,7 +5035,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Kraus, el último romántico",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-05-05",
@@ -5064,7 +5091,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: El diablo probablemente",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-05-07",
@@ -5107,7 +5134,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: El dinero",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-05-14",
@@ -5179,7 +5206,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Amanecer",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-05-21",
@@ -5250,7 +5277,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Ser o no ser",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-05-28",
@@ -5321,7 +5348,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Nadie puede vencerme",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-06-04",
@@ -5364,7 +5391,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: El demonio de las armas",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-06-11",
@@ -5437,7 +5464,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Surcos",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-06-18",
@@ -5510,7 +5537,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Cine: Ordet (La palabra)",
-        "tipo":  "cultura",
+        "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
         "lugar":  "Aula de Cine ULPGC (Edificio de Humanidades)",
         "fecha":  "2027-06-25",
