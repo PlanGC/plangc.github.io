@@ -1,0 +1,17 @@
+name: Prueba sin publicar
+on:
+  push:
+    branches: [prueba-actualizacion]
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - shell: powershell
+        run: |
+          .\actualizar.ps1
+          Get-Content progreso.txt
+          foreach ($a in "eventos.js","cartelera.js") { $m = New-Object IO.MemoryStream; $z = New-Object IO.Compression.GZipStream($m, [IO.Compression.CompressionMode]::Compress); $b = [IO.File]::ReadAllBytes("$PWD\$a"); $z.Write($b,0,$b.Length); $z.Close(); $t=[Convert]::ToBase64String($m.ToArray()); for ($i=0; $i -lt $t.Length; $i+=4000) { "B64 $a " + $t.Substring($i,[Math]::Min(4000,$t.Length-$i)) } }
