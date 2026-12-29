@@ -111,21 +111,21 @@ function rangoFechas() {
 
 // ---------- Filtros de varias opciones ----------
 const casillas = (nombre) => [...filtros.querySelectorAll(`input[name="${nombre}"]`)];
-// Con todo marcado (o nada) no hay que filtrar.
+// Sin nada marcado (o con todo) no hay que filtrar: es «Todos».
 function marcados(nombre) {
   const todas = casillas(nombre), elegidas = todas.filter((c) => c.checked);
   return elegidas.length === todas.length ? [] : elegidas.map((c) => c.value);
 }
-// Sin valores concretos, quedan todas marcadas.
 function marcar(nombre, valores) {
-  casillas(nombre).forEach((c) => { c.checked = !valores.length || valores.includes(c.value); });
+  casillas(nombre).forEach((c) => { c.checked = valores.includes(c.value); });
 }
 function resumirFiltros() {
   for (const m of filtros.querySelectorAll(".multi")) {
-    const todas = casillas(m.dataset.nombre), elegidas = todas.filter((c) => c.checked);
-    m.querySelector("input[data-todos]").checked = elegidas.length === todas.length;
-    m.querySelector("summary span").textContent = elegidas.length === todas.length ? m.dataset.todos
-      : !elegidas.length ? "Elige…"
+    const nombre = m.dataset.nombre;
+    if (!marcados(nombre).length) marcar(nombre, []);
+    const elegidas = casillas(nombre).filter((c) => c.checked);
+    m.querySelector("input[data-todos]").checked = !elegidas.length;
+    m.querySelector("summary span").textContent = !elegidas.length ? m.dataset.todos
       : elegidas.length === 1 ? elegidas[0].parentNode.textContent : `${elegidas.length} elegidos`;
   }
 }
@@ -403,20 +403,15 @@ for (const m of filtros.querySelectorAll(".multi")) {
     const fila = el("label");
     const casilla = el("input");
     casilla.type = "checkbox"; casilla.name = m.dataset.nombre; casilla.value = valor;
-    casilla.checked = casilla.defaultChecked = true;
     fila.append(casilla, nombre);
     caja.append(fila);
   }
-  // Primera opción: todos (por defecto). Marca o desmarca la lista entera.
+  // Primera opción: todos (por defecto). Quita lo que esté marcado.
   const filaTodos = el("label");
   const todas = el("input");
   todas.type = "checkbox"; todas.checked = todas.defaultChecked = true;
   todas.dataset.todos = m.dataset.nombre;
-  todas.addEventListener("input", () => casillas(m.dataset.nombre).forEach((c) => { c.checked = todas.checked; }));
-  // Si se cierra sin nada elegido, vuelve a «Todos».
-  desplegable.addEventListener("toggle", () => {
-    if (!desplegable.open && !casillas(m.dataset.nombre).some((c) => c.checked)) { marcar(m.dataset.nombre, []); resumirFiltros(); }
-  });
+  todas.addEventListener("input", () => marcar(m.dataset.nombre, []));
   filaTodos.append(todas, m.dataset.todos);
   caja.prepend(filaTodos);
   // Botón siempre a la vista para cerrar el desplegable.
