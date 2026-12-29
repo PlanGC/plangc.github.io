@@ -56,7 +56,7 @@ const EVENTOS = [
     },
     {
         "titulo":  "Semillero de Planazos",
-        "tipo":  "otros",
+        "tipo":  "talleres",
         "municipio":  "Santa Brígida",
         "lugar":  "Espacio Joven Municipal",
         "fecha":  "2026-11-16",

@@ -14,5 +14,7 @@
   { "titulo": "Gonzalo Hermida", "tipo": "musica" },
   { "titulo": "Marwán", "tipo": "musica" },
   { "titulo": "Kike Pérez", "tipo": "teatro" },
-  { "titulo": "Los Morancos", "tipo": "teatro" }
+  { "titulo": "Los Morancos", "tipo": "teatro" },
+  { "titulo": "Semillero de Planazos", "tipo": "talleres" },
+  { "titulo": "Fabiola Trujillo", "tipo": "musica" }
 ]
