@@ -49,7 +49,7 @@ function Get-EventoJsonLd($html) {
 
 # Clasificacion por palabras del titulo. Cada evento tiene un solo tipo, segun lo que se hace alli:
 # un concierto de villancicos es musica y un taller navidenio es un taller. Por eso importa el orden.
-$TiposValidos = 'musica','teatro','cultura','fiestas','deporte','talleres','ferias','gastronomia','otros'
+$TiposValidos = 'musica','teatro','fiestas','deporte','talleres','ferias','otros'
 $Correcciones = @()
 if (Test-Path "$PSScriptRoot\tipos.json") {
   $Correcciones = @(Get-Content "$PSScriptRoot\tipos.json" -Raw -Encoding UTF8 | ConvertFrom-Json | ForEach-Object { $_ })
@@ -65,19 +65,41 @@ function Get-Correccion($titulo) {
   }
 }
 
+# Un tardeo es una fiesta, salvo que el titulo diga claramente que es un concierto.
+function Test-Tardeo($titulo) {
+  $t = ConvertTo-Plano $titulo
+  $t -match '\btardeos?\b' -and $t -notmatch '\b(conciertos?|recital|orquesta|sinfoni|tributo|en vivo|en directo)'
+}
+
 function Get-Tipo($titulo) {
   $t = ConvertTo-Plano $titulo
-  if ($t -match '\b(gastro|tapas?\b|vinos?\b|enologi|degustacion|quesos?\b|cocina|catas?\b|food|reposteria|cerveza)') { return 'gastronomia' }
-  if ($t -match '\b(taller(es)?\b|cursos?\b|cursillo|formacion|masterclass|aprende)') { return 'talleres' }
+  if (Test-Tardeo $titulo) { return 'fiestas' }
+  if ($t -match '\b(gastro|tapas?\b|vinos?\b|enologi|degustacion|quesos?\b|cocina|catas?\b|food|reposteria|cerveza)') { return 'ferias' }
+  if ($t -match '\b(taller(es)?\b|cursos?\b|cursillo|formacion|masterclass|aprende|conferencias?\b|club(es)? de lectura)' -or $t -match '^\W*(charlas?|coloquios?|ponencias?|mesa redonda)\b') { return 'talleres' }
   if ($t -match '\b(carrera|cross|trail|transgrancanaria|san silvestre|maraton|media maraton|triatlon|challenge|ironman|o-meeting|walking|torneo|deport|senderis|caminata|ruta|futbol|baloncesto|balonmano|voleibol|padel|tenis|lucha|ciclis|ciclotur|natacion|travesia|surf|atletismo|yoga|zumba|rally|campeonato|liga)') { return 'deporte' }
   if ($t -match '\b(ferias?\b|mercado|mercadillo|rastro|rastrillo|artesania)') { return 'ferias' }
   if ($t -match '\b(teatro|teatral|musical\b|danza\b|ballet|circo|circense|monologo|humor|comedia|sketch|microfono abierto|cuentacuentos|cuentos?\b|bricomagia|magia\b|mago\b|titeres|marionetas|espectaculo)') { return 'teatro' }
   if ($t -match '\b(concierto|orquesta|sinfoni|filarmoni|jazz|musica|dj|coral|villancico|coros?\b|banda de|tributo|sunset|beach festival|en vivo)') { return 'musica' }
   if ($t -match '\brecital' -and $t -notmatch '\b(poesia|poetic|poema)') { return 'musica' }
-  if ($t -match '\b(exposicion|museo|cine|pelicula|documental|libro|lectura|literari|poesia|poetic|poema|conferencia|charla|coloquio|patrimonio|artes?\b|cultural)') { return 'cultura' }
+  # Una proyeccion con coloquio es cine; el resto de charlas van con los talleres.
+  if ($t -match '\b(cine|pelicula|documental|proyeccion)') { return 'teatro' }
+  if ($t -match '\b(charlas?|coloquios?|ponencias?|mesa redonda)\b') { return 'talleres' }
+  if ($t -match '\b(exposicion|museo|libro|lectura|literari|poesia|poetic|poema|patrimonio|artes?\b|cultural)') { return 'teatro' }
   if ($t -match '\b(fiestas?\b|romeria|verbena|cabalgata|carnaval|navidad|navide|belen|papa noel|reyes magos|campanadas|fin de ano|finaos|finados|halloween|pride|orgullo|procesion)') { return 'fiestas' }
   if ($t -match '\bfestival') { return 'musica' }
   'otros'
+}
+
+# Pasa a los tipos de ahora un evento guardado con los de antes (igual que tipoActual en datos.js).
+function Update-Tipo($e) {
+  $t = ConvertTo-Plano $e.titulo
+  if ($e.tipo -eq 'cultura') {
+    if ($t -match '\b(conferencias?|charlas?|coloquios?)\b|\bclub(es)? de lectura' -and $t -notmatch '\bcine|pelicula|documental|proyeccion') { return 'talleres' }
+    return 'teatro'
+  }
+  if ($e.tipo -eq 'gastronomia') { return 'ferias' }
+  if ($e.tipo -eq 'otros' -or $e.tipo -notin $TiposValidos) { return Get-Tipo $e.titulo }
+  $e.tipo
 }
 
 # Lector propio de la agenda de Las Palmas de Gran Canaria.
@@ -143,8 +165,8 @@ function Get-EventosLpaCultura($fuente) {
       elseif ($tipo -eq 'otros') {
         if ($etiquetas -match '(?i)musica') { $tipo = 'musica' }
         elseif ($etiquetas -match '(?i)teatro|danza|circo|escenicas') { $tipo = 'teatro' }
-        elseif ($etiquetas -match '(?i)taller') { $tipo = 'talleres' }
-        elseif ($etiquetas -match '(?i)literatura|museo|exposicion|cine|artes') { $tipo = 'cultura' }
+        elseif ($etiquetas -match '(?i)taller|conferencia|charla|coloquio') { $tipo = 'talleres' }
+        elseif ($etiquetas -match '(?i)literatura|museo|exposicion|cine|artes') { $tipo = 'teatro' }
       }
 
       $lugar = if ($textos.Count -gt 1) { $textos[1] } else { '' }
@@ -268,7 +290,7 @@ function ConvertTo-Evento($ev, $fuente, $enlace) {
   if (-not $lugar) { $lugar = [string]$fuente.lugar }
   if ($ev.url) { $enlace = [string]$ev.url }
   $tipo = Get-Correccion $titulo
-  if (-not $tipo) { $tipo = if ($ev.tipo) { $ev.tipo } else { Get-Tipo $titulo } }
+  if (-not $tipo) { $tipo = if (Test-Tardeo $titulo) { 'fiestas' } elseif ($ev.tipo) { $ev.tipo } else { Get-Tipo $titulo } }
   $e = [pscustomobject]@{
     titulo = $titulo; tipo = $tipo; municipio = $fuente.municipio; lugar = $lugar
     fecha = $inicio; fechaFin = $fin; hora = $hora; precio = [string]$ev.precio; enlace = $enlace
@@ -403,10 +425,11 @@ Save-Cache
 # Los eventos conservados de antes pueden traer un tipo que ya no existe, o faltarles una correccion.
 foreach ($e in $unicos) {
   $corregido = Get-Correccion $e.titulo
-  if ($corregido) { $e.tipo = $corregido } elseif ($e.tipo -notin $TiposValidos) { $e.tipo = Get-Tipo $e.titulo }
+  $e.tipo = if ($corregido) { $corregido } else { Update-Tipo $e }
 }
 foreach ($e in $unicos) { $e.titulo = Format-Titulo $e.titulo }
 $unicos = @(Set-Cambios $unicos $anteriores)
+foreach ($e in $pasados) { $e.tipo = Update-Tipo $e }
 $unicos = @(@($pasados) + $unicos | Sort-Object fecha, hora, titulo)
 $js = "// Generado por actualizar.ps1 el $hoy. No editar a mano.`nconst EVENTOS = " + (ConvertTo-Json $unicos -Depth 4) + ";`n"
 [IO.File]::WriteAllText("$PSScriptRoot\eventos.js", $js, (New-Object Text.UTF8Encoding $false))

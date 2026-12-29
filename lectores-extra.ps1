@@ -122,7 +122,7 @@ function Get-EventosCine($fuente) {
       if (-not $t.Success -or -not $f.Success) { continue }
       $dia = '{0}-{1:D2}-{2:D2}' -f $f.Groups[3].Value, ([array]::IndexOf($MesesL, $f.Groups[2].Value) + 1), [int]$f.Groups[1].Value
       $enlace = 'https://www.sensacine.com' + $t.Groups[1].Value
-      ConvertTo-Evento (New-Ev "Estreno: $(ConvertTo-Limpio $t.Groups[2].Value)" $dia $dia 'En cines' $enlace 'cultura' '') (Add-Municipio 'Varios municipios') $enlace
+      ConvertTo-Evento (New-Ev "Estreno: $(ConvertTo-Limpio $t.Groups[2].Value)" $dia $dia 'En cines' $enlace 'teatro' '') (Add-Municipio 'Varios municipios') $enlace
     }
   }
 }

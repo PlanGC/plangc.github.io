@@ -38,20 +38,22 @@ const Asistente = (() => {
   ];
 
   // ---------- Tipos de actividad ----------
-  const TIPOS_PALABRAS = {
-    musica: "musica|musical en vivo|concierto|conciertos|conciertillo|directo|en vivo|actuacion musical|cantantes?|cantar|grupos?|bandas?|recital|recitales|escuchar|dj|djs|festival de musica",
-    teatro: "teatro|teatral|obras?|escenicas|espectaculos?|show|shows|actuacion|actuaciones",
-    cultura: "cultura|culturales?|arte|artistico|museos?|galerias?|charlas?|conferencias?|coloquios?|historia|patrimonio|literatura|libros?|lectura|leer|poesia|fotografia|pintura|culturetas?",
-    fiestas: "fiestas? (?:popular(?:es)?|del pueblo|patronales)|verbenas?|romerias?|tradicion(?:es)?|tradicional(?:es)?|tipico|tipicos|costumbres|folclore|folklore|ambiente navideno|cosas de navidad|planes navidenos",
-    deporte: "deportes?|deportiv[oa]s?|partidos?|carreras?|correr|running|senderismo|senderos?|caminatas?|caminar|andar|rutas?|naturaleza|campo|torneos?|campeonatos?|tenis|padel|surf|trail|maraton|bici|bicicleta|ciclismo|lucha canaria|moverme|hacer ejercicio",
-    talleres: "taller|talleres|cursos?|cursillos?|aprender|aprendizaje|manualidades|formacion|clases?|masterclass|ceramica|manualidad",
-    ferias: "ferias?|mercados?|mercadillos?|mercadito|artesania|artesanos|rastro|rastrillo|compras|comprar|regalos|puestos",
-    gastronomia: "comer|comida|cenar|gastronomia|gastronomic[oa]s?|tapas?|tapear|vinos?|catas?|queso|quesos|cocina|cervezas?|degustacion|foodtrucks?|picar algo",
-  };
+  // Cada fila: tipo de la app, grupo de palabras y lista. «Teatro y cultura» tiene dos grupos para que
+  // «teatro o cine» pida las dos cosas y «un espectáculo de humor», solo el humor.
+  const TIPOS_PALABRAS = [
+    ["musica", "musica", "musica|musical en vivo|concierto|conciertos|conciertillo|directo|en vivo|actuacion musical|cantantes?|cantar|grupos?|bandas?|recital|recitales|escuchar|dj|djs|festival de musica"],
+    ["talleres", "talleres", "(?:conferencias?|charlas?|coloquios?|ponencias?|mesas? redondas?)(?: (?:de|sobre) (?:la |el )?(?:cultura|arte|historia|patrimonio|literatura|libros|lectura|poesia|fotografia|pintura))?|club(?:es)? de lectura|taller|talleres|cursos?|cursillos?|aprender|aprendizaje|manualidades|formacion|clases?|masterclass|ceramica|manualidad"],
+    ["teatro", "escena", "teatro|teatral|obras?|escenicas|espectaculos?|show|shows|actuacion|actuaciones"],
+    ["teatro", "cultura", "cultura|culturales?|arte|artistico|museos?|galerias?|historia|patrimonio|literatura|libros?|lectura|leer|poesia|fotografia|pintura|culturetas?"],
+    ["fiestas", "fiestas", "fiestas? (?:popular(?:es)?|del pueblo|patronales)|tardeos?|verbenas?|romerias?|tradicion(?:es)?|tradicional(?:es)?|tipico|tipicos|costumbres|folclore|folklore|ambiente navideno|cosas de navidad|planes navidenos"],
+    ["deporte", "deporte", "deportes?|deportiv[oa]s?|partidos?|carreras?|correr|running|senderismo|senderos?|caminatas?|caminar|andar|rutas?|naturaleza|campo|torneos?|campeonatos?|tenis|padel|surf|trail|maraton|bici|bicicleta|ciclismo|lucha canaria|moverme|hacer ejercicio"],
+    ["ferias", "ferias", "ferias?|mercados?|mercadillos?|mercadito|artesania|artesanos|rastro|rastrillo|compras|comprar|regalos|puestos"],
+    ["ferias", "gastronomia", "comer|comida|cenar|gastronomia|gastronomic[oa]s?|tapas?|tapear|vinos?|catas?|queso|quesos|cocina|cervezas?|degustacion|foodtrucks?|picar algo"],
+  ];
 
   // Temas concretos: acotan más que el tipo. "busca" se aplica a la frase y "evento" a la actividad.
   const TEMAS = [
-    ["Cine", "cine|peli|pelis|pelicula|peliculas|estrenos?|cartelera", /en cines|\bcine\b|documental/],
+    ["Cine", "cine|peli|pelis|pelicula|peliculas|estrenos?|cartelera", /\bcine\b|documental/],
     ["Jazz", "jazz|blues|swing", /jazz|blues|swing/],
     ["Rock y pop", "rock|pop|indie|punk|heavy|metal", /rock|\bpop\b|indie|punk|metal/],
     ["Música clásica", "clasica|sinfonica|sinfonico|orquesta|filarmonica|opera|zarzuela|de camara", /orquesta|sinfoni|filarmon|opera|zarzuela|camara|quartet|cuarteto|baroque|candlelight|auditorio alfredo kraus/],
@@ -73,34 +75,37 @@ const Asistente = (() => {
     ["Senderismo", "senderismo|senderos?|caminatas?|rutas? a pie", /sender|caminata|walking|o-meeting/],
   ];
 
-  const TIPO_DE_TEMA = {
+  // Grupo de palabras (ver TIPOS_PALABRAS) al que pertenece cada tema.
+  const GRUPO_DE_TEMA = {
     "Fútbol": "deporte", "Baloncesto": "deporte", "Senderismo": "deporte",
     "Jazz": "musica", "Rock y pop": "musica", "Música clásica": "musica", "Urbana": "musica", "Flamenco": "musica",
     "Coros y villancicos": "musica", "Candlelight": "musica", "Tributos": "musica",
-    "Humor": "teatro", "Magia y circo": "teatro", "Danza": "teatro", "Musicales": "teatro",
+    "Humor": "escena", "Magia y circo": "escena", "Danza": "escena", "Musicales": "escena",
     "Cine": "cultura", "Exposiciones": "cultura",
     "Belenes": "fiestas", "Reyes y cabalgatas": "fiestas", "Carnaval": "fiestas",
   };
 
   // ---------- Con quién o con qué ganas ----------
   const INFANTIL = /infantil|nin[oa]s|peques?|famili|circ|cuento|titere|marioneta|magia|bambi|durmiente|blancanieves|cenicienta|zenicienta|soldadito|reyes|cabalgata|papa noel|belen|feria|ciudad de la navidad|juventud|kids|pequecrea/;
+  const COMIDA = /gastro|\btapas?\b|\bvinos?\b|quesos?\b|\bcatas?\b|cocina|degustacion|cerveza/;
+  const CHARLA = /club(?:es)? de lectura|conferencia|\bcharla|coloquio/;
   const AMBIENTES = [
     { nombre: "Para niños y familia", busca: "nin[oa]s?|peques?|pequen[oa]s|hij[oa]s?|sobrin[oa]s?|niet[oa]s?|familia|familiar(?:es)?|infantil(?:es)?|criaturas|chiquill[oa]s|chinijos|bebes?",
       pasa: (e, t) => INFANTIL.test(t) || e.tipo === "ferias" },
     { nombre: "Para enseñar a las visitas", busca: "visitas?|de visita|visitantes|turistas?|guiris|(?:vienen|de) fuera|de la peninsula|peninsulares|extranjeros|ensenar(?:les)? la isla|que conozcan|invitados",
-      pasa: (e) => ["fiestas", "ferias", "musica", "teatro", "gastronomia", "deporte", "cultura"].includes(e.tipo) && e.lugar !== "En cines" && !/club de lectura|conferencia|charla|campeonato|federado|torneo/.test(plano(e.titulo)) },
+      pasa: (e) => ["fiestas", "ferias", "musica", "teatro", "deporte"].includes(e.tipo) && !/club de lectura|conferencia|charla|campeonato|federado|torneo/.test(plano(e.titulo)) },
     { nombre: "Plan en pareja", busca: "pareja|romantic[oa]|cita|mi novi[oa]|mi chic[oa]|mi mujer|mi marido|aniversario|san valentin|los dos",
-      pasa: (e) => ["musica", "teatro", "gastronomia", "cultura"].includes(e.tipo) },
+      pasa: (e, t) => ["musica", "teatro"].includes(e.tipo) || (e.tipo === "ferias" && COMIDA.test(t)) },
     { nombre: "Plan tranquilo", busca: "tranquil[oa]s?|relajad[oa]s?|relajante|relajarme|calma|sin agobios|sin jaleo|suave|mis padres|abuel[oa]s|personas mayores|gente mayor",
-      pasa: (e) => ["cultura", "teatro", "ferias", "gastronomia"].includes(e.tipo) && e.lugar !== "Estadio de Gran Canaria" },
+      pasa: (e, t) => (["teatro", "ferias"].includes(e.tipo) || (e.tipo === "talleres" && CHARLA.test(t))) && e.lugar !== "Estadio de Gran Canaria" },
     { nombre: "Con marcha", busca: "marcha|juerga|de fiesta|salir de noche|salir por la noche|copas|bailar|bailoteo|fiesteo|parranda|tenderete|ambientazo|animad[oa]",
       pasa: (e, t) => e.tipo === "fiestas" || (e.tipo === "musica" && !/sinfoni|orquesta|villancico|coral|camara|baroque/.test(t)) },
     { nombre: "Con amigos", busca: "amig[oa]s|colegas|la pandilla|la peña|el grupo de",
-      pasa: (e) => ["musica", "fiestas", "teatro", "ferias", "gastronomia", "deporte"].includes(e.tipo) },
+      pasa: (e) => ["musica", "fiestas", "teatro", "ferias", "deporte"].includes(e.tipo) },
     { nombre: "Al aire libre", busca: "aire libre|al fresco|al sol|fuera de casa|en la calle|exteriores?",
       pasa: (e, t) => ["deporte", "ferias", "fiestas"].includes(e.tipo) || /plaza|parque|playa|calle/.test(t) },
     { nombre: "Bajo techo", busca: "bajo techo|a cubierto|interiores|por si llueve|si llueve|llueve|lluvia",
-      pasa: (e, t) => ["musica", "teatro", "cultura", "talleres"].includes(e.tipo) && !/plaza|parque|playa|estadio/.test(t) },
+      pasa: (e, t) => ["musica", "teatro", "talleres"].includes(e.tipo) && !/plaza|parque|playa|estadio/.test(t) },
   ];
 
   // Palabras que no sirven para buscar por nombre.
@@ -197,9 +202,9 @@ const Asistente = (() => {
     };
 
     // Lo que NO se quiere: «sin talleres», «nada de fútbol».
-    for (const [tipo, lista] of Object.entries(TIPOS_PALABRAS)) {
+    for (const [tipo, , lista] of TIPOS_PALABRAS) {
       const re = new RegExp(`\\b${NEGACION} (?:(?:los|las|el|la|de|un|una|ir a|a|al) )*(?:${lista})\\b`, "g");
-      if (re.test(t)) { r.sinTipos.push(tipo); t = t.replace(re, " "); }
+      if (re.test(t)) { if (!r.sinTipos.includes(tipo)) r.sinTipos.push(tipo); t = t.replace(re, " "); }
     }
     for (const [nombre, busca] of TEMAS) {
       const re = new RegExp(`\\b${NEGACION} (?:(?:los|las|el|la|de|un|una|ir a|a|al) )*(?:${busca})\\b`, "g");
@@ -242,16 +247,17 @@ const Asistente = (() => {
         t = t.replace(palabra(busca), " ");
       }
     }
-    for (const [tipo, lista] of Object.entries(TIPOS_PALABRAS)) {
-      if (!r.sinTipos.includes(tipo) && palabra(lista).test(t)) { r.tipos.push(tipo); t = t.replace(palabra(lista), " "); }
+    const grupos = [];
+    for (const [tipo, grupo, lista] of TIPOS_PALABRAS) {
+      if (!r.sinTipos.includes(tipo) && palabra(lista).test(t)) { grupos.push([tipo, grupo]); t = t.replace(palabra(lista), " "); }
     }
 
     // «¿Qué ponen en Telde?», sin decir más, es el cine.
-    if (/\b(?:que|a que hora) (?:ponen|echan)\b/.test(plano(frase)) && !r.tipos.length && !r.temas.length &&
+    if (/\b(?:que|a que hora) (?:ponen|echan)\b/.test(plano(frase)) && !grupos.length && !r.temas.length &&
       !/cuyas|galdos|auditorio|teatro|\bsala\b/.test(plano(frase))) r.temas.push("Cine");
 
     // Un tema concreto manda sobre su tipo: «partido de la Unión» no es cualquier deporte.
-    r.tipos = r.tipos.filter((tipo) => !r.temas.some((n) => TIPO_DE_TEMA[n] === tipo));
+    r.tipos = [...new Set(grupos.filter(([, grupo]) => !r.temas.some((n) => GRUPO_DE_TEMA[n] === grupo)).map(([tipo]) => tipo))];
 
     // Lo que queda puede ser un nombre: un artista, una sala, una obra.
     const textos = eventos.map((e) => plano(`${e.titulo} ${e.lugar || ""}`));

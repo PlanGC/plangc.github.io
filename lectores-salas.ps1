@@ -154,7 +154,7 @@ function Get-EventosEntrees($fuente) {
     $titulo = $titulo -replace '(?i)\s*\((maspalomas|teror|ingenio|arucas|telde)\)$', '' -replace '(?i)\s+-\s+(maspalomas|teror|ingenio|arucas|telde|las palmas\b.*)$', ''
     if ($titulo -match '(?i)carrozas|reserva|bono|parking') { continue }
     $tipo = Get-Tipo $titulo
-    if ($tipo -notin 'musica', 'teatro', 'cultura', 'talleres') { $tipo = $sala.tipo }
+    if ($tipo -notin 'musica', 'teatro', 'talleres') { $tipo = $sala.tipo }
     ConvertTo-Evento (New-Ev $titulo $dia $dia $sala.nombre $url $tipo '' $ev.eventStatus) (Add-Municipio $sala.municipio) $url
   }
 }
@@ -188,7 +188,7 @@ function Get-EventosCicca($fuente) {
     if ($precio) { $precio = "$precio $([char]0x20AC)" } elseif ($texto -match 'Precio[^:]{0,40}:\s*(Gratu|Entrada libre)') { $precio = 'Gratis' }
     $titulo = ConvertTo-Limpio $item.title.rendered
     $tipo = Get-Tipo $titulo
-    if ($tipo -notin 'musica', 'teatro', 'cultura', 'talleres') { $tipo = 'teatro' }
+    if ($tipo -notin 'musica', 'teatro', 'talleres') { $tipo = 'teatro' }
     ConvertTo-Evento (New-Ev $titulo $inicio $fin $fuente.lugar $item.link $tipo $precio) $fuente $item.link
   }
 }
@@ -207,7 +207,7 @@ function Get-EventosAulaCine($fuente) {
     } catch { continue }
     if (-not $ficha) { continue }
     $titulo = "Cine: $(ConvertTo-Limpio $item.title.rendered)"
-    ConvertTo-Evento (New-Ev $titulo $ficha.inicio $ficha.inicio $fuente.lugar $item.link 'cultura' '') $fuente $item.link
+    ConvertTo-Evento (New-Ev $titulo $ficha.inicio $ficha.inicio $fuente.lugar $item.link 'teatro' '') $fuente $item.link
   }
 }
 

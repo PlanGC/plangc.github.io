@@ -43,6 +43,12 @@
       <div id="fichas-entendido" class="entendido"></div>
     </form>
 
+    <form id="buscador-cine" class="asistente" hidden>
+      <label for="pelicula">Buscar película</label>
+      <input id="pelicula" type="search" enterkeyhint="search" autocomplete="off" placeholder="Título de la película…">
+      <p id="respuesta-cine" class="respuesta" aria-live="polite" hidden></p>
+    </form>
+
     <form id="filtros" class="filtros">
       <div class="multi" data-nombre="tipo" data-todos="Todos"><span class="rotulo">Tipo</span></div>
       <div class="multi" data-nombre="municipio" data-todos="Todos"><span class="rotulo">Municipio</span></div>

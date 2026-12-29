@@ -1,18 +1,26 @@
-// Tipos de actividad y su color en la app.
+// Tipos de actividad y su color en la app. «Otros» es un cajón interno: no sale en el filtro.
 const TIPOS = {
   musica: { nombre: "Música", color: "#5b4bb0" },
-  teatro: { nombre: "Teatro y humor", color: "#ad3580" },
-  cultura: { nombre: "Arte y cultura", color: "#2a62a8" },
-  fiestas: { nombre: "Fiestas y tradiciones", color: "#a0661b" },
-  deporte: { nombre: "Deporte y naturaleza", color: "#47753f" },
-  talleres: { nombre: "Talleres y cursos", color: "#0e7c7b" },
-  ferias: { nombre: "Ferias y mercados", color: "#8a2f2f" },
-  gastronomia: { nombre: "Gastronomía", color: "#b8531f" },
-  otros: { nombre: "Otros", color: "#5f6b70" },
+  teatro: { nombre: "Teatro y cultura", color: "#ad3580" },
+  fiestas: { nombre: "Fiestas", color: "#a0661b" },
+  deporte: { nombre: "Deporte", color: "#47753f" },
+  talleres: { nombre: "Talleres y conferencias", color: "#0e7c7b" },
+  ferias: { nombre: "Ferias y gastronomía", color: "#8a2f2f" },
+  otros: { nombre: "Otros", color: "#5f6b70", interno: true },
 };
 
 // Nombres que se usaban antes, por si queda algún evento guardado con ellos.
-const TIPOS_ANTIGUOS = { cine: "cultura", restauracion: "gastronomia", ocio: "otros" };
+const TIPOS_ANTIGUOS = { cultura: "teatro", cine: "teatro", gastronomia: "ferias", restauracion: "ferias", ocio: "otros" };
+
+// Tipo actual de un evento, también si se guardó con los tipos de antes (igual que Update-Tipo en actualizar.ps1).
+function tipoActual(e) {
+  const t = e.titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (e.tipo === "cultura" && /\bconferencias?\b|\bcharlas?\b|\bcoloquios?\b|\bclub(es)? de lectura/.test(t) &&
+    !/\bcine|pelicula|documental|proyeccion/.test(t)) return "talleres";
+  const v = TIPOS_ANTIGUOS[e.tipo] || e.tipo;
+  if (!TIPOS[v] || v === "otros") return /\btardeos?\b/.test(t) ? "fiestas" : "otros";
+  return v;
+}
 
 // Coordenadas aproximadas del núcleo de cada municipio: [latitud, longitud].
 const MUNICIPIOS = {

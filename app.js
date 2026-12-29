@@ -28,16 +28,31 @@ function guardarPropios(lista) {
   return true;
 }
 
-function todos() {
+function guardados() {
   const base = EVENTOS.map((e) => {
     const fecha = e.fecha || enDias(e.dias);
     const fin = e.fechaFin || (e.hastaDias !== undefined ? enDias(e.hastaDias) : fecha);
     return { ...e, fecha, fechaFin: fin };
   });
-  const tipoValido = (t) => { const v = TIPOS_ANTIGUOS[t] || t; return TIPOS[v] ? v : "otros"; };
   return [...base, ...propios.map((e) => ({ ...e, fechaFin: e.fechaFin || e.fecha, propio: true }))]
-    .map((e) => ({ ...e, tipo: tipoValido(e.tipo) }))
+    .map((e) => ({ ...e, tipo: tipoActual(e) }))
     .sort((a, b) => (a.fecha + (a.hora || "")).localeCompare(b.fecha + (b.hora || "")));
+}
+
+// Los estrenos de cine salen solo en el apartado Cine; todo lo demás es la agenda.
+const esEstreno = (e) => e.lugar === "En cines" && !e.propio;
+const todos = () => guardados().filter((e) => !esEstreno(e));
+const estrenos = () => guardados().filter((e) => esEstreno(e) && e.fecha >= enDias(0));
+
+// Proyecciones sueltas (Aula de Cine, documentales…): están en la agenda y también en Cine.
+function proyecciones() {
+  const hoy = enDias(0);
+  return todos().filter((e) => {
+    const t = sinTildes(e.titulo);
+    return e.tipo === "teatro" && e.fechaFin >= hoy && !terminado(e, hoy) &&
+      /^cine:|\b(?:cine|cineforum|documental(?:es)?|peliculas?|proyeccion(?:es)?|cortos|cortometrajes?|largometrajes?)\b/.test(t) &&
+      !/\b(?:musical|teatro|exposicion|concierto)\b/.test(t);
+  });
 }
 
 // ---------- Dias con actividad ----------
@@ -146,24 +161,6 @@ function foto(url, clase) {
   return i;
 }
 
-// Los estrenos de cine de un mismo día se muestran juntos en una sola tarjeta.
-function agruparEstrenos(eventos) {
-  const porDia = new Map();
-  const salida = [];
-  for (const e of eventos) {
-    if (e.lugar !== "En cines" || e.propio) { salida.push(e); continue; }
-    let grupo = porDia.get(e.fecha);
-    if (!grupo) {
-      grupo = { ...e, enlace: "", imagen: "", peliculas: [] };
-      porDia.set(e.fecha, grupo);
-      salida.push(grupo);
-    }
-    grupo.peliculas.push({ titulo: e.titulo.replace(/^Estreno:\s*/, ""), enlace: e.enlace, imagen: e.imagen });
-    grupo.titulo = grupo.peliculas.length === 1 ? "Estreno de cine" : `Estrenos de cine (${grupo.peliculas.length})`;
-  }
-  return salida;
-}
-
 function tarjeta(e) {
   const t = el("article", "tarjeta");
   t.style.setProperty("--color", TIPOS[e.tipo].color);
@@ -185,21 +182,6 @@ function tarjeta(e) {
   }
   if (e.horario) t.append(el("p", "horario", e.horario));
   else if (e.fechaFin !== e.fecha) t.append(el("p", "horario", "Días y horario por confirmar: consulta la web."));
-
-  if (e.peliculas) {
-    const lista = el("ul", "peliculas");
-    for (const p of e.peliculas) {
-      const li = el("li");
-      if (/^https?:\/\//i.test(p.enlace || "")) {
-        const a = el("a", "", p.titulo);
-        a.href = p.enlace; a.target = "_blank"; a.rel = "noopener noreferrer";
-        li.append(a);
-      } else li.textContent = p.titulo;
-      li.prepend(foto(p.imagen, "mini"));
-      lista.append(li);
-    }
-    t.append(lista);
-  }
 
   const pie = el("div", "pie");
   if (/^https?:\/\//i.test(e.enlace || "")) {
@@ -269,7 +251,7 @@ function pintarMapa(eventos) {
   const puntos = new Map();
   for (const e of eventos) {
     const pos = e.lat !== undefined && e.lng !== undefined ? [e.lat, e.lng] : MUNICIPIOS[e.municipio];
-    if (!pos || e.lugar === "En cines") continue; // los estrenos de cine no tienen un sitio concreto
+    if (!pos) continue;
     const clave = pos.join();
     if (!puntos.has(clave)) puntos.set(clave, { pos, lista: [] });
     puntos.get(clave).lista.push(e);
@@ -286,7 +268,7 @@ function pintarMapa(eventos) {
     }).bindPopup(globo, { maxHeight: 300 }).addTo(capa);
   }
   // Los cines, salvo que se esté buscando otra cosa.
-  if (!pedido && (!marcados("tipo").length || marcados("tipo").includes("cultura"))) {
+  if (!pedido && (!marcados("tipo").length || marcados("tipo").includes("teatro"))) {
     Cine.marcadores(capa, marcados("municipio"), (id) => { Cine.elegir(id); irA("cine"); window.scrollTo(0, 0); });
   }
 }
@@ -381,14 +363,18 @@ function pintarCalendario(eventos) {
   if (abiertos.length) cont.append(plegableEnCurso("De larga duración abiertas ese día", abiertos));
 }
 // ---------- Coordinación ----------
+const formAsistente = $("#asistente");
+const buscadorCine = $("#buscador-cine");
+const peliculaBuscada = $("#pelicula");
 let vista = ["mapa", "calendario", "cine"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "lista";
 
 function pintar() {
   const enCalendario = vista === "calendario";
   for (const v of ["lista", "mapa", "calendario", "cine"]) $(`#vista-${v}`).hidden = v !== vista;
   document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === vista));
-  // La cartelera tiene sus propios mandos.
-  filtros.hidden = vista === "cine";
+  // El cine tiene sus propios mandos y su buscador de películas.
+  filtros.hidden = formAsistente.hidden = vista === "cine";
+  buscadorCine.hidden = vista !== "cine";
   if (vista === "cine") {
     $("#contador").textContent = Cine.pintar($("#vista-cine"));
     return;
@@ -398,7 +384,7 @@ function pintar() {
   document.querySelectorAll(".solo-rango").forEach((n) => { n.hidden = enCalendario || filtros.cuando.value !== "rango"; });
 
   resumirFiltros();
-  let eventos = agruparEstrenos(filtrar(!enCalendario));
+  let eventos = filtrar(!enCalendario);
   ({ lista: pintarLista, mapa: pintarMapa, calendario: pintarCalendario })[vista](eventos);
   if (enCalendario) {
     const ultimo = iso(new Date(mes.getFullYear(), mes.getMonth() + 1, 0));
@@ -408,7 +394,7 @@ function pintar() {
     `${eventos.length} ${eventos.length === 1 ? "evento" : "eventos"}${enCalendario ? " este mes" : ""}`;
 }
 
-const listaTipos = Object.entries(TIPOS).map(([k, t]) => [k, t.nombre]);
+const listaTipos = Object.entries(TIPOS).filter(([, t]) => !t.interno).map(([k, t]) => [k, t.nombre]);
 const listaMunicipios = Object.keys(MUNICIPIOS).map((m) => [m, m]);
 for (const m of filtros.querySelectorAll(".multi")) {
   const desplegable = el("details");
@@ -442,16 +428,36 @@ document.addEventListener("click", (ev) => cerrarDesplegables(ev.target.closest(
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") cerrarDesplegables(); });
 
 document.querySelectorAll("[data-vista]").forEach((b) => {
-  b.onclick = () => { if (vista === "cine") { decir(""); } irA(b.dataset.vista); };
+  b.onclick = () => {
+    if (vista === "cine" && b.dataset.vista !== "cine") { decir(""); decirCine(""); peliculaBuscada.value = ""; Cine.buscar(""); }
+    irA(b.dataset.vista);
+  };
 });
 // ---------- Asistente «¿Qué te apetece?» ----------
-const formAsistente = $("#asistente");
 const pregunta = $("#pregunta");
 const respuesta = $("#respuesta");
 
 function decir(texto) {
   respuesta.textContent = texto;
   respuesta.hidden = !texto;
+}
+
+// ---------- Buscador de películas (apartado Cine) ----------
+function decirCine(texto) {
+  const p = $("#respuesta-cine");
+  p.textContent = texto;
+  p.hidden = !texto;
+}
+peliculaBuscada.addEventListener("input", () => { decirCine(""); Cine.buscar(peliculaBuscada.value); pintar(); });
+buscadorCine.addEventListener("submit", (ev) => { ev.preventDefault(); peliculaBuscada.blur(); });
+
+function abrirCine(mensaje) {
+  pedido = null;
+  pregunta.value = "";
+  pintarEntendido();
+  irA("cine");
+  peliculaBuscada.value = Cine.texto();
+  decirCine(mensaje);
 }
 
 // Cada ficha es algo que se ha entendido; al pulsarla se quita.
@@ -487,7 +493,7 @@ const quedaAlgo = (r) => Boolean(r.fecha || r.momento || r.precio ||
 // El mensaje describe lo que queda; sin condiciones, desaparece.
 function contarPlanes() {
   if (!pedido || !quedaAlgo(pedido)) { pedido = null; pregunta.value = ""; return decir(""); }
-  const n = agruparEstrenos(filtrar(true)).length;
+  const n = filtrar(true).length;
   const aviso = pedido.precio ? " Muchas webs no publican el precio, así que puede haber más." : "";
   decir((n ? `He encontrado ${n} ${n === 1 ? "plan" : "planes"}. Pulsa en una ficha para quitar esa condición.`
     : "No hay nada que cumpla todo. Pulsa en una ficha para quitar esa condición.") + aviso);
@@ -498,12 +504,18 @@ function buscar(frase) {
   pedido = null;
   decir("");
   if (frase.trim()) {
-    const r = Asistente.entender(frase, todos());
-    // Lo que es solo de cine abre la cartelera. Los estrenos siguen en el listado.
-    if (r.temas.join() === "Cine" && !r.tipos.some((t) => t !== "cultura") && !/estreno/.test(sinTildes(frase))) {
-      decir(Cine.pedir(frase, r));
-      pintarEntendido();
-      return irA("cine");
+    const r = Asistente.entender(frase, [...todos(), ...estrenos()]);
+    // Lo que es solo de cine, estrenos incluidos, abre el apartado Cine.
+    if (/\bestrenos?\b/.test(sinTildes(frase)) && !r.tipos.length && !r.sinTemas.includes("Cine")) {
+      abrirCine(Cine.pedirEstrenos());
+      return Cine.irAEstrenos();
+    }
+    if (r.temas.join() === "Cine" && !r.tipos.length) return abrirCine(Cine.pedir(frase, r));
+    // Si solo se ha reconocido el título de un estreno, también es cine.
+    if (r.nombres.length && !(r.temas.length + r.tipos.length) && !todos().some((e) => Asistente.pasa(e, r))) {
+      const titulos = estrenos().map((e) => sinTildes(e.titulo));
+      const nombre = r.nombres.find((n) => titulos.some((t) => t.includes(n)));
+      if (nombre) { Cine.buscar(nombre); return abrirCine("Está en el apartado Cine."); }
     }
     if (vista === "cine") { vista = "lista"; history.replaceState(null, "", "#lista"); }
     if (!quedaAlgo(r)) {

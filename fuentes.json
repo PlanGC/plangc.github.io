@@ -23,7 +23,7 @@
   { "municipio": "Valleseco", "web": "https://valleseco.es/valleseco", "lector": "wordpress", "tipo": "ajde_events" },
   { "municipio": "Valsequillo", "web": "https://www.valsequillogc.es/ayto3/calendario-de-eventos/", "lector": "ical", "ical": "https://calendar.google.com/calendar/ical/valsequillogc.net_rlgn69gj2d455ot3m9p5v24tas%40group.calendar.google.com/public/basic.ics" },
   { "municipio": "Vega de San Mateo", "web": "https://www.vegadesanmateo.es/agenda", "lector": "pendiente" },
-  { "municipio": "Las Palmas de Gran Canaria", "web": "https://teatroperezgaldos.es/programacion", "lector": "teatro", "lugar": "Teatro Pérez Galdós", "tipo": "cultura" },
+  { "municipio": "Las Palmas de Gran Canaria", "web": "https://teatroperezgaldos.es/programacion", "lector": "teatro", "lugar": "Teatro Pérez Galdós", "tipo": "teatro" },
   { "municipio": "Las Palmas de Gran Canaria", "web": "https://auditorioalfredokraus.es/programacion", "lector": "teatro", "lugar": "Auditorio Alfredo Kraus", "tipo": "musica" },
   { "municipio": "Deporte: UD Las Palmas", "web": "https://www.udlaspalmas.es/partidos", "lector": "udlp" },
   { "municipio": "Deporte: CB Gran Canaria", "web": "https://cbgrancanaria.net/partidos/", "lector": "granca" },

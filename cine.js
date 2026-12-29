@@ -9,7 +9,8 @@ const Cine = (() => {
     noche: ["Por la noche", (h) => h >= "20:00"],
   };
   // donde: "" (toda la isla), "m:municipio" o "c:cine".
-  const estado = { dia: "", modo: "pelicula", donde: "", momento: null, palabras: [] };
+  const estado = { dia: "", modo: "pelicula", donde: "", momento: null, palabras: [], texto: "" };
+  const coincide = (titulo) => sinTildes(titulo).includes(sinTildes(estado.texto.trim()));
 
   const dias = () => [...new Set(datos.peliculas.flatMap((p) => p.sesiones.map((s) => s.f)))]
     .filter((f) => f >= enDias(0)).sort();
@@ -22,11 +23,12 @@ const Cine = (() => {
     return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
 
-  function filtradas() {
+  function filtradas(dia = estado.dia) {
     const hoy = enDias(0), desde = limite();
     return datos.peliculas
+      .filter((p) => coincide(p.titulo))
       .filter((p) => !estado.palabras.length || estado.palabras.some((x) => sinTildes(p.titulo).includes(x)))
-      .map((p) => ({ ...p, sesiones: p.sesiones.filter((s) => s.f === estado.dia && cines.has(s.c) &&
+      .map((p) => ({ ...p, sesiones: p.sesiones.filter((s) => s.f === dia && cines.has(s.c) &&
         enSitio(cines.get(s.c)) && (s.f !== hoy || s.h >= desde) &&
         (!estado.momento || MOMENTOS[estado.momento][1](s.h))) }))
       .filter((p) => p.sesiones.length);
@@ -147,9 +149,51 @@ const Cine = (() => {
     return b;
   }
 
+  // ---------- Otras proyecciones y estrenos (salen de la agenda, no de la cartelera) ----------
+  function fichaTira(e, cuando) {
+    const web = /^https?:\/\//i.test(e.enlace || "");
+    const f = web ? enlace("", e.enlace, "ficha-cine") : el("div", "ficha-cine");
+    f.append(foto(e.imagen, "cartel"), el("span", "cuando-cine", e.estado ? `${e.estado} · ${cuando}` : cuando),
+      el("strong", "", e.titulo.replace(/^(?:Estreno|Cine):\s*/, "")));
+    return f;
+  }
+
+  function bloque(id, titulo, lista, ficha) {
+    if (!lista.length) return "";
+    const b = el("section", "bloque-cine");
+    b.id = id;
+    const cabecera = el("h2", "dia", titulo);
+    cabecera.append(el("small", "", String(lista.length)));
+    const tira = el("div", "tira-cine");
+    tira.append(...lista.map(ficha));
+    b.append(cabecera, tira);
+    return b;
+  }
+
+  const dia = (f) => mayus(deIso(f).toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""));
+
+  function bloques() {
+    return [
+      bloque("otras-proyecciones", "Otras proyecciones", proyecciones().filter((e) => coincide(e.titulo)), (e) => {
+        const cuando = e.fecha === e.fechaFin ? dia(e.fecha) : `${dia(e.fecha)} – ${dia(e.fechaFin)}`;
+        const f = fichaTira(e, [cuando, e.hora].filter(Boolean).join(" · "));
+        f.append(el("span", "lugar", [e.lugar, e.municipio].filter(Boolean).join(", ")));
+        return f;
+      }),
+      bloque("proximos-estrenos", "Próximos estrenos", estrenos().filter((e) => coincide(e.titulo)), (e) => fichaTira(e, dia(e.fecha))),
+    ].filter(Boolean);
+  }
+
   // Devuelve el texto del contador.
   function pintarVista(cont) {
     cont.replaceChildren();
+    const extra = bloques();
+    const contador = pintarCartelera(cont, extra);
+    cont.append(...extra);
+    return contador;
+  }
+
+  function pintarCartelera(cont, extra) {
     const fechas = dias();
     if (!fechas.length) {
       cont.append(vacio("La cartelera no está disponible ahora mismo."));
@@ -168,6 +212,17 @@ const Cine = (() => {
       boton("Por cine", estado.modo === "cine", () => { estado.modo = "cine"; }));
     const mandos = el("div", "mandos-cine");
     mandos.append(tiras, selector(), modos);
+    // Lo que queda debajo de la cartelera se alcanza sin tener que bajar.
+    if (extra.length) {
+      const saltos = el("div", "saltos-cine");
+      for (const b of extra) {
+        const s = el("button", "", b.querySelector("h2").firstChild.textContent);
+        s.type = "button";
+        s.onclick = () => b.scrollIntoView({ behavior: "smooth" });
+        saltos.append(s);
+      }
+      mandos.append(saltos);
+    }
 
     const fichas = el("div", "entendido");
     const ficha = (texto, quitar) => {
@@ -184,7 +239,13 @@ const Cine = (() => {
     const peliculas = filtradas();
     const salas = datos.cines.filter((c) => peliculas.some((p) => p.sesiones.some((s) => s.c === c.id)));
     const rejilla = el("div", "rejilla cartelera");
-    if (!peliculas.length) rejilla.append(vacio("No quedan sesiones con estos filtros. Prueba otro día u otro cine."));
+    // Si lo buscado solo se proyecta otro día, se ofrece ese día.
+    const otro = !peliculas.length && estado.texto.trim() && fechas.find((f) => filtradas(f).length);
+    if (otro) {
+      const aviso = vacio("Ese día no hay sesiones de esa película. ");
+      aviso.append(boton(`Ver ${dia(otro)}`, false, () => { estado.dia = otro; }));
+      rejilla.append(aviso);
+    } else if (!peliculas.length) rejilla.append(vacio("No quedan sesiones con estos filtros. Prueba otro día u otro cine."));
     else if (estado.modo === "cine") rejilla.append(...salas.map((c) => tarjetaCine(c, peliculas)));
     else rejilla.append(...peliculas.map(tarjetaPelicula));
 
@@ -215,7 +276,7 @@ const Cine = (() => {
   function pedir(frase, r) {
     const t = sinTildes(frase);
     const avisos = [];
-    Object.assign(estado, { donde: "", momento: r.momento, palabras: [], modo: "pelicula" });
+    Object.assign(estado, { donde: "", momento: r.momento, palabras: [], texto: "", modo: "pelicula" });
 
     const sala = datos.cines.find((c) => new RegExp(`\\b(?:${c.alias})\\b`).test(t));
     if (sala) { estado.donde = `c:${sala.id}`; estado.modo = "cine"; }
@@ -243,7 +304,15 @@ const Cine = (() => {
     return ["Te muestro la cartelera.", ...avisos].join(" ");
   }
 
-  const elegir = (id) => Object.assign(estado, { donde: `c:${id}`, modo: "cine", momento: null, palabras: [] });
+  const elegir = (id) => Object.assign(estado, { donde: `c:${id}`, modo: "cine", momento: null, palabras: [], texto: "" });
 
-  return { pintar: pintarVista, marcadores, pedir, elegir };
+  // Buscador de películas: filtra la cartelera, las otras proyecciones y los estrenos.
+  const buscar = (texto) => Object.assign(estado, { texto, palabras: [] });
+  function pedirEstrenos() {
+    buscar("");
+    return estrenos().length ? "Te muestro los próximos estrenos." : "Ahora mismo no hay estrenos anunciados.";
+  }
+  const irAEstrenos = () => { const b = $("#proximos-estrenos"); if (b) b.scrollIntoView(); };
+
+  return { pintar: pintarVista, marcadores, pedir, elegir, buscar, texto: () => estado.texto, pedirEstrenos, irAEstrenos };
 })();

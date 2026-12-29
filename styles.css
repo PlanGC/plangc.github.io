@@ -149,10 +149,6 @@ a.ficha:hover { box-shadow: var(--sombra); }
 .tarjeta:has(a.principal) { cursor: pointer; }
 .borrar { position: relative; z-index: 1; }
 .mio { background: #fff7e0; color: #7a5200; }
-.peliculas { margin: 8px 0 0; padding-left: 18px; font-size: .93rem; }
-.peliculas li { margin-top: 4px; }
-.peliculas a { color: var(--acento); font-weight: 600; text-decoration: none; }
-.peliculas a:hover { text-decoration: underline; }
 .en-curso summary small { display: block; margin-left: 18px; font-weight: 400; font-size: .8rem; color: var(--suave); white-space: nowrap; }
 @media (max-width: 600px) { .en-curso summary small { margin-left: 0; font-size: clamp(.56rem, 2.75vw, .8rem); } }
 /* Asistente */
@@ -250,7 +246,6 @@ button.hora { border-color: transparent; }
 .peli h3 { font-size: 1.05rem; margin-bottom: 2px; }
 .ficha-peli .caratula { width: 120px; margin: 0 14px 10px 0; }
 .ficha-peli .sesion, .ficha-peli .acciones { clear: both; }
-.peliculas .mini { width: 38px; aspect-ratio: 2 / 3; margin-right: 10px; object-fit: cover; vertical-align: middle; border-radius: 5px; background: var(--campo); }
 .abre-ficha { cursor: pointer; }
 .abre-ficha .fila-horas { cursor: default; }
 .nombre-peli { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: var(--acento); }
@@ -260,3 +255,15 @@ button.hora { border-color: transparent; }
 .cambiado { background: #fff0c9; color: #7a5200; }
 .tarjeta.anulada h3, .marca.anulada { text-decoration: line-through; }
 .tarjeta .antes { color: #7a5200; }
+
+/* Cine: buscador de películas, otras proyecciones y próximos estrenos. */
+#pelicula { width: 100%; }
+.bloque-cine { margin-top: 28px; scroll-margin-top: 12px; }
+.tira-cine { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity; }
+.ficha-cine { flex: 0 0 132px; display: flex; flex-direction: column; gap: 3px; scroll-snap-align: start; color: var(--tinta); font-size: .82rem; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere; }
+.ficha-cine .cartel { width: 100%; aspect-ratio: 2 / 3; margin-bottom: 4px; object-fit: cover; border-radius: 10px; background: var(--campo); box-shadow: var(--sombra); }
+.ficha-cine .cuando-cine { color: var(--acento); font-weight: 700; font-size: .78rem; }
+.ficha-cine .lugar { color: var(--suave); font-size: .75rem; }
+.ficha-cine:hover strong { text-decoration: underline; }
+.saltos-cine { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.saltos-cine button { min-height: 34px; padding: 2px 12px; font-size: .85rem; color: var(--acento); }
