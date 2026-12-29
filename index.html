@@ -32,17 +32,6 @@
       <button type="button" data-vista="cine">Cine</button>
     </nav>
 
-    <form id="asistente" class="asistente">
-      <label for="pregunta">¿Qué te apetece?</label>
-      <div class="pregunta">
-        <input id="pregunta" type="search" enterkeyhint="search" autocomplete="off" placeholder="Pide tu plan…">
-        <button type="button" id="btn-voz" aria-label="Decirlo de viva voz" title="Decirlo de viva voz" hidden>🎤</button>
-        <button type="submit" class="primario">Buscar</button>
-      </div>
-      <p id="respuesta" class="respuesta" aria-live="polite" hidden></p>
-      <div id="fichas-entendido" class="entendido"></div>
-    </form>
-
     <form id="buscador-cine" class="asistente" hidden>
       <label for="pelicula">Buscar película</label>
       <input id="pelicula" type="search" enterkeyhint="search" autocomplete="off" placeholder="Título de la película…">
@@ -50,6 +39,13 @@
     </form>
 
     <form id="filtros" class="filtros">
+      <div class="apetece">
+        <label for="pregunta">¿Qué te apetece?</label>
+        <div class="pregunta">
+          <input id="pregunta" type="search" enterkeyhint="search" autocomplete="off" placeholder="Pide tu plan…">
+          <button type="button" id="btn-voz" aria-label="Decirlo de viva voz" title="Decirlo de viva voz" hidden>🎤</button>
+        </div>
+      </div>
       <div class="multi" data-nombre="tipo" data-todos="Todos"><span class="rotulo">Tipo</span></div>
       <div class="multi" data-nombre="municipio" data-todos="Todos"><span class="rotulo">Municipio</span></div>
       <div class="cuando solo-fecha">
@@ -67,7 +63,12 @@
           <label>Hasta <input type="date" name="hasta"></label>
         </div>
       </div>
-      <button type="reset">Limpiar</button>
+      <div class="botones-filtros">
+        <button type="submit" class="primario">Buscar</button>
+        <button type="reset">Limpiar</button>
+      </div>
+      <p id="respuesta" class="respuesta" aria-live="polite" hidden></p>
+      <div id="fichas-entendido" class="entendido"></div>
     </form>
 
     <p id="contador" class="contador" aria-live="polite"></p>

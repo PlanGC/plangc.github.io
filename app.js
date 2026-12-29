@@ -124,7 +124,7 @@ function resumirFiltros() {
   for (const m of filtros.querySelectorAll(".multi")) {
     const todas = casillas(m.dataset.nombre), elegidas = todas.filter((c) => c.checked);
     m.querySelector("input[data-todos]").checked = elegidas.length === todas.length;
-    m.querySelector("summary").textContent = elegidas.length === todas.length ? m.dataset.todos
+    m.querySelector("summary span").textContent = elegidas.length === todas.length ? m.dataset.todos
       : !elegidas.length ? "Elige…"
       : elegidas.length === 1 ? elegidas[0].parentNode.textContent : `${elegidas.length} elegidos`;
   }
@@ -363,7 +363,6 @@ function pintarCalendario(eventos) {
   if (abiertos.length) cont.append(plegableEnCurso("De larga duración abiertas ese día", abiertos));
 }
 // ---------- Coordinación ----------
-const formAsistente = $("#asistente");
 const buscadorCine = $("#buscador-cine");
 const peliculaBuscada = $("#pelicula");
 let vista = ["mapa", "calendario", "cine"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "lista";
@@ -373,7 +372,7 @@ function pintar() {
   for (const v of ["lista", "mapa", "calendario", "cine"]) $(`#vista-${v}`).hidden = v !== vista;
   document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === vista));
   // El cine tiene sus propios mandos y su buscador de películas.
-  filtros.hidden = formAsistente.hidden = vista === "cine";
+  filtros.hidden = vista === "cine";
   buscadorCine.hidden = vista !== "cine";
   if (vista === "cine") {
     $("#contador").textContent = Cine.pintar($("#vista-cine"));
@@ -398,6 +397,7 @@ const listaTipos = Object.entries(TIPOS).filter(([, t]) => !t.interno).map(([k, 
 const listaMunicipios = Object.keys(MUNICIPIOS).map((m) => [m, m]);
 for (const m of filtros.querySelectorAll(".multi")) {
   const desplegable = el("details");
+  const panel = el("div", "panel");
   const caja = el("div", "opciones");
   for (const [valor, nombre] of m.dataset.nombre === "tipo" ? listaTipos : listaMunicipios) {
     const fila = el("label");
@@ -419,7 +419,14 @@ for (const m of filtros.querySelectorAll(".multi")) {
   });
   filaTodos.append(todas, m.dataset.todos);
   caja.prepend(filaTodos);
-  desplegable.append(el("summary"), caja);
+  // Botón siempre a la vista para cerrar el desplegable.
+  const listo = el("button", "primario", "Listo");
+  listo.type = "button";
+  listo.onclick = () => { desplegable.open = false; desplegable.querySelector("summary").focus({ preventScroll: true }); };
+  panel.append(caja, listo);
+  const cabecera = el("summary");
+  cabecera.append(el("span"));
+  desplegable.append(cabecera, panel);
   m.append(desplegable);
 }
 // Al pulsar fuera (o Escape) se cierran los desplegables.
@@ -499,9 +506,19 @@ function contarPlanes() {
     : "No hay nada que cumpla todo. Pulsa en una ficha para quitar esa condición.") + aviso);
 }
 
-function buscar(frase) {
-  filtros.reset();
+// Quita de los filtros lo que puso la frase anterior; lo elegido a mano se queda.
+function deshacerPedido() {
+  if (!pedido) return;
+  if (pedido.municipios.length) marcar("municipio", []);
+  if (pedido.tipos.length || pedido.temas.length) marcar("tipo", []);
+  if (pedido.fecha) { filtros.cuando.value = "proximos"; filtros.desde.value = filtros.hasta.value = ""; }
   pedido = null;
+}
+
+// La frase y los filtros se suman; si la frase habla de lo mismo que un filtro, manda la frase.
+function buscar(frase) {
+  cerrarDesplegables();
+  deshacerPedido();
   decir("");
   if (frase.trim()) {
     const r = Asistente.entender(frase, [...todos(), ...estrenos()]);
@@ -522,8 +539,8 @@ function buscar(frase) {
       decir("No te he entendido. Prueba a decir cuándo, dónde o qué te apetece: «conciertos este finde en Las Palmas».");
     } else {
       pedido = r;
-      marcar("municipio", r.municipios);
-      marcar("tipo", r.temas.length ? [] : r.tipos);
+      if (r.municipios.length) marcar("municipio", r.municipios);
+      if (r.temas.length || r.tipos.length) marcar("tipo", r.temas.length ? [] : r.tipos);
       if (r.fecha) {
         filtros.cuando.value = "rango";
         filtros.desde.value = iso(r.fecha.desde);
@@ -537,7 +554,12 @@ function buscar(frase) {
   if (pedido) contarPlanes();
 }
 
-formAsistente.addEventListener("submit", (ev) => { ev.preventDefault(); pregunta.blur(); buscar(pregunta.value); });
+filtros.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  pregunta.blur();
+  buscar(pregunta.value);
+  if (vista !== "cine") (respuesta.hidden ? $("#contador") : respuesta).scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 // Dictado con el reconocimiento de voz del navegador, donde exista.
 // El navegador corta en cuanto hay una pausa corta, así que la espera la controlamos aquí:
@@ -606,6 +628,7 @@ if (Voz) {
   };
 }
 filtros.addEventListener("input", (ev) => {
+  if (ev.target === pregunta) return; // la frase se aplica al pulsar Buscar
   // Si se cambia un filtro a mano, manda el filtro.
   if (pedido) {
     const campo = ev.target.name || ev.target.dataset.todos;
@@ -617,7 +640,6 @@ filtros.addEventListener("input", (ev) => {
   }
   pintar();
 });
-filtros.addEventListener("submit", (ev) => ev.preventDefault());
 $("#filtros button[type=reset]").addEventListener("click", () => {
   pedido = null;
   pregunta.value = "";
