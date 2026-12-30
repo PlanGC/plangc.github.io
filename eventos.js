@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2026-12-29. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-30. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
@@ -262,7 +262,7 @@ const EVENTOS = [
         "imagen":  "https://www.arucas.org/documentos/933844846_1820480985668968_3775400903928023728_n.jpeg"
     },
     {
-        "titulo":  "La Atalaya acoge la exposición ‘Gran Canaria, 21 luces’",
+        "titulo":  "Exposición ‘Gran Canaria, 21 luces’",
         "tipo":  "teatro",
         "municipio":  "Santa Brígida",
         "lugar":  "Espacio Juan Sixto Muñoz",
@@ -815,6 +815,21 @@ const EVENTOS = [
         "imagen":  "https://es.web.img3.acsta.net/c_310_420/img/da/80/da80b3f4ca81aa2eed8b864b53341dda.jpg"
     },
     {
+        "titulo":  "Pista de patinaje sobre hielo ecológico",
+        "tipo":  "otros",
+        "municipio":  "Santa Brígida",
+        "lugar":  "Calle Nueva",
+        "fecha":  "2026-12-29",
+        "fechaFin":  "2027-01-08",
+        "hora":  "10:30",
+        "precio":  "",
+        "enlace":  "https://eventos.santabrigida.es/eventos/pista-de-patinaje-sobre-hielo-ecologico/",
+        "fuente":  "https://eventos.santabrigida.es",
+        "lat":  28.034038,
+        "lng":  -15.499067,
+        "imagen":  "https://eventos.santabrigida.es/wp-content/uploads/2026/12/Pista-de-Patinaje-600x848.jpg"
+    },
+    {
         "titulo":  "Chiquiplan en Navidad - Vargas",
         "tipo":  "fiestas",
         "municipio":  "Agüimes",
@@ -1280,6 +1295,21 @@ const EVENTOS = [
         "imagen":  "https://es.web.img3.acsta.net/c_310_420/img/2f/b6/2fb63b54ac7065450868b54fc6902f69.jpg"
     },
     {
+        "titulo":  "Family Soul Band | DJ Pablo Álamo",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
+        "fecha":  "2027-01-01",
+        "fechaFin":  "2027-01-01",
+        "hora":  "19:00",
+        "precio":  "",
+        "enlace":  "https://www.lpacultura.com/events/family-soul-band-dj-pablo-alamo",
+        "fuente":  "https://www.lpacultura.com/events",
+        "lat":  28.139845,
+        "lng":  -15.428887,
+        "imagen":  "https://lpacultura.com/storage/events/c4575569b702744c96f90763d723e1e6.jpg"
+    },
+    {
         "titulo":  "32ª Feria de Artesanía Parque de San Telmo",
         "tipo":  "ferias",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -1512,6 +1542,21 @@ const EVENTOS = [
         "lng":  -15.456938
     },
     {
+        "titulo":  "DJ Fano Sánchez | Son de la isla",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
+        "fecha":  "2027-01-03",
+        "fechaFin":  "2027-01-03",
+        "hora":  "13:00",
+        "precio":  "",
+        "enlace":  "https://www.lpacultura.com/events/dj-fano-sanchez-son-de-la-isla",
+        "fuente":  "https://www.lpacultura.com/events",
+        "lat":  28.139845,
+        "lng":  -15.428887,
+        "imagen":  "https://lpacultura.com/storage/events/95f111bad5200224eadec99ffe8df922.jpg"
+    },
+    {
         "titulo":  "Fútbol: UD Las Palmas - CD Tenerife",
         "tipo":  "deporte",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -1567,6 +1612,32 @@ const EVENTOS = [
         "lat":  28.097851,
         "lng":  -15.478644,
         "imagen":  "https://lpacultura.com/storage/events/i1CfXVCZ0pdVp7tpsjL1LWRWjY1WInVIi92h3pYQ.jpg"
+    },
+    {
+        "titulo":  "Cabalgata de reyes",
+        "tipo":  "fiestas",
+        "municipio":  "Arucas",
+        "lugar":  "",
+        "fecha":  "2027-01-05",
+        "fechaFin":  "2027-01-05",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1UVT0=",
+        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
+        "imagen":  "https://www.arucas.org/documentos/989328498_1912514969766786_936120349627883002_n.jfif"
+    },
+    {
+        "titulo":  "Recibimiento y Entrega de Cartas a Ss.Mm. Los Reyes Magos de Oriente",
+        "tipo":  "fiestas",
+        "municipio":  "Arucas",
+        "lugar":  "",
+        "fecha":  "2027-01-05",
+        "fechaFin":  "2027-01-05",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1UUT0=",
+        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
+        "imagen":  "https://www.arucas.org/documentos/981861574_1929282325099825_7170589318011081550_n.jfif"
     },
     {
         "titulo":  "Llegada de SSMM Reyes Magos de Oriente",
@@ -2758,6 +2829,21 @@ const EVENTOS = [
         "lat":  28.101315,
         "lng":  -15.412634,
         "imagen":  "https://www.buenosairesjazzcafe.com/wp-content/uploads/2026/11/NUEVO-POST-Y-A4-2026-11-23T142316.279-600x600.png"
+    },
+    {
+        "titulo":  "43 FIMC - Wiener Symphoniker",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Auditorio Alfredo Kraus",
+        "fecha":  "2027-01-23",
+        "fechaFin":  "2027-01-23",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://auditorioalfredokraus.es/evento/43-fimc-wiener-symphoniker",
+        "fuente":  "https://auditorioalfredokraus.es/programacion",
+        "lat":  28.130213,
+        "lng":  -15.449014,
+        "imagen":  "https://api.auditorioteatrolaspalmasgc.es/storage/42472/conversions/5KMstdcVwtCNUg7cyCNP-thumb.webp"
     },
     {
         "titulo":  "El anzuelo de Indias",
@@ -4947,6 +5033,21 @@ const EVENTOS = [
         "lat":  27.91746,
         "lng":  -15.443528,
         "imagen":  "https://media.entrees.es/50c7fedad5f0daa9500fa01bbab69aba.jpg?q=feb8c190bc657cf127d11a7463ce9720"
+    },
+    {
+        "titulo":  "Gerson Galván en Concierto Especial “Día de la Madre y 40 aniversario”",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Centro Cultural Cicca",
+        "fecha":  "2027-05-01",
+        "fechaFin":  "2027-05-01",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://entrees.es/evento/ext/gerson-galvan-en-concierto-especial-dia-de-la-madre-y-40-aniversario-en-gran-canaria-entradas",
+        "fuente":  "https://entrees.es",
+        "lat":  28.102259,
+        "lng":  -15.416372,
+        "imagen":  "https://media.entrees.es/bc2e37e797820c2dfc6591ba3b4da257.jpg?q=22a62820c9d9f110131128836653caf3"
     },
     {
         "titulo":  "Baloncesto: Cajasiete Gran Canaria - Lucentum Alicante",
