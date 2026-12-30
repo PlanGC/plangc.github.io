@@ -20,6 +20,7 @@ const Cine = (() => {
   // Las sesiones de hoy que ya han empezado hace rato no se muestran.
   function limite() {
     const d = new Date(Date.now() - 15 * 60000);
+    if (d.getDate() !== new Date().getDate()) return "00:00"; // recién pasada la medianoche
     return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
   }
 
@@ -125,22 +126,6 @@ const Cine = (() => {
     return t;
   }
 
-  function selector() {
-    const marco = el("label", "donde", "Dónde");
-    const lista = el("select");
-    const opcion = (valor, texto, padre) => { const o = el("option", "", texto); o.value = valor; padre.append(o); };
-    opcion("", "Toda la isla", lista);
-    const municipios = el("optgroup"); municipios.label = "Municipio";
-    for (const m of new Set(datos.cines.map((c) => c.municipio))) opcion(`m:${m}`, m, municipios);
-    const salas = el("optgroup"); salas.label = "Cine";
-    for (const c of datos.cines) opcion(`c:${c.id}`, c.nombre, salas);
-    lista.append(municipios, salas);
-    lista.value = estado.donde;
-    lista.onchange = () => { estado.donde = lista.value; pintar(); };
-    marco.append(lista);
-    return marco;
-  }
-
   function boton(texto, pulsado, accion) {
     const b = el("button", "", texto);
     b.type = "button";
@@ -211,7 +196,7 @@ const Cine = (() => {
     modos.append(boton("Por película", estado.modo === "pelicula", () => { estado.modo = "pelicula"; }),
       boton("Por cine", estado.modo === "cine", () => { estado.modo = "cine"; }));
     const mandos = el("div", "mandos-cine");
-    mandos.append(tiras, selector(), modos);
+    mandos.append(tiras, modos);
     // Lo que queda debajo de la cartelera se alcanza sin tener que bajar.
     if (extra.length) {
       const saltos = el("div", "saltos-cine");
@@ -232,6 +217,10 @@ const Cine = (() => {
       b.onclick = () => { quitar(); pintar(); };
       fichas.append(b);
     };
+    if (estado.donde) {
+      const sitio = estado.donde.slice(2);
+      ficha(estado.donde[0] === "c" ? cines.get(sitio).nombre : sitio, () => { estado.donde = ""; });
+    }
     if (estado.momento) ficha(MOMENTOS[estado.momento][0], () => { estado.momento = null; });
     for (const x of estado.palabras) ficha(`«${x}»`, () => { estado.palabras = estado.palabras.filter((y) => y !== x); });
     mandos.append(fichas);
@@ -245,7 +234,7 @@ const Cine = (() => {
       const aviso = vacio("Ese día no hay sesiones de esa película. ");
       aviso.append(boton(`Ver ${dia(otro)}`, false, () => { estado.dia = otro; }));
       rejilla.append(aviso);
-    } else if (!peliculas.length) rejilla.append(vacio("No quedan sesiones con estos filtros. Prueba otro día u otro cine."));
+    } else if (!peliculas.length) rejilla.append(vacio("No quedan sesiones con estos filtros. Prueba otro día."));
     else if (estado.modo === "cine") rejilla.append(...salas.map((c) => tarjetaCine(c, peliculas)));
     else rejilla.append(...peliculas.map(tarjetaPelicula));
 

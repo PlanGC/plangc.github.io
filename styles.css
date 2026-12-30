@@ -201,7 +201,6 @@ a.ficha:hover { box-shadow: var(--sombra); }
 .mandos-cine { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 16px; background: var(--papel); border-radius: var(--radio); box-shadow: var(--sombra); }
 .dias-cine { display: flex; gap: 6px; flex: 1 1 100%; overflow-x: auto; padding-bottom: 2px; }
 .dias-cine button { flex: none; background: var(--campo); border-color: transparent; }
-.donde { flex: 1 1 200px; }
 .modos { display: flex; gap: 4px; flex: 1 1 220px; padding: 4px; background: var(--campo); border-radius: 14px; }
 .modos button { flex: 1; min-height: 38px; border: 0; background: transparent; }
 .dias-cine [aria-pressed="true"], .modos [aria-pressed="true"] { background: var(--tinta); color: #fff; }
