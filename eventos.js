@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2026-12-30. No editar a mano.
+// Generado por actualizar.ps1 el 2026-12-31. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
@@ -1024,19 +1024,6 @@ const EVENTOS = [
         "lng":  -15.711777
     },
     {
-        "titulo":  "Campanadas fin de año",
-        "tipo":  "fiestas",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2026-12-31",
-        "fechaFin":  "2026-12-31",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1ETT0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
-        "imagen":  "https://www.arucas.org/documentos/937842246_2357127948405504_2053189718059961056_n.jfif"
-    },
-    {
         "titulo":  "Estreno: Silvesterkonzert live im Kino - Berliner Philharmoniker",
         "tipo":  "teatro",
         "municipio":  "Varios municipios",
@@ -1048,19 +1035,6 @@ const EVENTOS = [
         "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000004961/",
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/",
         "imagen":  "https://es.web.img2.acsta.net/c_310_420/img/f4/77/f477f95fc8c4d6255e7f949d33b7f43e.jpg"
-    },
-    {
-        "titulo":  "Fin de año en familia",
-        "tipo":  "fiestas",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2026-12-31",
-        "fechaFin":  "2026-12-31",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1ERT0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
-        "imagen":  "https://www.arucas.org/documentos/939068019_1138261435745644_4942523257225602612_n.jfif"
     },
     {
         "titulo":  "San Silvestre Las Palmas de Gran Canaria",
@@ -1709,19 +1683,6 @@ const EVENTOS = [
         "imagen":  "https://es.web.img3.acsta.net/c_310_420/img/e9/32/e9328802dac9da71e762f42b63664bf7.jpg"
     },
     {
-        "titulo":  "Estreno: La casa de mis abuelos",
-        "tipo":  "teatro",
-        "municipio":  "Varios municipios",
-        "lugar":  "En cines",
-        "fecha":  "2027-01-06",
-        "fechaFin":  "2027-01-06",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.sensacine.com/peliculas/pelicula-325845/",
-        "fuente":  "https://www.sensacine.com/peliculas/estrenos/",
-        "imagen":  "https://es.web.img2.acsta.net/c_310_420/img/69/39/6939b33912b3e7f4c1866ca367165c9d.jpg"
-    },
-    {
         "titulo":  "Estreno: ¡Behemoth!",
         "tipo":  "teatro",
         "municipio":  "Varios municipios",
@@ -1759,6 +1720,23 @@ const EVENTOS = [
         "enlace":  "https://www.sensacine.com/peliculas/pelicula-1000014093/",
         "fuente":  "https://www.sensacine.com/peliculas/estrenos/",
         "imagen":  "https://es.web.img3.acsta.net/c_310_420/img/9f/70/9f701267811b8bf9358a53c8511faca5.jpg"
+    },
+    {
+        "titulo":  "Estreno: La casa de mis abuelos",
+        "tipo":  "teatro",
+        "municipio":  "Varios municipios",
+        "lugar":  "En cines",
+        "fecha":  "2027-01-08",
+        "fechaFin":  "2027-01-08",
+        "hora":  "",
+        "precio":  "",
+        "enlace":  "https://www.sensacine.com/peliculas/pelicula-325845/",
+        "fuente":  "https://www.sensacine.com/peliculas/estrenos/",
+        "imagen":  "https://es.web.img2.acsta.net/c_310_420/img/69/39/6939b33912b3e7f4c1866ca367165c9d.jpg",
+        "cambio":  {
+                       "fecha":  "2027-01-06",
+                       "visto":  "2026-12-31"
+                   }
     },
     {
         "titulo":  "Estreno: Licántropo",
@@ -1960,6 +1938,20 @@ const EVENTOS = [
         "lat":  28.101315,
         "lng":  -15.412634,
         "imagen":  "https://www.buenosairesjazzcafe.com/wp-content/uploads/2026/12/NUEVO-POST-Y-A4-2026-12-21T165120.031-600x600.jpg"
+    },
+    {
+        "titulo":  "Lucho Guarnizo",
+        "tipo":  "musica",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Buenos Aires Jazz Café",
+        "fecha":  "2027-01-09",
+        "fechaFin":  "2027-01-09",
+        "hora":  "21:00",
+        "precio":  "",
+        "enlace":  "https://www.buenosairesjazzcafe.com/eventos/lucho-guarnizo-5/",
+        "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
+        "lat":  28.101315,
+        "lng":  -15.412634
     },
     {
         "titulo":  "43 FIMC - Julia Fischer Quartet",
@@ -2386,6 +2378,20 @@ const EVENTOS = [
         "lat":  28.102259,
         "lng":  -15.416372,
         "imagen":  "https://applications-media.feverup.com/image/upload/f_auto,w_550,h_550/fever2/plan/photo/a06143f6-1940-11f0-8d27-02a6ad1d22da.jpg"
+    },
+    {
+        "titulo":  "Fútbol: UD Las Palmas - Girona FC",
+        "tipo":  "deporte",
+        "municipio":  "Las Palmas de Gran Canaria",
+        "lugar":  "Estadio Gran Canaria",
+        "fecha":  "2027-01-16",
+        "fechaFin":  "2027-01-16",
+        "hora":  "17:30",
+        "precio":  "",
+        "enlace":  "https://www.udlaspalmas.es/partidos/temporada-2026-2027-laliga-hypermotion-22-ud-las-palmas-vs-girona-fc-3540",
+        "fuente":  "https://www.udlaspalmas.es/partidos",
+        "lat":  28.100234,
+        "lng":  -15.456725
     },
     {
         "titulo":  "La Bella Durmiente. Ballet of Lights",
