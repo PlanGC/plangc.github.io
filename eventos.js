@@ -1,4 +1,4 @@
-// Generado por actualizar.ps1 el 2027-01-01. No editar a mano.
+// Generado por actualizar.ps1 el 2027-01-02. No editar a mano.
 const EVENTOS = [
     {
         "titulo":  "Rebel Walls. Urban Stories",
@@ -315,58 +315,6 @@ const EVENTOS = [
         "imagen":  "https://www.arucas.org/documentos/933424430_1167498166206282_6688817167744609460_n.jpg"
     },
     {
-        "titulo":  "Gerson Galván en concierto VIP en Canarias en Vivo",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Canarias en Vivo",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://entrees.es/evento/ext/gerson-galvan-en-concierto-vip-en-canarias-en-vivo-las-palmas-de-gran-canaria-en-palmas-las-entradas",
-        "fuente":  "https://entrees.es"
-    },
-    {
-        "titulo":  "La Fábrica de sonidos - Tradicional concierto de Navidad",
-        "tipo":  "musica",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09Uaz0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
-        "imagen":  "https://www.arucas.org/documentos/938410935_3080821318946754_1805140923728860821_n.jfif"
-    },
-    {
-        "titulo":  "Lleides Freestyle Zombies Show",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Gran Canaria Arena",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://entrees.es/evento/ext/lleides-freestyle-zombies-show-en-gran-canaria-entradas",
-        "fuente":  "https://entrees.es",
-        "lat":  28.103008,
-        "lng":  -15.456938
-    },
-    {
-        "titulo":  "Visita al Parque Sur de Maspalomas · San Bartolomé de Tirajana",
-        "tipo":  "otros",
-        "municipio":  "Ingenio",
-        "lugar":  "",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://ingenio.es/events/visita-al-parque-sur-de-maspalomas-%c2%b7-san-bartolome-de-tirajana/",
-        "fuente":  "https://ingenio.es",
-        "imagen":  "https://ingenio.es/wp-content/uploads/2026/11/CAMPANA-NAVIDAD-2026.jpg"
-    },
-    {
         "titulo":  "XV Concierto Popular de Año Nuevo",
         "tipo":  "musica",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -396,19 +344,6 @@ const EVENTOS = [
         "imagen":  "https://eventos.santabrigida.es/wp-content/uploads/2026/12/26-Feria-Infancia-600x750.png"
     },
     {
-        "titulo":  "Cantilandia. ¿Cómo están ustedes?",
-        "tipo":  "teatro",
-        "municipio":  "Telde",
-        "lugar":  "Teatro Municipal Juan Ramón Jiménez",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "12:00",
-        "precio":  "",
-        "enlace":  "https://teldecultura.org/events/cantilandia-como-estan-ustedes/",
-        "fuente":  "https://teldecultura.org",
-        "imagen":  "https://teldecultura.org/wp-content/uploads/2026/10/CARTEL-CANTILANDIA-preview.jpg"
-    },
-    {
         "titulo":  "Zenicienta by Zalakadula",
         "tipo":  "teatro",
         "municipio":  "Las Palmas de Gran Canaria",
@@ -422,66 +357,6 @@ const EVENTOS = [
         "lat":  28.103958,
         "lng":  -15.414094,
         "imagen":  "https://lpacultura.com/storage/events/6205666757126ba2cd7ca31ab84d23e6.jpg"
-    },
-    {
-        "titulo":  "Taller infantil: Figuras de arcilla de colores",
-        "tipo":  "talleres",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "17:30",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/taller-infantil-figuras-de-arcilla-de-colores",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887,
-        "imagen":  "https://lpacultura.com/storage/events/d1eafd0e8a9ecc32df06e45f13dcd8d5.jpg"
-    },
-    {
-        "titulo":  "DJ Ruymán Melián | Rayando el sol, tributo a Maná",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Plaza de Canarias (Trasera de Parque Santa Catalina)",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "19:30",
-        "precio":  "",
-        "enlace":  "https://www.lpacultura.com/events/dj-ruyman-melian-rayando-el-sol-tributo-a-mana",
-        "fuente":  "https://www.lpacultura.com/events",
-        "lat":  28.139845,
-        "lng":  -15.428887,
-        "imagen":  "https://lpacultura.com/storage/events/1d0dc21c8079177d0ce7a1566471f483.jpg"
-    },
-    {
-        "titulo":  "Cover Me",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Buenos Aires Jazz Café",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "21:00",
-        "precio":  "6 €",
-        "enlace":  "https://www.buenosairesjazzcafe.com/eventos/cover-me-6/",
-        "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
-        "lat":  28.101315,
-        "lng":  -15.412634,
-        "imagen":  "https://www.buenosairesjazzcafe.com/wp-content/uploads/2026/12/NUEVO-POST-Y-A4-2026-12-21T103413.809-600x600.png"
-    },
-    {
-        "titulo":  "Demian Domínguez",
-        "tipo":  "musica",
-        "municipio":  "Las Palmas de Gran Canaria",
-        "lugar":  "Buenos Aires Jazz Café",
-        "fecha":  "2026-12-26",
-        "fechaFin":  "2026-12-26",
-        "hora":  "23:00",
-        "precio":  "6 €",
-        "enlace":  "https://www.buenosairesjazzcafe.com/eventos/demian-dominguez-9/",
-        "fuente":  "https://www.buenosairesjazzcafe.com/eventos",
-        "lat":  28.101315,
-        "lng":  -15.412634,
-        "imagen":  "https://www.buenosairesjazzcafe.com/wp-content/uploads/2026/10/Cartel-de-blues-con-fecha-renovada-600x600.png"
     },
     {
         "titulo":  "Gran Canaria O-Meeting",
@@ -1176,19 +1051,6 @@ const EVENTOS = [
         "imagen":  "https://api.auditorioteatrolaspalmasgc.es/storage/42717/conversions/fUgk6kG4QAp8TBtIKhkm-thumb.jpg"
     },
     {
-        "titulo":  "Fabiola Trujillo - 20 Aniversario",
-        "tipo":  "musica",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2027-01-02",
-        "fechaFin":  "2027-01-02",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBeE1UTT0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
-        "imagen":  "https://www.arucas.org/documentos/980766481_2807610396354759_2301110221863434554_n.jfif"
-    },
-    {
         "titulo":  "Mercadillo de reyes",
         "tipo":  "ferias",
         "municipio":  "Arucas",
@@ -1201,19 +1063,6 @@ const EVENTOS = [
         "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
         "horario":  "Sábado 2 y domingo 3 de enero. - De 11:00 a 22:00 h. - Parque de las Flores.",
         "imagen":  "https://www.arucas.org/documentos/981470980_4860201240881831_3610169380785742635_n.jfif"
-    },
-    {
-        "titulo":  "Torneo solidario de tenis de mesa",
-        "tipo":  "deporte",
-        "municipio":  "Arucas",
-        "lugar":  "",
-        "fecha":  "2027-01-02",
-        "fechaFin":  "2027-01-02",
-        "hora":  "",
-        "precio":  "",
-        "enlace":  "https://www.arucas.org/modules.php?mod=portal\u0026file=ver_gen\u0026id=TVRBd09URT0=",
-        "fuente":  "https://www.arucas.org/modules.php?mod=portal\u0026file=eventos",
-        "imagen":  "https://www.arucas.org/documentos/934330041_1922081528779816_2508483128267001478_n.jfif"
     },
     {
         "titulo":  "Chiquiplan en Navidad - La Goleta",
